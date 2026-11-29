@@ -1,88 +1,44 @@
 {
   "totals": {
-    "all_payments": 168,
+    "all_payments": 179,
     "by_type": {
       "merchant": {
-        "count": 56
+        "count": 60
       },
       "project": {
-        "count": 56
+        "count": 60
       },
       "reviewer": {
-        "count": 56
+        "count": 59
       }
     }
   },
   "today": {
-    "date": "2026-11-28",
-    "payments": 21,
+    "date": "2026-11-29",
+    "payments": 2,
     "by_type": {
       "merchant": {
-        "count": 7
+        "count": 1
       },
       "project": {
-        "count": 7
-      },
-      "reviewer": {
-        "count": 7
+        "count": 1
       }
     },
-    "approved": 7,
+    "approved": 0,
     "rejected": 0,
-    "videos": [
-      {
-        "url": "https://x.com/i/status/2126370597487653262",
-        "project": "BTC Shule 🇧🇮",
-        "merchant": "Kwa Jiyeve",
-        "platform": "X",
-        "time": "16:22"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsznuvmg5fu3t8h07lpw6cafw9gtzxutfhnv5gqdmy76gfcj338ngg6keqp7",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Haven food court",
-        "platform": "Nostr",
-        "time": "16:22"
-      },
-      {
-        "url": "https://x.com/i/status/2126658345268285587",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Haven food court",
-        "platform": "X",
-        "time": "16:21"
-      },
-      {
-        "url": "https://x.com/i/status/2126645928794751149",
-        "project": "Bitcoin Dombo 🇲🇿",
-        "merchant": "Paulo Take Away",
-        "platform": "X",
-        "time": "16:16"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsv3v52zpm4senjxtksaqge92rm04xzc4t87hlhw72ejfuz2ud6vggpupn5r",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "Mithini Shop - Mitaboni",
-        "platform": "Nostr",
-        "time": "16:14"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsyjr5mza76x0a25v7k35p3mn50w23h7jsa372zjqcf64862pjzzlgzkt0wf",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "Brothers kukufc",
-        "platform": "Nostr",
-        "time": "16:13"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "Peace Pot",
-        "platform": "Nostr",
-        "time": "16:12"
-      }
-    ]
+    "videos": []
   },
   "last_24h": {
     "videos": [
+      {
+        "project": "BitKwa 🇳🇬"
+      },
+      {
+        "project": "BitKwa 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Dombo 🇲🇿"
+      },
       {
         "project": "BTC Shule 🇧🇮"
       },
@@ -103,15 +59,6 @@
       },
       {
         "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Ekiti 🇳🇬"
       }
     ]
   },
@@ -158,16 +105,24 @@
     },
     {
       "date": "2026-11-28",
-      "project_count": 7,
-      "merchant_count": 7,
-      "reviewer_count": 7,
-      "approved": 7,
+      "project_count": 10,
+      "merchant_count": 10,
+      "reviewer_count": 10,
+      "approved": 10,
+      "rejected": 0
+    },
+    {
+      "date": "2026-11-29",
+      "project_count": 1,
+      "merchant_count": 1,
+      "reviewer_count": 0,
+      "approved": 0,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 56,
-    "approved": 56,
+    "total_reviewed": 59,
+    "approved": 59,
     "rejected": 0
   },
   "top_projects": [
@@ -384,6 +339,32 @@
       ]
     },
     {
+      "name": "Bitcoin Aves 🇬🇭",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2126447272770597014",
+          "date": "2026-11-29",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
+          "date": "2026-11-28",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8f30h2hx6m3sweeju60kp0wavucs93ur0wl9k6nglu3ngkg6lcgq4x4nzk",
+          "date": "2026-11-25",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2125667390411198687",
+          "date": "2026-11-25",
+          "merchant": "Topic's Pub"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Karoo 🇿🇦",
       "count": 3,
       "posts": [
@@ -422,27 +403,6 @@
           "url": "https://x.com/i/status/2124806355446079758",
           "date": "2026-11-23",
           "merchant": "Ayoola Minimart"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Aves 🇬🇭",
-      "count": 3,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
-          "date": "2026-11-28",
-          "merchant": "Peace Pot"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8f30h2hx6m3sweeju60kp0wavucs93ur0wl9k6nglu3ngkg6lcgq4x4nzk",
-          "date": "2026-11-25",
-          "merchant": "Topic's Pub"
-        },
-        {
-          "url": "https://x.com/i/status/2125667390411198687",
-          "date": "2026-11-25",
-          "merchant": "Topic's Pub"
         }
       ]
     },
@@ -532,6 +492,38 @@
       ]
     },
     {
+      "name": "Bitcoin Dombo 🇲🇿",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2126742968321118358",
+          "date": "2026-11-28",
+          "merchant": "Dona Marta Stand Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2126645928794751149",
+          "date": "2026-11-28",
+          "merchant": "Paulo Take Away"
+        }
+      ]
+    },
+    {
+      "name": "BitKwa 🇳🇬",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs8z5qqcy6kzxekzyvde6gwj29gg20954yzn48w0dprt0edljcux5qaqx0fr",
+          "date": "2026-11-28",
+          "merchant": "Space Cutz"
+        },
+        {
+          "url": "https://x.com/i/status/2126747872117100772",
+          "date": "2026-11-28",
+          "merchant": "Space Cutz"
+        }
+      ]
+    },
+    {
       "name": "Sats and Stories 🇿🇲",
       "count": 1,
       "posts": [
@@ -539,17 +531,6 @@
           "url": "https://primal.net/e/nevent1qqsgpmzvyls86ppqae5v8gmqk9q870tdswaep3jagzw0xyjhkd3wz0qvx535h",
           "date": "2026-11-23",
           "merchant": "Gift Mukosayi"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Dombo 🇲🇿",
-      "count": 1,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2126645928794751149",
-          "date": "2026-11-28",
-          "merchant": "Paulo Take Away"
         }
       ]
     }
@@ -940,6 +921,38 @@
       ]
     },
     {
+      "name": "Space Cutz",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs8z5qqcy6kzxekzyvde6gwj29gg20954yzn48w0dprt0edljcux5qaqx0fr",
+          "date": "2026-11-28",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2126747872117100772",
+          "date": "2026-11-28",
+          "project": "BitKwa 🇳🇬"
+        }
+      ]
+    },
+    {
+      "name": "Peace Pot",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2126447272770597014",
+          "date": "2026-11-29",
+          "project": "Bitcoin Aves 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
+          "date": "2026-11-28",
+          "project": "Bitcoin Aves 🇬🇭"
+        }
+      ]
+    },
+    {
       "name": "Gift Mukosayi",
       "count": 1,
       "posts": [
@@ -969,17 +982,6 @@
           "url": "https://x.com/i/status/2126319600942113151",
           "date": "2026-11-27",
           "project": "Bitcoin Ekiti 🇳🇬"
-        }
-      ]
-    },
-    {
-      "name": "Peace Pot",
-      "count": 1,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
-          "date": "2026-11-28",
-          "project": "Bitcoin Aves 🇬🇭"
         }
       ]
     },
@@ -1026,22 +1028,33 @@
           "project": "BTC Shule 🇧🇮"
         }
       ]
+    },
+    {
+      "name": "Dona Marta Stand Shop",
+      "count": 1,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2126742968321118358",
+          "date": "2026-11-28",
+          "project": "Bitcoin Dombo 🇲🇿"
+        }
+      ]
     }
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 6,
-    "daily_average_payments": 28
+    "days_active": 7,
+    "daily_average_payments": 25
   },
   "burn_rate": {
-    "percentage": 87,
+    "percentage": 81,
     "status": "on_target",
-    "days_active": 6
+    "days_active": 7
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 163
+      "count": 174
     },
     {
       "domain": "rurbit.com",
@@ -1054,6 +1067,11 @@
   ],
   "countries": [
     {
+      "flag": "🇳🇬",
+      "country": "Nigeria",
+      "count": 4
+    },
+    {
       "flag": "🇿🇦",
       "country": "South Africa",
       "count": 4
@@ -1061,11 +1079,6 @@
     {
       "flag": "🇰🇪",
       "country": "Kenya",
-      "count": 3
-    },
-    {
-      "flag": "🇳🇬",
-      "country": "Nigeria",
       "count": 3
     },
     {
@@ -1092,13 +1105,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 84
+      "count": 92
     },
     {
       "platform": "Nostr",
-      "count": 84
+      "count": 87
     }
   ],
-  "generated_at": "2026-11-28T19:05:01.101113+00:00",
+  "generated_at": "2026-11-29T07:05:01.549573+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
