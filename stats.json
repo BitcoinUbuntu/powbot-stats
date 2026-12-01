@@ -1,67 +1,53 @@
 {
   "totals": {
-    "all_payments": 296,
+    "all_payments": 302,
     "by_type": {
       "merchant": {
-        "count": 99
+        "count": 101
       },
       "project": {
-        "count": 99
+        "count": 101
       },
       "reviewer": {
-        "count": 98
+        "count": 100
       }
     }
   },
   "today": {
     "date": "2026-12-01",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 6,
+    "by_type": {
+      "merchant": {
+        "count": 2
+      },
+      "project": {
+        "count": 2
+      },
+      "reviewer": {
+        "count": 2
+      }
+    },
+    "approved": 2,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://x.com/i/status/2118425363860656259",
+        "project": "Bitcoin Ikorodu 🇳🇬",
+        "merchant": "SMG Electronics Store",
+        "platform": "X",
+        "time": "13:52"
+      },
+      {
+        "url": "https://x.com/i/status/2127675397190119548",
+        "project": "Bitcoin Karoo 🇿🇦",
+        "merchant": "De Rust TennisKlub",
+        "platform": "X",
+        "time": "08:39"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
-      {
-        "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "EcoBitz 🇰🇪"
-      },
-      {
-        "project": "Afribit Kibera 🇰🇪"
-      },
-      {
-        "project": "Bitbiashara 🇰🇪"
-      },
-      {
-        "project": "Bitbiashara 🇰🇪"
-      },
-      {
-        "project": "Bitcoin NextGen 🇳🇬"
-      },
-      {
-        "project": "Bitcoin NextGen 🇳🇬"
-      },
-      {
-        "project": "Bitcoin Ekasi 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Ekasi 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Ikorodu 🇳🇬"
-      },
       {
         "project": "Bitcoin Ikorodu 🇳🇬"
       },
@@ -69,22 +55,16 @@
         "project": "Bitcoin Karoo 🇿🇦"
       },
       {
-        "project": "Bit-Fitness 🇿🇦"
+        "project": "Bitcoin Aves 🇬🇭"
       },
       {
-        "project": "Bit-Fitness 🇿🇦"
+        "project": "Bitcoin Aves 🇬🇭"
       },
       {
-        "project": "Bitcoin Dombo 🇲🇿"
+        "project": "BTC Shule 🇧🇮"
       },
       {
-        "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "Bitcoin NextGen 🇳🇬"
-      },
-      {
-        "project": "Bitcoin Sisonke 🇿🇦"
+        "project": "BTC Shule 🇧🇮"
       }
     ]
   },
@@ -155,16 +135,16 @@
     },
     {
       "date": "2026-12-01",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 2,
+      "merchant_count": 2,
+      "reviewer_count": 2,
+      "approved": 2,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 98,
-    "approved": 98,
+    "total_reviewed": 100,
+    "approved": 100,
     "rejected": 0
   },
   "top_projects": [
@@ -211,6 +191,47 @@
           "url": "https://x.com/i/status/2124860846048149664",
           "date": "2026-11-23",
           "merchant": "Grandsmatt"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Ikorodu 🇳🇬",
+      "count": 7,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2118425363860656259",
+          "date": "2026-12-01",
+          "merchant": "SMG Electronics Store"
+        },
+        {
+          "url": "https://x.com/i/status/2116104772935700661",
+          "date": "2026-11-30",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgtcdfdp9ljuay54tfc9jqfzkw8dktw40hra96nqgx3pj4s0j34gsye4y22",
+          "date": "2026-11-30",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg5e0l4khstvcwnvh33ctaw97y5elhc32sutumzahh8haae4rqg3cqghxxd",
+          "date": "2026-11-25",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://x.com/i/status/2124214086221316247",
+          "date": "2026-11-25",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsrvwgxjjr6gttkhqtrvrnf9danju4w8lk2u2acx7ghmlkljdcfwnsuw3vet",
+          "date": "2026-11-24",
+          "merchant": "Omega Cut"
+        },
+        {
+          "url": "https://x.com/i/status/2114059508255490490",
+          "date": "2026-11-24",
+          "merchant": "Omega Cut"
         }
       ]
     },
@@ -467,42 +488,6 @@
       ]
     },
     {
-      "name": "Bitcoin Ikorodu 🇳🇬",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2116104772935700661",
-          "date": "2026-11-30",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgtcdfdp9ljuay54tfc9jqfzkw8dktw40hra96nqgx3pj4s0j34gsye4y22",
-          "date": "2026-11-30",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsg5e0l4khstvcwnvh33ctaw97y5elhc32sutumzahh8haae4rqg3cqghxxd",
-          "date": "2026-11-25",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://x.com/i/status/2124214086221316247",
-          "date": "2026-11-25",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsrvwgxjjr6gttkhqtrvrnf9danju4w8lk2u2acx7ghmlkljdcfwnsuw3vet",
-          "date": "2026-11-24",
-          "merchant": "Omega Cut"
-        },
-        {
-          "url": "https://x.com/i/status/2114059508255490490",
-          "date": "2026-11-24",
-          "merchant": "Omega Cut"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin NextGen 🇳🇬",
       "count": 6,
       "posts": [
@@ -642,6 +627,37 @@
       ]
     },
     {
+      "name": "Bitcoin Karoo 🇿🇦",
+      "count": 5,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2127675397190119548",
+          "date": "2026-12-01",
+          "merchant": "De Rust TennisKlub"
+        },
+        {
+          "url": "https://x.com/i/status/2127362486584111462",
+          "date": "2026-11-30",
+          "merchant": "Nouvelle Saison"
+        },
+        {
+          "url": "https://x.com/i/status/2126192857195163867",
+          "date": "2026-11-27",
+          "merchant": "Nakamoto Coffee"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgjqg5azw4ua6udl77z64h3t5sqz5dwhgyk7uszfs0urty0u4kl3smu8zpy",
+          "date": "2026-11-23",
+          "merchant": "De Rust TennisKlub"
+        },
+        {
+          "url": "https://x.com/i/status/2117180598208860404",
+          "date": "2026-11-23",
+          "merchant": "De Rust TennisKlub"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Chama 🇰🇪",
       "count": 4,
       "posts": [
@@ -690,32 +706,6 @@
           "url": "https://x.com/i/status/2124778895325212674",
           "date": "2026-11-23",
           "merchant": "Madam Highway Restaurant"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Karoo 🇿🇦",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2127362486584111462",
-          "date": "2026-11-30",
-          "merchant": "Nouvelle Saison"
-        },
-        {
-          "url": "https://x.com/i/status/2126192857195163867",
-          "date": "2026-11-27",
-          "merchant": "Nakamoto Coffee"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgjqg5azw4ua6udl77z64h3t5sqz5dwhgyk7uszfs0urty0u4kl3smu8zpy",
-          "date": "2026-11-23",
-          "merchant": "De Rust TennisKlub"
-        },
-        {
-          "url": "https://x.com/i/status/2117180598208860404",
-          "date": "2026-11-23",
-          "merchant": "De Rust TennisKlub"
         }
       ]
     },
@@ -891,8 +881,13 @@
     },
     {
       "name": "De Rust TennisKlub",
-      "count": 2,
+      "count": 3,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2127675397190119548",
+          "date": "2026-12-01",
+          "project": "Bitcoin Karoo 🇿🇦"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsgjqg5azw4ua6udl77z64h3t5sqz5dwhgyk7uszfs0urty0u4kl3smu8zpy",
           "date": "2026-11-23",
@@ -1573,22 +1568,33 @@
           "project": "EcoBitz 🇰🇪"
         }
       ]
+    },
+    {
+      "name": "SMG Electronics Store",
+      "count": 1,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2118425363860656259",
+          "date": "2026-12-01",
+          "project": "Bitcoin Ikorodu 🇳🇬"
+        }
+      ]
     }
   ],
   "launch": {
     "date": "Nov 23",
     "days_active": 9,
-    "daily_average_payments": 32
+    "daily_average_payments": 33
   },
   "burn_rate": {
-    "percentage": 100,
+    "percentage": 103,
     "status": "on_target",
     "days_active": 9
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 285
+      "count": 291
     },
     {
       "domain": "8333.mobi",
@@ -1638,14 +1644,14 @@
   ],
   "platforms": [
     {
-      "platform": "Nostr",
-      "count": 150
+      "platform": "X",
+      "count": 152
     },
     {
-      "platform": "X",
-      "count": 146
+      "platform": "Nostr",
+      "count": 150
     }
   ],
-  "generated_at": "2026-12-01T07:05:02.000971+00:00",
+  "generated_at": "2026-12-01T19:05:01.515612+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
