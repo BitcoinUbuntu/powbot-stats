@@ -1,20 +1,20 @@
 {
   "totals": {
-    "all_payments": 302,
+    "all_payments": 320,
     "by_type": {
       "merchant": {
-        "count": 101
+        "count": 107
       },
       "project": {
-        "count": 101
+        "count": 107
       },
       "reviewer": {
-        "count": 100
+        "count": 106
       }
     }
   },
   "today": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "payments": 6,
     "by_type": {
       "merchant": {
@@ -31,40 +31,46 @@
     "rejected": 0,
     "videos": [
       {
-        "url": "https://x.com/i/status/2118425363860656259",
-        "project": "Bitcoin Ikorodu 🇳🇬",
-        "merchant": "SMG Electronics Store",
-        "platform": "X",
-        "time": "13:52"
+        "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Preso's Food and Drinks",
+        "platform": "Nostr",
+        "time": "06:25"
       },
       {
-        "url": "https://x.com/i/status/2127675397190119548",
-        "project": "Bitcoin Karoo 🇿🇦",
-        "merchant": "De Rust TennisKlub",
+        "url": "https://x.com/i/status/2128006231302234181",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Preso's Food and Drinks",
         "platform": "X",
-        "time": "08:39"
+        "time": "06:25"
       }
     ]
   },
   "last_24h": {
     "videos": [
       {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Ekiti 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Ekiti 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
         "project": "Bitcoin Ikorodu 🇳🇬"
       },
       {
         "project": "Bitcoin Karoo 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
       }
     ]
   },
@@ -135,6 +141,14 @@
     },
     {
       "date": "2026-12-01",
+      "project_count": 6,
+      "merchant_count": 6,
+      "reviewer_count": 6,
+      "approved": 6,
+      "rejected": 0
+    },
+    {
+      "date": "2026-12-02",
       "project_count": 2,
       "merchant_count": 2,
       "reviewer_count": 2,
@@ -143,11 +157,67 @@
     }
   ],
   "reviewer": {
-    "total_reviewed": 100,
-    "approved": 100,
+    "total_reviewed": 106,
+    "approved": 106,
     "rejected": 0
   },
   "top_projects": [
+    {
+      "name": "Bitcoin Dua 🇬🇭",
+      "count": 10,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2128006231302234181",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://x.com/i/status/2127856627193704753",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2126935684275405106",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125858229196341279",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125686834256896452",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        }
+      ]
+    },
     {
       "name": "Bitbiashara 🇰🇪",
       "count": 8,
@@ -191,6 +261,52 @@
           "url": "https://x.com/i/status/2124860846048149664",
           "date": "2026-11-23",
           "merchant": "Grandsmatt"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Ekiti 🇳🇬",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspw9lwf3fte6p3f9w0t63hwjny4ukfvywwvrf65dz8a9krtytyjlg928q2q",
+          "date": "2026-12-01",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://x.com/i/status/2127865179186602148",
+          "date": "2026-12-01",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
+          "date": "2026-11-29",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://x.com/i/status/2126785802927562986",
+          "date": "2026-11-29",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
+          "date": "2026-11-29",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://x.com/i/status/2126319600942113151",
+          "date": "2026-11-27",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
+          "date": "2026-11-23",
+          "merchant": "Ayoola Minimart"
+        },
+        {
+          "url": "https://x.com/i/status/2124806355446079758",
+          "date": "2026-11-23",
+          "merchant": "Ayoola Minimart"
         }
       ]
     },
@@ -308,42 +424,6 @@
       ]
     },
     {
-      "name": "Bitcoin Dua 🇬🇭",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2126935684275405106",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125858229196341279",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125686834256896452",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        }
-      ]
-    },
-    {
       "name": "BitKwa 🇳🇬",
       "count": 6,
       "posts": [
@@ -376,42 +456,6 @@
           "url": "https://x.com/i/status/2126747872117100772",
           "date": "2026-11-28",
           "merchant": "Space Cutz"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Ekiti 🇳🇬",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
-          "date": "2026-11-29",
-          "merchant": "Adeopefemtelecom"
-        },
-        {
-          "url": "https://x.com/i/status/2126785802927562986",
-          "date": "2026-11-29",
-          "merchant": "Adeopefemtelecom"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
-          "date": "2026-11-29",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://x.com/i/status/2126319600942113151",
-          "date": "2026-11-27",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
-          "date": "2026-11-23",
-          "merchant": "Ayoola Minimart"
-        },
-        {
-          "url": "https://x.com/i/status/2124806355446079758",
-          "date": "2026-11-23",
-          "merchant": "Ayoola Minimart"
         }
       ]
     },
@@ -880,6 +924,84 @@
       ]
     },
     {
+      "name": "Antitor Provision Store",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
+          "date": "2026-12-01",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2127856627193704753",
+          "date": "2026-12-01",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2125686834256896452",
+          "date": "2026-11-25",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
+          "date": "2026-11-25",
+          "project": "Bitcoin Dua 🇬🇭"
+        }
+      ]
+    },
+    {
+      "name": "Diamond Barbing Saloon",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspw9lwf3fte6p3f9w0t63hwjny4ukfvywwvrf65dz8a9krtytyjlg928q2q",
+          "date": "2026-12-01",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2127865179186602148",
+          "date": "2026-12-01",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
+          "date": "2026-11-29",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2126319600942113151",
+          "date": "2026-11-27",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        }
+      ]
+    },
+    {
+      "name": "Preso's Food and Drinks",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
+          "date": "2026-12-02",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2128006231302234181",
+          "date": "2026-12-02",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
+          "date": "2026-11-26",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2125858229196341279",
+          "date": "2026-11-26",
+          "project": "Bitcoin Dua 🇬🇭"
+        }
+      ]
+    },
+    {
       "name": "De Rust TennisKlub",
       "count": 3,
       "posts": [
@@ -1089,38 +1211,6 @@
           "url": "https://x.com/i/status/2125667390411198687",
           "date": "2026-11-25",
           "project": "Bitcoin Aves 🇬🇭"
-        }
-      ]
-    },
-    {
-      "name": "Antitor Provision Store",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2125686834256896452",
-          "date": "2026-11-25",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
-          "date": "2026-11-25",
-          "project": "Bitcoin Dua 🇬🇭"
-        }
-      ]
-    },
-    {
-      "name": "Preso's Food and Drinks",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
-          "date": "2026-11-26",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2125858229196341279",
-          "date": "2026-11-26",
-          "project": "Bitcoin Dua 🇬🇭"
         }
       ]
     },
@@ -1349,22 +1439,6 @@
       ]
     },
     {
-      "name": "Diamond Barbing Saloon",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
-          "date": "2026-11-29",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2126319600942113151",
-          "date": "2026-11-27",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        }
-      ]
-    },
-    {
       "name": "Paulo Take Away",
       "count": 2,
       "posts": [
@@ -1583,18 +1657,18 @@
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 9,
-    "daily_average_payments": 33
+    "days_active": 10,
+    "daily_average_payments": 32
   },
   "burn_rate": {
-    "percentage": 103,
+    "percentage": 98,
     "status": "on_target",
-    "days_active": 9
+    "days_active": 10
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 291
+      "count": 309
     },
     {
       "domain": "8333.mobi",
@@ -1645,13 +1719,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 152
+      "count": 161
     },
     {
       "platform": "Nostr",
-      "count": 150
+      "count": 159
     }
   ],
-  "generated_at": "2026-12-01T19:05:01.515612+00:00",
+  "generated_at": "2026-12-02T07:05:01.817850+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
