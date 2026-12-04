@@ -252,6 +252,15 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
 .site-nav .brand-back { display: flex; align-items: center; min-height: var(--tap); padding: 0 10px 0 12px; margin-left: -12px; color: var(--heading); transition: background-color var(--t-fast) var(--ease-out); }
 .site-nav .brand-back:focus-visible { outline-offset: -3px; border-radius: 0; }
 .site-nav .brand-back[hidden], .site-nav .brand-wrap.is-back .brand-home { display: none; }
+/* No room for the wordmark beside the Menu key (large text on a narrow phone):
+   includes/inject.js measures the bar and sets .brand-tight, and only the bot
+   head shows. Screen readers still get the name. With a back arrow, the head
+   comes back too, so the link home never vanishes. */
+.site-nav.brand-tight .brand > span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.site-nav.brand-tight .brand-wrap.is-back .brand-home { display: block; }
 /* Light or dark (includes/inject.js): a key just before the tabs, spaced
    like one of them, showing the mode in use: a pixel sun while light, a
    moon while dark. On phones it sits just before Menu. */
@@ -306,7 +315,9 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
     background: var(--night); border-bottom: 1px dashed var(--line-strong);
     box-shadow: 0 -6px 0 var(--night);
 }
-.subtabs ul { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+/* A thin scrollbar stays visible: with large text the tabs can outgrow the
+   row, and a hidden scrollbar gave no sign there was more to the side */
+.subtabs ul { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
 .subtabs li { display: flex; }
 .subtabs li + li::before { content: "|"; content: "|" / ""; display: flex; align-items: center; padding: 0 var(--s1); color: var(--line-strong); }
 .subtabs a {
@@ -318,7 +329,7 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
 .subtabs a[aria-current]::before { content: "["; content: "[" / ""; }
 .subtabs a[aria-current]::after { content: "]"; content: "]" / ""; }
 .subtabs a:focus-visible { outline-offset: -3px; }
-@media (min-width: 721px) {
+@media (min-width: 45.0625em) {
     /* Anchor targets land below both sticky rows */
     .pb:has(.subtabs) :focus, .pb:has(.subtabs) [id] { scroll-margin-top: calc(var(--nav-h) + var(--tap) + 20px); }
 }
@@ -343,8 +354,10 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
 .fx-toggle .fx-state { color: var(--heading); }
 
 /* Below 820px the five tabs no longer fit beside the wordmark: they fold
-   behind the Menu key (keep in step with setupMenu in includes/inject.js) */
-@media (max-width: 819px) {
+   behind the Menu key (keep in step with setupMenu in includes/inject.js).
+   Breakpoints are in em (16px each at the default text size), so a reader
+   who enlarges their text gets the folded menu sooner: 51.1875em = 819px */
+@media (max-width: 51.1875em) {
     /* Links fold into a panel under the bar, so the wordmark always fits */
     .site-nav .nav-toggle { display: flex; }
     /* Right up against the Menu key, whose rule separates them */
@@ -366,7 +379,7 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
     .site-nav .nav-links a { min-height: 52px; padding: 0 var(--gutter); font-size: var(--fs-md); }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
     /* No section tabs on phones: they can't stick there, and the page is
        quicker to scroll than a sideways row of tabs */
     .subtabs { display: none; }

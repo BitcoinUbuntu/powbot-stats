@@ -109,6 +109,9 @@
             // Phone menu button
             setupMenu(navContainer.querySelector('.site-nav'));
 
+            // Wordmark or bot head only, whichever fits beside Menu
+            setupBrandFit(navContainer.querySelector('.site-nav'));
+
             // Light or dark switch
             setupTheme(navContainer.querySelector('.site-nav'));
         } catch (error) {
@@ -342,7 +345,8 @@
     }
 
     /**
-     * Phone menu: the nav links fold behind a button below 820px.
+     * Phone menu: the nav links fold behind a button below 820px
+     * (51.25em, so sooner when the reader has enlarged their text).
      * A disclosure (button + aria-expanded), not an ARIA menu: the links stay
      * ordinary links in the tab order once the panel is open.
      */
@@ -383,9 +387,30 @@
 
         // Widening past phone size shows the links inline; reset the state
         // Keep in step with the nav's breakpoint in css/powbot.css
-        const wide = window.matchMedia('(min-width: 820px)');
+        const wide = window.matchMedia('(min-width: 51.25em)');   // 820px at the default text size
         const reset = () => { if (wide.matches) setOpen(false); };
         if (wide.addEventListener) wide.addEventListener('change', reset);
+    }
+
+    /**
+     * With large text on a narrow phone, the wordmark pushed the Menu key off
+     * the screen. Measure instead of guessing a width: when the bar's contents
+     * overflow it, hide the wordmark text (.brand-tight in css/powbot.css) and
+     * keep the bot head. Measured afresh on every resize and once the fonts
+     * load, with the text shown, so it comes back when there is room again.
+     */
+    function setupBrandFit(nav) {
+        if (!nav) return;
+        const bar = nav.querySelector('.wrap');
+        if (!bar) return;
+        const fit = () => {
+            nav.classList.remove('brand-tight');
+            if (bar.scrollWidth > bar.clientWidth + 1) nav.classList.add('brand-tight');
+        };
+        fit();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
+        else window.addEventListener('resize', fit);
     }
 
     /**

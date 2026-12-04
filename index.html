@@ -146,7 +146,8 @@
         .error { padding: var(--s6) 0; }
         .error p:first-child { font: 700 var(--fs-md)/1.4 var(--font-text); color: var(--danger); }
 
-        @media (max-width: 720px) {
+        /* In em, in step with the nav (css/powbot.css): 45em = 720px at the default text size */
+        @media (max-width: 45em) {
             .hero .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "standby" "title" "status" "meta"; gap: var(--s2); padding-top: var(--s4); }
             .standby { grid-template-columns: 5rem minmax(0, 1fr) 5rem; }
             .sb-name { font-size: 2rem; }
