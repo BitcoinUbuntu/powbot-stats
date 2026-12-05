@@ -14,58 +14,12 @@
     }
   },
   "today": {
-    "date": "2026-12-04",
-    "payments": 15,
-    "by_type": {
-      "merchant": {
-        "count": 5
-      },
-      "project": {
-        "count": 5
-      },
-      "reviewer": {
-        "count": 5
-      }
-    },
-    "approved": 5,
+    "date": "2026-12-05",
+    "payments": 0,
+    "by_type": {},
+    "approved": 0,
     "rejected": 0,
-    "videos": [
-      {
-        "url": "https://x.com/i/status/2128916537889423552",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Chips point",
-        "platform": "X",
-        "time": "18:52"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqstcwswgc5srhnejh5syy8svlr3nke5qs3nv9pw0tx4jp5yvn7zwqcnv9w5n",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Chips point",
-        "platform": "Nostr",
-        "time": "18:51"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsd5xawjdjt65cweuqyx6g3rwt097y2h60rjpjrf9z07he0prraeeg2sa3h6",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "Peace Pot",
-        "platform": "Nostr",
-        "time": "17:59"
-      },
-      {
-        "url": "https://x.com/i/status/2128910398153769030",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "Peace Pot",
-        "platform": "X",
-        "time": "17:58"
-      },
-      {
-        "url": "https://x.com/i/status/2128808405972177139",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "Wa Ngala Hardware",
-        "platform": "X",
-        "time": "11:42"
-      }
-    ]
+    "videos": []
   },
   "last_24h": {
     "videos": [
@@ -83,9 +37,6 @@
       },
       {
         "project": "EcoBitz 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Tofo 🇲🇿"
       }
     ]
   },
@@ -184,6 +135,14 @@
       "merchant_count": 5,
       "reviewer_count": 5,
       "approved": 5,
+      "rejected": 0
+    },
+    {
+      "date": "2026-12-05",
+      "project_count": 0,
+      "merchant_count": 0,
+      "reviewer_count": 0,
+      "approved": 0,
       "rejected": 0
     }
   ],
@@ -2180,13 +2139,13 @@
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 12,
-    "daily_average_payments": 37
+    "days_active": 13,
+    "daily_average_payments": 34
   },
   "burn_rate": {
-    "percentage": 112,
+    "percentage": 104,
     "status": "on_target",
-    "days_active": 12
+    "days_active": 13
   },
   "lightning_providers": [
     {
@@ -2249,6 +2208,6 @@
       "count": 222
     }
   ],
-  "generated_at": "2026-12-04T19:05:01.339531+00:00",
+  "generated_at": "2026-12-05T07:05:01.267831+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
