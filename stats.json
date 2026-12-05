@@ -1,42 +1,88 @@
 {
   "totals": {
-    "all_payments": 446,
+    "all_payments": 461,
     "by_type": {
       "merchant": {
-        "count": 149
+        "count": 154
       },
       "project": {
-        "count": 149
+        "count": 154
       },
       "reviewer": {
-        "count": 148
+        "count": 153
       }
     }
   },
   "today": {
     "date": "2026-12-05",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 15,
+    "by_type": {
+      "merchant": {
+        "count": 5
+      },
+      "project": {
+        "count": 5
+      },
+      "reviewer": {
+        "count": 5
+      }
+    },
+    "approved": 5,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://x.com/i/status/2129282628306260359",
+        "project": "Bitcoin Ekiti 🇳🇬",
+        "merchant": "Adeopefemtelecom",
+        "platform": "X",
+        "time": "18:54"
+      },
+      {
+        "url": "https://x.com/i/status/2129102497440469173",
+        "project": "Bitcoin Sisonke 🇿🇦",
+        "merchant": "Albaytalabiid",
+        "platform": "X",
+        "time": "07:28"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqspmx4lp0srtdqd7pusdnvvcsxlnqn02allmlhwrlz7v537lwggf6q0f8w5s",
+        "project": "Bitcoin Sisonke 🇿🇦",
+        "merchant": "Albaytalabiid",
+        "platform": "Nostr",
+        "time": "07:27"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Jiyeve",
+        "platform": "Nostr",
+        "time": "07:27"
+      },
+      {
+        "url": "https://x.com/i/status/2128856603697062221",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Jiyeve",
+        "platform": "X",
+        "time": "07:26"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
-        "project": "Bitbiashara 🇰🇪"
+        "project": "Bitcoin Ekiti 🇳🇬"
       },
       {
-        "project": "Bitbiashara 🇰🇪"
+        "project": "Bitcoin Sisonke 🇿🇦"
       },
       {
-        "project": "Bitcoin Aves 🇬🇭"
+        "project": "Bitcoin Sisonke 🇿🇦"
       },
       {
-        "project": "Bitcoin Aves 🇬🇭"
+        "project": "BTC Shule 🇧🇮"
       },
       {
-        "project": "EcoBitz 🇰🇪"
+        "project": "BTC Shule 🇧🇮"
       }
     ]
   },
@@ -139,16 +185,16 @@
     },
     {
       "date": "2026-12-05",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 5,
+      "merchant_count": 5,
+      "reviewer_count": 5,
+      "approved": 5,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 148,
-    "approved": 148,
+    "total_reviewed": 153,
+    "approved": 153,
     "rejected": 0
   },
   "top_projects": [
@@ -463,6 +509,62 @@
       ]
     },
     {
+      "name": "Bitcoin Sisonke 🇿🇦",
+      "count": 10,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2129102497440469173",
+          "date": "2026-12-05",
+          "merchant": "Albaytalabiid"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspmx4lp0srtdqd7pusdnvvcsxlnqn02allmlhwrlz7v537lwggf6q0f8w5s",
+          "date": "2026-12-05",
+          "merchant": "Albaytalabiid"
+        },
+        {
+          "url": "https://x.com/i/status/2128173302539604262",
+          "date": "2026-12-02",
+          "merchant": "P.S Takeaways"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs9n6w29jnm4zmkmjnzg52t8xsqurqqlvueajfspxc3nkrwqztd6kgdprhj6",
+          "date": "2026-12-02",
+          "merchant": "P.S Takeaways"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsdvg39ke8kl3c8ze9zax78p5c4d554nv73yv45dpw5h9fcafqqa8gma0k99",
+          "date": "2026-11-30",
+          "merchant": "Mkambi"
+        },
+        {
+          "url": "https://x.com/i/status/2127118501164761361",
+          "date": "2026-11-30",
+          "merchant": "Mkambi"
+        },
+        {
+          "url": "https://x.com/i/status/2126385639524319236",
+          "date": "2026-11-27",
+          "merchant": "T-Junction fast food"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsdsu62hq099jxm33r9ytq4ww4ga3v6kuen6wf3ejertwazeg4k4tsa8d7ml",
+          "date": "2026-11-27",
+          "merchant": "T-Junction fast food"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0cau6e6752muxqrrzgcxg8jtt4fvr5l8k49rz32q4rqp4s7c2wmghf55hr",
+          "date": "2026-11-24",
+          "merchant": "P.S Takeaways"
+        },
+        {
+          "url": "https://x.com/i/status/2125277882997944480",
+          "date": "2026-11-24",
+          "merchant": "P.S Takeaways"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Ikorodu 🇳🇬",
       "count": 9,
       "posts": [
@@ -514,9 +616,65 @@
       ]
     },
     {
-      "name": "Bitcoin Ekiti 🇳🇬",
-      "count": 8,
+      "name": "BTC Shule 🇧🇮",
+      "count": 9,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2128856603697062221",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2128189019091870099",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2127472644517994794",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2126370597487653262",
+          "date": "2026-11-28",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2124967986490413496",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Ekiti 🇳🇬",
+      "count": 9,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2129282628306260359",
+          "date": "2026-12-05",
+          "merchant": "Adeopefemtelecom"
+        },
         {
           "url": "https://primal.net/e/nevent1qqspw9lwf3fte6p3f9w0t63hwjny4ukfvywwvrf65dz8a9krtytyjlg928q2q",
           "date": "2026-12-01",
@@ -602,52 +760,6 @@
           "url": "https://x.com/i/status/2124830811086258247",
           "date": "2026-11-23",
           "merchant": "Emmy Store"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Sisonke 🇿🇦",
-      "count": 8,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2128173302539604262",
-          "date": "2026-12-02",
-          "merchant": "P.S Takeaways"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs9n6w29jnm4zmkmjnzg52t8xsqurqqlvueajfspxc3nkrwqztd6kgdprhj6",
-          "date": "2026-12-02",
-          "merchant": "P.S Takeaways"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsdvg39ke8kl3c8ze9zax78p5c4d554nv73yv45dpw5h9fcafqqa8gma0k99",
-          "date": "2026-11-30",
-          "merchant": "Mkambi"
-        },
-        {
-          "url": "https://x.com/i/status/2127118501164761361",
-          "date": "2026-11-30",
-          "merchant": "Mkambi"
-        },
-        {
-          "url": "https://x.com/i/status/2126385639524319236",
-          "date": "2026-11-27",
-          "merchant": "T-Junction fast food"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsdsu62hq099jxm33r9ytq4ww4ga3v6kuen6wf3ejertwazeg4k4tsa8d7ml",
-          "date": "2026-11-27",
-          "merchant": "T-Junction fast food"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs0cau6e6752muxqrrzgcxg8jtt4fvr5l8k49rz32q4rqp4s7c2wmghf55hr",
-          "date": "2026-11-24",
-          "merchant": "P.S Takeaways"
-        },
-        {
-          "url": "https://x.com/i/status/2125277882997944480",
-          "date": "2026-11-24",
-          "merchant": "P.S Takeaways"
         }
       ]
     },
@@ -740,47 +852,6 @@
           "url": "https://x.com/i/status/2125667390411198687",
           "date": "2026-11-25",
           "merchant": "Topic's Pub"
-        }
-      ]
-    },
-    {
-      "name": "BTC Shule 🇧🇮",
-      "count": 7,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2128189019091870099",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2127472644517994794",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2126370597487653262",
-          "date": "2026-11-28",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2124967986490413496",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
         }
       ]
     },
@@ -1436,6 +1507,48 @@
       ]
     },
     {
+      "name": "Kwa Jiyeve",
+      "count": 3,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
+          "date": "2026-12-05",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2128856603697062221",
+          "date": "2026-12-05",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2126370597487653262",
+          "date": "2026-11-28",
+          "project": "BTC Shule 🇧🇮"
+        }
+      ]
+    },
+    {
+      "name": "Adeopefemtelecom",
+      "count": 3,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2129282628306260359",
+          "date": "2026-12-05",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
+          "date": "2026-11-29",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2126785802927562986",
+          "date": "2026-11-29",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        }
+      ]
+    },
+    {
       "name": "Ayoola Minimart",
       "count": 2,
       "posts": [
@@ -1756,22 +1869,6 @@
       ]
     },
     {
-      "name": "Adeopefemtelecom",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
-          "date": "2026-11-29",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2126785802927562986",
-          "date": "2026-11-29",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        }
-      ]
-    },
-    {
       "name": "Mkambi",
       "count": 2,
       "posts": [
@@ -2060,6 +2157,22 @@
       ]
     },
     {
+      "name": "Albaytalabiid",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2129102497440469173",
+          "date": "2026-12-05",
+          "project": "Bitcoin Sisonke 🇿🇦"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspmx4lp0srtdqd7pusdnvvcsxlnqn02allmlhwrlz7v537lwggf6q0f8w5s",
+          "date": "2026-12-05",
+          "project": "Bitcoin Sisonke 🇿🇦"
+        }
+      ]
+    },
+    {
       "name": "Nakamoto Coffee",
       "count": 1,
       "posts": [
@@ -2078,17 +2191,6 @@
           "url": "https://primal.net/e/nevent1qqsyjr5mza76x0a25v7k35p3mn50w23h7jsa372zjqcf64862pjzzlgzkt0wf",
           "date": "2026-11-28",
           "project": "EcoBitz 🇰🇪"
-        }
-      ]
-    },
-    {
-      "name": "Kwa Jiyeve",
-      "count": 1,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2126370597487653262",
-          "date": "2026-11-28",
-          "project": "BTC Shule 🇧🇮"
         }
       ]
     },
@@ -2140,25 +2242,25 @@
   "launch": {
     "date": "Nov 23",
     "days_active": 13,
-    "daily_average_payments": 34
+    "daily_average_payments": 35
   },
   "burn_rate": {
-    "percentage": 104,
+    "percentage": 107,
     "status": "on_target",
     "days_active": 13
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 431
+      "count": 444
+    },
+    {
+      "domain": "rurbit.com",
+      "count": 9
     },
     {
       "domain": "8333.mobi",
       "count": 8
-    },
-    {
-      "domain": "rurbit.com",
-      "count": 7
     }
   ],
   "countries": [
@@ -2201,13 +2303,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 224
+      "count": 233
     },
     {
       "platform": "Nostr",
-      "count": 222
+      "count": 228
     }
   ],
-  "generated_at": "2026-12-05T07:05:01.267831+00:00",
+  "generated_at": "2026-12-05T19:05:02.097722+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
