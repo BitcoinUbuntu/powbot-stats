@@ -1,74 +1,31 @@
 {
   "totals": {
-    "all_payments": 461,
+    "all_payments": 464,
     "by_type": {
       "merchant": {
-        "count": 154
+        "count": 155
       },
       "project": {
-        "count": 154
+        "count": 155
       },
       "reviewer": {
-        "count": 153
+        "count": 154
       }
     }
   },
   "today": {
-    "date": "2026-12-05",
-    "payments": 15,
-    "by_type": {
-      "merchant": {
-        "count": 5
-      },
-      "project": {
-        "count": 5
-      },
-      "reviewer": {
-        "count": 5
-      }
-    },
-    "approved": 5,
+    "date": "2026-12-06",
+    "payments": 0,
+    "by_type": {},
+    "approved": 0,
     "rejected": 0,
-    "videos": [
-      {
-        "url": "https://x.com/i/status/2129282628306260359",
-        "project": "Bitcoin Ekiti 🇳🇬",
-        "merchant": "Adeopefemtelecom",
-        "platform": "X",
-        "time": "18:54"
-      },
-      {
-        "url": "https://x.com/i/status/2129102497440469173",
-        "project": "Bitcoin Sisonke 🇿🇦",
-        "merchant": "Albaytalabiid",
-        "platform": "X",
-        "time": "07:28"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqspmx4lp0srtdqd7pusdnvvcsxlnqn02allmlhwrlz7v537lwggf6q0f8w5s",
-        "project": "Bitcoin Sisonke 🇿🇦",
-        "merchant": "Albaytalabiid",
-        "platform": "Nostr",
-        "time": "07:27"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
-        "project": "BTC Shule 🇧🇮",
-        "merchant": "Kwa Jiyeve",
-        "platform": "Nostr",
-        "time": "07:27"
-      },
-      {
-        "url": "https://x.com/i/status/2128856603697062221",
-        "project": "BTC Shule 🇧🇮",
-        "merchant": "Kwa Jiyeve",
-        "platform": "X",
-        "time": "07:26"
-      }
-    ]
+    "videos": []
   },
   "last_24h": {
     "videos": [
+      {
+        "project": "Bitcoin Ekiti 🇳🇬"
+      },
       {
         "project": "Bitcoin Ekiti 🇳🇬"
       },
@@ -185,16 +142,24 @@
     },
     {
       "date": "2026-12-05",
-      "project_count": 5,
-      "merchant_count": 5,
-      "reviewer_count": 5,
-      "approved": 5,
+      "project_count": 6,
+      "merchant_count": 6,
+      "reviewer_count": 6,
+      "approved": 6,
+      "rejected": 0
+    },
+    {
+      "date": "2026-12-06",
+      "project_count": 0,
+      "merchant_count": 0,
+      "reviewer_count": 0,
+      "approved": 0,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 153,
-    "approved": 153,
+    "total_reviewed": 154,
+    "approved": 154,
     "rejected": 0
   },
   "top_projects": [
@@ -565,6 +530,62 @@
       ]
     },
     {
+      "name": "Bitcoin Ekiti 🇳🇬",
+      "count": 10,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy25v8mtf2h82vkkyjc40ru3rkwge2sk8twcxlcj3amsqjek7wvqshpc8r3",
+          "date": "2026-12-05",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://x.com/i/status/2129282628306260359",
+          "date": "2026-12-05",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspw9lwf3fte6p3f9w0t63hwjny4ukfvywwvrf65dz8a9krtytyjlg928q2q",
+          "date": "2026-12-01",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://x.com/i/status/2127865179186602148",
+          "date": "2026-12-01",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
+          "date": "2026-11-29",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://x.com/i/status/2126785802927562986",
+          "date": "2026-11-29",
+          "merchant": "Adeopefemtelecom"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
+          "date": "2026-11-29",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://x.com/i/status/2126319600942113151",
+          "date": "2026-11-27",
+          "merchant": "Diamond Barbing Saloon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
+          "date": "2026-11-23",
+          "merchant": "Ayoola Minimart"
+        },
+        {
+          "url": "https://x.com/i/status/2124806355446079758",
+          "date": "2026-11-23",
+          "merchant": "Ayoola Minimart"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Ikorodu 🇳🇬",
       "count": 9,
       "posts": [
@@ -663,57 +684,6 @@
           "url": "https://x.com/i/status/2124967986490413496",
           "date": "2026-11-24",
           "merchant": "Kwa Innocent"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Ekiti 🇳🇬",
-      "count": 9,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2129282628306260359",
-          "date": "2026-12-05",
-          "merchant": "Adeopefemtelecom"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspw9lwf3fte6p3f9w0t63hwjny4ukfvywwvrf65dz8a9krtytyjlg928q2q",
-          "date": "2026-12-01",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://x.com/i/status/2127865179186602148",
-          "date": "2026-12-01",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
-          "date": "2026-11-29",
-          "merchant": "Adeopefemtelecom"
-        },
-        {
-          "url": "https://x.com/i/status/2126785802927562986",
-          "date": "2026-11-29",
-          "merchant": "Adeopefemtelecom"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsg2zkh798wss7vcdu4up90clxuec4mugfgamc8lvksy0czkrltzfqa6c2rj",
-          "date": "2026-11-29",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://x.com/i/status/2126319600942113151",
-          "date": "2026-11-27",
-          "merchant": "Diamond Barbing Saloon"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
-          "date": "2026-11-23",
-          "merchant": "Ayoola Minimart"
-        },
-        {
-          "url": "https://x.com/i/status/2124806355446079758",
-          "date": "2026-11-23",
-          "merchant": "Ayoola Minimart"
         }
       ]
     },
@@ -1507,6 +1477,32 @@
       ]
     },
     {
+      "name": "Adeopefemtelecom",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy25v8mtf2h82vkkyjc40ru3rkwge2sk8twcxlcj3amsqjek7wvqshpc8r3",
+          "date": "2026-12-05",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2129282628306260359",
+          "date": "2026-12-05",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
+          "date": "2026-11-29",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2126785802927562986",
+          "date": "2026-11-29",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        }
+      ]
+    },
+    {
       "name": "Kwa Jiyeve",
       "count": 3,
       "posts": [
@@ -1524,27 +1520,6 @@
           "url": "https://x.com/i/status/2126370597487653262",
           "date": "2026-11-28",
           "project": "BTC Shule 🇧🇮"
-        }
-      ]
-    },
-    {
-      "name": "Adeopefemtelecom",
-      "count": 3,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2129282628306260359",
-          "date": "2026-12-05",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsx9sggc52vh0lx6268kr9hdv0qc76fee2nvatjwvyqhmq26khvqrq4wg6vf",
-          "date": "2026-11-29",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2126785802927562986",
-          "date": "2026-11-29",
-          "project": "Bitcoin Ekiti 🇳🇬"
         }
       ]
     },
@@ -2241,18 +2216,18 @@
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 13,
-    "daily_average_payments": 35
+    "days_active": 14,
+    "daily_average_payments": 33
   },
   "burn_rate": {
-    "percentage": 107,
+    "percentage": 100,
     "status": "on_target",
-    "days_active": 13
+    "days_active": 14
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 444
+      "count": 447
     },
     {
       "domain": "rurbit.com",
@@ -2307,9 +2282,9 @@
     },
     {
       "platform": "Nostr",
-      "count": 228
+      "count": 231
     }
   ],
-  "generated_at": "2026-12-05T19:05:02.097722+00:00",
+  "generated_at": "2026-12-06T07:05:01.420811+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
