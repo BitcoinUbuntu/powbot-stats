@@ -1,35 +1,49 @@
 {
   "totals": {
-    "all_payments": 518,
+    "all_payments": 524,
     "by_type": {
       "merchant": {
-        "count": 173
+        "count": 175
       },
       "project": {
-        "count": 173
+        "count": 175
       },
       "reviewer": {
-        "count": 172
+        "count": 174
       }
     }
   },
   "today": {
     "date": "2026-12-07",
-    "payments": 27,
+    "payments": 33,
     "by_type": {
       "merchant": {
-        "count": 9
+        "count": 11
       },
       "project": {
-        "count": 9
+        "count": 11
       },
       "reviewer": {
-        "count": 9
+        "count": 11
       }
     },
-    "approved": 9,
+    "approved": 11,
     "rejected": 0,
     "videos": [
+      {
+        "url": "https://primal.net/e/nevent1qqstle75rdln6e87v7us3mr759dr8a8yqcpaps060jghqvzlc6m7prqavj4z2",
+        "project": "Bitcoin Anambra 🇳🇬",
+        "merchant": "Nelly's Blend",
+        "platform": "Nostr",
+        "time": "17:42"
+      },
+      {
+        "url": "https://x.com/i/status/2129917197984370912",
+        "project": "Bitcoin Anambra 🇳🇬",
+        "merchant": "Nelly's Blend",
+        "platform": "X",
+        "time": "14:59"
+      },
       {
         "url": "https://x.com/i/status/2129538633237434554",
         "project": "BitKwa 🇳🇬",
@@ -98,6 +112,12 @@
   "last_24h": {
     "videos": [
       {
+        "project": "Bitcoin Anambra 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Anambra 🇳🇬"
+      },
+      {
         "project": "BitKwa 🇳🇬"
       },
       {
@@ -123,33 +143,6 @@
       },
       {
         "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "Bitcoin Dua 🇬🇭"
-      },
-      {
-        "project": "Bitcoin Dua 🇬🇭"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
       }
     ]
   },
@@ -268,16 +261,16 @@
     },
     {
       "date": "2026-12-07",
-      "project_count": 9,
-      "merchant_count": 9,
-      "reviewer_count": 9,
-      "approved": 9,
+      "project_count": 11,
+      "merchant_count": 11,
+      "reviewer_count": 11,
+      "approved": 11,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 172,
-    "approved": 172,
+    "total_reviewed": 174,
+    "approved": 174,
     "rejected": 0
   },
   "top_projects": [
@@ -1263,6 +1256,22 @@
           "url": "https://primal.net/e/nevent1qqs0pe0l8pxr4f07ccnyna5rulzn647320dp0hvyx8qfrnesrmta9qg7c8r9t",
           "date": "2026-11-30",
           "merchant": "Abebo Vegez"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Anambra 🇳🇬",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqstle75rdln6e87v7us3mr759dr8a8yqcpaps060jghqvzlc6m7prqavj4z2",
+          "date": "2026-12-07",
+          "merchant": "Nelly's Blend"
+        },
+        {
+          "url": "https://x.com/i/status/2129917197984370912",
+          "date": "2026-12-07",
+          "merchant": "Nelly's Blend"
         }
       ]
     }
@@ -2470,6 +2479,22 @@
       ]
     },
     {
+      "name": "Nelly's Blend",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqstle75rdln6e87v7us3mr759dr8a8yqcpaps060jghqvzlc6m7prqavj4z2",
+          "date": "2026-12-07",
+          "project": "Bitcoin Anambra 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2129917197984370912",
+          "date": "2026-12-07",
+          "project": "Bitcoin Anambra 🇳🇬"
+        }
+      ]
+    },
+    {
       "name": "Nakamoto Coffee",
       "count": 1,
       "posts": [
@@ -2542,14 +2567,14 @@
     "daily_average_payments": 34
   },
   "burn_rate": {
-    "percentage": 104,
+    "percentage": 105,
     "status": "on_target",
     "days_active": 15
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 501
+      "count": 507
     },
     {
       "domain": "rurbit.com",
@@ -2569,7 +2594,7 @@
     {
       "flag": "🇳🇬",
       "country": "Nigeria",
-      "count": 4
+      "count": 5
     },
     {
       "flag": "🇿🇦",
@@ -2600,13 +2625,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 260
+      "count": 263
     },
     {
       "platform": "Nostr",
-      "count": 258
+      "count": 261
     }
   ],
-  "generated_at": "2026-12-07T07:05:01.493749+00:00",
+  "generated_at": "2026-12-07T19:05:01.710445+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
