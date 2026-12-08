@@ -1,29 +1,150 @@
 {
   "totals": {
-    "all_payments": 542,
+    "all_payments": 575,
     "by_type": {
       "merchant": {
-        "count": 181
+        "count": 192
       },
       "project": {
-        "count": 181
+        "count": 192
       },
       "reviewer": {
-        "count": 180
+        "count": 191
       }
     }
   },
   "today": {
     "date": "2026-12-08",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 33,
+    "by_type": {
+      "merchant": {
+        "count": 11
+      },
+      "project": {
+        "count": 11
+      },
+      "reviewer": {
+        "count": 11
+      }
+    },
+    "approved": 11,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://primal.net/e/nevent1qqsgny8d7nn6yjvlemdue9rugqd46ef4uqwvyc853aj6c5s92y4ux4q6lruqk",
+        "project": "Bitcoin NextGen 🇳🇬",
+        "merchant": "Emmy Store",
+        "platform": "Nostr",
+        "time": "14:07"
+      },
+      {
+        "url": "https://x.com/i/status/2130281875818401950",
+        "project": "Bitcoin NextGen 🇳🇬",
+        "merchant": "Emmy Store",
+        "platform": "X",
+        "time": "14:06"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs2yw932vrg8hxsdcsrl99ddf54m3lyg07nzxx35727mftz7u5y20q46y994",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Judy's grocery & fruits",
+        "platform": "Nostr",
+        "time": "09:41"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqspmkz9cwgxf0j43qmjhtgv4pkls2ljn02uneydfgps0rtzuh402kgrjk8hp",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Daily Need Groceries",
+        "platform": "Nostr",
+        "time": "09:41"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs2kfp6t8wm53yh64fpgnghalx8y0xl2varfdltapjtsx3f6y55vygwmvphp",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Alice Luzendos Greens",
+        "platform": "Nostr",
+        "time": "09:40"
+      },
+      {
+        "url": "https://x.com/i/status/2130227726921396584",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Alice Luzendos Greens",
+        "platform": "X",
+        "time": "09:40"
+      },
+      {
+        "url": "https://x.com/i/status/2130227730163564560",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Judy's grocery & fruits",
+        "platform": "X",
+        "time": "09:39"
+      },
+      {
+        "url": "https://x.com/i/status/2130227733896810862",
+        "project": "Bitcoin Victoria Falls 🇿🇲",
+        "merchant": "Daily Need Groceries",
+        "platform": "X",
+        "time": "09:39"
+      },
+      {
+        "url": "https://x.com/i/status/2130205270001246285",
+        "project": "Bitcoin Karoo 🇿🇦",
+        "merchant": "Nakamoto Coffee",
+        "platform": "X",
+        "time": "08:06"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsv5ve7hjqtlyfmdlwsggkl2appxtjqzcuxddrevgtj828l6hzqzvcgcf3rs",
+        "project": "Bitcoin Ikorodu 🇳🇬",
+        "merchant": "Alvin Game House",
+        "platform": "Nostr",
+        "time": "08:05"
+      },
+      {
+        "url": "https://x.com/i/status/2130101568317878448",
+        "project": "Bitcoin Ikorodu 🇳🇬",
+        "merchant": "Alvin Game House",
+        "platform": "X",
+        "time": "08:03"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
+        "project": "Bitcoin NextGen 🇳🇬"
+      },
+      {
+        "project": "Bitcoin NextGen 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Victoria Falls 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Karoo 🇿🇦"
+      },
+      {
+        "project": "Bitcoin Ikorodu 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Ikorodu 🇳🇬"
+      },
+      {
         "project": "BTC Shule 🇧🇮"
       },
       {
@@ -40,12 +161,6 @@
       },
       {
         "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "Bitcoin Anambra 🇳🇬"
-      },
-      {
-        "project": "Bitcoin Anambra 🇳🇬"
       }
     ]
   },
@@ -172,19 +287,115 @@
     },
     {
       "date": "2026-12-08",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 11,
+      "merchant_count": 11,
+      "reviewer_count": 11,
+      "approved": 11,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 180,
-    "approved": 180,
+    "total_reviewed": 191,
+    "approved": 191,
     "rejected": 0
   },
   "top_projects": [
+    {
+      "name": "Bitcoin Victoria Falls 🇿🇲",
+      "count": 18,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2yw932vrg8hxsdcsrl99ddf54m3lyg07nzxx35727mftz7u5y20q46y994",
+          "date": "2026-12-08",
+          "merchant": "Judy's grocery & fruits"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspmkz9cwgxf0j43qmjhtgv4pkls2ljn02uneydfgps0rtzuh402kgrjk8hp",
+          "date": "2026-12-08",
+          "merchant": "Daily Need Groceries"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2kfp6t8wm53yh64fpgnghalx8y0xl2varfdltapjtsx3f6y55vygwmvphp",
+          "date": "2026-12-08",
+          "merchant": "Alice Luzendos Greens"
+        },
+        {
+          "url": "https://x.com/i/status/2130227726921396584",
+          "date": "2026-12-08",
+          "merchant": "Alice Luzendos Greens"
+        },
+        {
+          "url": "https://x.com/i/status/2130227730163564560",
+          "date": "2026-12-08",
+          "merchant": "Judy's grocery & fruits"
+        },
+        {
+          "url": "https://x.com/i/status/2130227733896810862",
+          "date": "2026-12-08",
+          "merchant": "Daily Need Groceries"
+        },
+        {
+          "url": "https://x.com/i/status/2128458464154542275",
+          "date": "2026-12-03",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2128458456831295561",
+          "date": "2026-12-03",
+          "merchant": "Mundayam Restaurant"
+        },
+        {
+          "url": "https://x.com/i/status/2128458460274594262",
+          "date": "2026-12-03",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstxassyg54vydgu98r8ms59eduxlpvgy4484ngd4sqm93dzkrp2rchmm654",
+          "date": "2026-12-03",
+          "merchant": "Mundayam Restaurant"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqd5y7v7ney67w8qeggpzlpfh837ardndpvy45nphqgvzcg04vrpqyy5zj3",
+          "date": "2026-12-03",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstsrwfclhhmhqv58e5hm5kgyw3lfngpqc7ctvugxeugh3ncxtuwpchrm9l5",
+          "date": "2026-12-03",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszxc8d8exjhdc3s6xqdchjp5fqjzkjdt56uu39e43a5r8z7jy8lkct8pn24",
+          "date": "2026-11-25",
+          "merchant": "Sombo Groceries"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8xjvsycmu333gpptlw9te074zpree9s3y233r9myt04nndq9pn4suqa6qa",
+          "date": "2026-11-25",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqgtmzxeagv6v6twjqya5w8sk6ktyvcmfktsf0zu0cdkzt8xaspmqm9tzda",
+          "date": "2026-11-25",
+          "merchant": "Doris Mweetwa's Grocery"
+        },
+        {
+          "url": "https://x.com/i/status/2125592143020609667",
+          "date": "2026-11-25",
+          "merchant": "Sombo Groceries"
+        },
+        {
+          "url": "https://x.com/i/status/2125592138327191620",
+          "date": "2026-11-25",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2125592134396825686",
+          "date": "2026-11-25",
+          "merchant": "Doris Mweetwa's Grocery"
+        }
+      ]
+    },
     {
       "name": "Bitcoin Githurai 🇰🇪",
       "count": 12,
@@ -248,72 +459,6 @@
           "url": "https://x.com/i/status/2126203025303937336",
           "date": "2026-11-27",
           "merchant": "Mercy Groceries"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Victoria Falls 🇿🇲",
-      "count": 12,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2128458464154542275",
-          "date": "2026-12-03",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://x.com/i/status/2128458456831295561",
-          "date": "2026-12-03",
-          "merchant": "Mundayam Restaurant"
-        },
-        {
-          "url": "https://x.com/i/status/2128458460274594262",
-          "date": "2026-12-03",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstxassyg54vydgu98r8ms59eduxlpvgy4484ngd4sqm93dzkrp2rchmm654",
-          "date": "2026-12-03",
-          "merchant": "Mundayam Restaurant"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqd5y7v7ney67w8qeggpzlpfh837ardndpvy45nphqgvzcg04vrpqyy5zj3",
-          "date": "2026-12-03",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstsrwfclhhmhqv58e5hm5kgyw3lfngpqc7ctvugxeugh3ncxtuwpchrm9l5",
-          "date": "2026-12-03",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqszxc8d8exjhdc3s6xqdchjp5fqjzkjdt56uu39e43a5r8z7jy8lkct8pn24",
-          "date": "2026-11-25",
-          "merchant": "Sombo Groceries"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8xjvsycmu333gpptlw9te074zpree9s3y233r9myt04nndq9pn4suqa6qa",
-          "date": "2026-11-25",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqgtmzxeagv6v6twjqya5w8sk6ktyvcmfktsf0zu0cdkzt8xaspmqm9tzda",
-          "date": "2026-11-25",
-          "merchant": "Doris Mweetwa's Grocery"
-        },
-        {
-          "url": "https://x.com/i/status/2125592143020609667",
-          "date": "2026-11-25",
-          "merchant": "Sombo Groceries"
-        },
-        {
-          "url": "https://x.com/i/status/2125592138327191620",
-          "date": "2026-11-25",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://x.com/i/status/2125592134396825686",
-          "date": "2026-11-25",
-          "merchant": "Doris Mweetwa's Grocery"
         }
       ]
     },
@@ -643,6 +788,67 @@
       ]
     },
     {
+      "name": "Bitcoin Ikorodu 🇳🇬",
+      "count": 11,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsv5ve7hjqtlyfmdlwsggkl2appxtjqzcuxddrevgtj828l6hzqzvcgcf3rs",
+          "date": "2026-12-08",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://x.com/i/status/2130101568317878448",
+          "date": "2026-12-08",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszkthytet922twmxc4lvulkt3naszvhwj4nq92p6msnrchpcl2uhc4xn6sq",
+          "date": "2026-12-03",
+          "merchant": "Omega Cut"
+        },
+        {
+          "url": "https://x.com/i/status/2123117849371623843",
+          "date": "2026-12-03",
+          "merchant": "Omega Cut"
+        },
+        {
+          "url": "https://x.com/i/status/2118425363860656259",
+          "date": "2026-12-01",
+          "merchant": "SMG Electronics Store"
+        },
+        {
+          "url": "https://x.com/i/status/2116104772935700661",
+          "date": "2026-11-30",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgtcdfdp9ljuay54tfc9jqfzkw8dktw40hra96nqgx3pj4s0j34gsye4y22",
+          "date": "2026-11-30",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg5e0l4khstvcwnvh33ctaw97y5elhc32sutumzahh8haae4rqg3cqghxxd",
+          "date": "2026-11-25",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://x.com/i/status/2124214086221316247",
+          "date": "2026-11-25",
+          "merchant": "Alvin Game House"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsrvwgxjjr6gttkhqtrvrnf9danju4w8lk2u2acx7ghmlkljdcfwnsuw3vet",
+          "date": "2026-11-24",
+          "merchant": "Omega Cut"
+        },
+        {
+          "url": "https://x.com/i/status/2114059508255490490",
+          "date": "2026-11-24",
+          "merchant": "Omega Cut"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Dombo 🇲🇿",
       "count": 10,
       "posts": [
@@ -867,60 +1073,19 @@
       ]
     },
     {
-      "name": "Bitcoin Ikorodu 🇳🇬",
-      "count": 9,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqszkthytet922twmxc4lvulkt3naszvhwj4nq92p6msnrchpcl2uhc4xn6sq",
-          "date": "2026-12-03",
-          "merchant": "Omega Cut"
-        },
-        {
-          "url": "https://x.com/i/status/2123117849371623843",
-          "date": "2026-12-03",
-          "merchant": "Omega Cut"
-        },
-        {
-          "url": "https://x.com/i/status/2118425363860656259",
-          "date": "2026-12-01",
-          "merchant": "SMG Electronics Store"
-        },
-        {
-          "url": "https://x.com/i/status/2116104772935700661",
-          "date": "2026-11-30",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgtcdfdp9ljuay54tfc9jqfzkw8dktw40hra96nqgx3pj4s0j34gsye4y22",
-          "date": "2026-11-30",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsg5e0l4khstvcwnvh33ctaw97y5elhc32sutumzahh8haae4rqg3cqghxxd",
-          "date": "2026-11-25",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://x.com/i/status/2124214086221316247",
-          "date": "2026-11-25",
-          "merchant": "Alvin Game House"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsrvwgxjjr6gttkhqtrvrnf9danju4w8lk2u2acx7ghmlkljdcfwnsuw3vet",
-          "date": "2026-11-24",
-          "merchant": "Omega Cut"
-        },
-        {
-          "url": "https://x.com/i/status/2114059508255490490",
-          "date": "2026-11-24",
-          "merchant": "Omega Cut"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin NextGen 🇳🇬",
-      "count": 8,
+      "count": 10,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsgny8d7nn6yjvlemdue9rugqd46ef4uqwvyc853aj6c5s92y4ux4q6lruqk",
+          "date": "2026-12-08",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2130281875818401950",
+          "date": "2026-12-08",
+          "merchant": "Emmy Store"
+        },
         {
           "url": "https://x.com/i/status/2128124509387444428",
           "date": "2026-12-02",
@@ -965,8 +1130,13 @@
     },
     {
       "name": "Bitcoin Karoo 🇿🇦",
-      "count": 8,
+      "count": 9,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2130205270001246285",
+          "date": "2026-12-08",
+          "merchant": "Nakamoto Coffee"
+        },
         {
           "url": "https://x.com/i/status/2128417333626466492",
           "date": "2026-12-03",
@@ -1261,35 +1431,19 @@
       ]
     },
     {
-      "name": "Madam Highway Restaurant",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs94eh8lf4j6hfn640am4reagem707khef5h8r0dqhhkywrc9dljqsczkcyk",
-          "date": "2026-11-30",
-          "project": "Bit-Fitness 🇿🇦"
-        },
-        {
-          "url": "https://x.com/i/status/2127306093638639832",
-          "date": "2026-11-30",
-          "project": "Bit-Fitness 🇿🇦"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsda9uvnvgjc0yuhl8r0uer8wh33t384yqr4qa8awea84tj2hhkt0gmwnd77",
-          "date": "2026-11-23",
-          "project": "Bit-Fitness 🇿🇦"
-        },
-        {
-          "url": "https://x.com/i/status/2124778895325212674",
-          "date": "2026-11-23",
-          "project": "Bit-Fitness 🇿🇦"
-        }
-      ]
-    },
-    {
       "name": "Alvin Game House",
-      "count": 4,
+      "count": 6,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsv5ve7hjqtlyfmdlwsggkl2appxtjqzcuxddrevgtj828l6hzqzvcgcf3rs",
+          "date": "2026-12-08",
+          "project": "Bitcoin Ikorodu 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2130101568317878448",
+          "date": "2026-12-08",
+          "project": "Bitcoin Ikorodu 🇳🇬"
+        },
         {
           "url": "https://x.com/i/status/2116104772935700661",
           "date": "2026-11-30",
@@ -1314,8 +1468,18 @@
     },
     {
       "name": "Emmy Store",
-      "count": 4,
+      "count": 6,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsgny8d7nn6yjvlemdue9rugqd46ef4uqwvyc853aj6c5s92y4ux4q6lruqk",
+          "date": "2026-12-08",
+          "project": "Bitcoin NextGen 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2130281875818401950",
+          "date": "2026-12-08",
+          "project": "Bitcoin NextGen 🇳🇬"
+        },
         {
           "url": "https://primal.net/e/nevent1qqs0ksfgntrnzsrhvh5lr9jewdw3nc3xtkk9dp4ud9cq7md85nkgxas090lz9",
           "date": "2026-11-30",
@@ -1335,6 +1499,32 @@
           "url": "https://x.com/i/status/2124830811086258247",
           "date": "2026-11-23",
           "project": "Bitcoin NextGen 🇳🇬"
+        }
+      ]
+    },
+    {
+      "name": "Madam Highway Restaurant",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs94eh8lf4j6hfn640am4reagem707khef5h8r0dqhhkywrc9dljqsczkcyk",
+          "date": "2026-11-30",
+          "project": "Bit-Fitness 🇿🇦"
+        },
+        {
+          "url": "https://x.com/i/status/2127306093638639832",
+          "date": "2026-11-30",
+          "project": "Bit-Fitness 🇿🇦"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsda9uvnvgjc0yuhl8r0uer8wh33t384yqr4qa8awea84tj2hhkt0gmwnd77",
+          "date": "2026-11-23",
+          "project": "Bit-Fitness 🇿🇦"
+        },
+        {
+          "url": "https://x.com/i/status/2124778895325212674",
+          "date": "2026-11-23",
+          "project": "Bit-Fitness 🇿🇦"
         }
       ]
     },
@@ -2485,12 +2675,65 @@
     },
     {
       "name": "Nakamoto Coffee",
-      "count": 1,
+      "count": 2,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2130205270001246285",
+          "date": "2026-12-08",
+          "project": "Bitcoin Karoo 🇿🇦"
+        },
         {
           "url": "https://x.com/i/status/2126192857195163867",
           "date": "2026-11-27",
           "project": "Bitcoin Karoo 🇿🇦"
+        }
+      ]
+    },
+    {
+      "name": "Alice Luzendos Greens",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2kfp6t8wm53yh64fpgnghalx8y0xl2varfdltapjtsx3f6y55vygwmvphp",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2130227726921396584",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        }
+      ]
+    },
+    {
+      "name": "Daily Need Groceries",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqspmkz9cwgxf0j43qmjhtgv4pkls2ljn02uneydfgps0rtzuh402kgrjk8hp",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2130227733896810862",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        }
+      ]
+    },
+    {
+      "name": "Judy's grocery & fruits",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2yw932vrg8hxsdcsrl99ddf54m3lyg07nzxx35727mftz7u5y20q46y994",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2130227730163564560",
+          "date": "2026-12-08",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
         }
       ]
     },
@@ -2553,17 +2796,17 @@
   "launch": {
     "date": "Nov 23",
     "days_active": 16,
-    "daily_average_payments": 33
+    "daily_average_payments": 35
   },
   "burn_rate": {
-    "percentage": 102,
+    "percentage": 108,
     "status": "on_target",
     "days_active": 16
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 523
+      "count": 554
     },
     {
       "domain": "rurbit.com",
@@ -2571,7 +2814,7 @@
     },
     {
       "domain": "8333.mobi",
-      "count": 8
+      "count": 10
     }
   ],
   "countries": [
@@ -2614,13 +2857,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 272
+      "count": 290
     },
     {
       "platform": "Nostr",
-      "count": 270
+      "count": 285
     }
   ],
-  "generated_at": "2026-12-08T07:05:01.495920+00:00",
+  "generated_at": "2026-12-08T19:05:02.047183+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
