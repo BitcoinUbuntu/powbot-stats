@@ -19,6 +19,10 @@
             } catch (e) { /* storage blocked: the defaults, light with effects on */ }
         })();
     </script>
+    <!-- Current epoch dates and name. Edit epoch-config.js at each rollover.
+         Loaded here, not with the other scripts, so the heading below can name
+         the epoch before the page first paints. -->
+    <script src="epoch-config.js"></script>
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -206,7 +210,19 @@
                     <span class="sb-side sb-batt"><span class="sb-bars"></span><span class="sb-battery"></span><span class="sb-cap"></span></span>
                 </div>
                 <div class="hero-title">
-                    <h1 id="epoch-title">Epoch 6 stats</h1>
+                    <h1 id="epoch-title">Epoch 7 stats</h1>
+                    <script>
+                        // Name the epoch from epoch-config.js straight away, so a
+                        // stale name never shows while the live data loads.
+                        // applyEpochLabels() sets it again once stats.json is in.
+                        (function () {
+                            var e = window.POWBOT_EPOCH;
+                            if (!e) return;
+                            var over = Date.now() >= Date.parse(e.end);
+                            document.getElementById('epoch-title').textContent =
+                                (e.name || 'Epoch ' + e.number) + (over ? ' results' : ' stats');
+                        })();
+                    </script>
                 </div>
                 <!-- Readouts filled by renderStatus() -->
                 <div class="epoch-status" id="epoch-status" role="group" aria-label="Epoch at a glance">
@@ -255,8 +271,6 @@
     <!-- Footer (loaded from includes/footer.html) -->
     <div id="site-footer"></div>
 
-    <!-- Current epoch dates and name. Edit epoch-config.js at each rollover. -->
-    <script src="epoch-config.js"></script>
     <!-- Finished epochs and the shared "Every epoch" block -->
     <script src="epochs.js"></script>
     <script src="flags.js"></script>
