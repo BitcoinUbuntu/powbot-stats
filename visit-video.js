@@ -19,13 +19,17 @@
 //
 // The video files come from visit-videos.json (post URL -> video URL, type,
 // size, length), built by scripts/resolve_visit_videos.py from each note's
-// imeta tag. Every page reads it through loadVisitVideos(), so the source
-// changes in one place: the repo copy for now; once the server serves the
-// file next to tracker-data.json, loadSource() below calls fetchLiveData.
+// imeta tag. The server runs it every 5 minutes against the fresh export and
+// serves the result next to tracker-data.json, so pages read it like the
+// tracker: the VPS first, the copy committed in this repo if that fails
+// (fetchLiveData, data-source.js). Every page reads it through
+// loadVisitVideos(), so the source changes in one place: loadSource() below.
 (function () {
     const VIDEO_FILE = 'visit-videos.json';
 
     function loadSource() {
+        if (window.fetchLiveData) return window.fetchLiveData(VIDEO_FILE);
+        // A page without data-source.js: the repo copy alone
         return fetch(VIDEO_FILE + '?t=' + Date.now()).then(r => {
             if (!r.ok) throw new Error(VIDEO_FILE + ': HTTP ' + r.status);
             return r.json();
