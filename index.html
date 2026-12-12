@@ -139,6 +139,14 @@
            switch under it, one line of note, then the rows */
         .standings .board-bar, .standings .section-head { flex-direction: column; align-items: flex-start; gap: var(--s3); margin-bottom: var(--s3); }
         .standings .board-note, .standings .section-note { margin: 0 0 var(--s3); font-size: var(--fs-sm); color: var(--muted); min-height: 1.55em; }
+        /* Featured visit: the video (the shared .visit-video screen, css/powbot.css)
+           beside who, where and when; stacked on phones */
+        .featured { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s4) var(--s6); align-items: start; }
+        .featured-info { display: grid; gap: var(--s3); justify-items: start; }
+        .featured-what { margin: 0; font: 700 var(--fs-md)/1.4 var(--font-text); color: var(--muted); overflow-wrap: anywhere; }
+        .featured-what a { color: var(--text); }
+        .featured-when { margin: 0; color: var(--muted); font: 400 var(--fs-xs)/1 var(--font-mono); }
+        .featured-info .btn { margin-top: var(--s2); }
         /* Highlights: the figures, their notes, then the per-day chart */
         .daily { margin-top: var(--s6); }
         .daily h3 { margin: 0 0 var(--s2); font-size: 1.5rem; }
@@ -164,6 +172,7 @@
             .mascot { width: 112px; }
             .summary { font-size: var(--fs-base); }
             .countries { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+            .featured { grid-template-columns: minmax(0, 1fr); }
             .standings { grid-template-columns: minmax(0, 1fr); }
             .board-note { min-height: 3.1em; }
             .board-bar h2 { font-size: 1.75rem; }
@@ -277,6 +286,8 @@
     <!-- The Countries globe -->
     <script src="globe.js"></script>
     <script src="visits.js"></script>
+    <!-- renderVisitVideo(): the shared video screen, as on videos.html -->
+    <script src="visit-video.js"></script>
     <!-- Defines fetchLiveData(): VPS first, this repo as fallback. Must load
          before any script that fetches live data. -->
     <script src="data-source.js"></script>
@@ -831,6 +842,39 @@
                 </section>`;
         }
 
+        // Featured visit: the newest approved visit with a Nostr video, playing
+        // in place through the shared player (visit-video.js, the same screen
+        // as videos.html). Nothing comes from the video's host until Play.
+        // Without such a visit (an empty epoch, recent visits all on X, no
+        // tracker or no video list) the section is left out altogether.
+        function renderFeatured() {
+            const slot = document.getElementById('featured-slot');
+            if (!slot || !allVisits || !allVisits.length || !window.loadVisitVideos) return;
+            loadVisitVideos().then(() => {
+                const visit = allVisits.find(v => visitVideoOf(v));
+                if (!visit) return;
+                const name = displayName(visit.project);
+                const merchant = visit.merchant
+                    ? `<a href="${attrSafe(profileUrl(visit.merchant, 'merchant'))}">${escapeHtml(visit.merchant)}</a>`
+                    : 'a merchant';
+                slot.innerHTML = `
+                <section class="section" aria-labelledby="featured-title">
+                    <h2 id="featured-title">Featured visit</h2>
+                    <p class="section-note">The newest approved visit with a video on Nostr. Nothing loads until you press Play.</p>
+                    <div class="featured">
+                        <div class="featured-screen"></div>
+                        <div class="featured-info">
+                            <p class="featured-what"><a href="${attrSafe(profileUrl(visit.project, 'project'))}">${nameWithFlag(name, flagOf(visit.project))}</a> at ${merchant}</p>
+                            <p class="featured-when">${formatDateTimeUTC(parseTrackerTime(visit.first))}</p>
+                            ${visitLinks(visit, `${name} at ${visit.merchant || 'a merchant'}`)}
+                            <a class="btn" href="videos.html">More visits</a>
+                        </div>
+                    </div>
+                </section>`;
+                renderVisitVideo(slot.querySelector('.featured-screen'), visit);
+            });
+        }
+
         // Once the epoch is over the window is its final 48 hours
         function latestHead() {
             return epochOver()
@@ -1094,12 +1138,14 @@
 
             document.getElementById('content-top').innerHTML =
                 renderCountries(stats) +
+                '<div id="featured-slot"></div>' +
                 renderLatest(stats);
             document.getElementById('merchants-slot').innerHTML = renderMerchants(stats);
             document.getElementById('content').innerHTML =
                 renderHighlights(stats) +
                 renderEpochs(stats);
             renderMerchantList();
+            renderFeatured();
             mountGlobe(stats.countries || []);
 
             // A link to a section (index.html#merchants-title, the back arrow on
