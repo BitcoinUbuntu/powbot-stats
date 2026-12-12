@@ -11,6 +11,12 @@
 // plain "X" screen (pages link out with their own "Open on X"); a Nostr post
 // not looked up yet gets "Video not on this page yet".
 //
+// Shape: every screen starts landscape (16:9, the shape most visit videos
+// have), so a grid of them lines up. Once played, the screen takes the
+// video's own shape, from the size in visit-videos.json where it is known,
+// else from the video itself once it loads: a portrait video grows tall
+// (capped in CSS to fit the window) instead of playing as a thin strip.
+//
 // The video files come from visit-videos.json (post URL -> video URL, type,
 // size, length), built by scripts/resolve_visit_videos.py from each note's
 // imeta tag. Every page reads it through loadVisitVideos(), so the source
@@ -65,14 +71,22 @@
 
     // Swap the Play button for the video and start it. The browser only
     // contacts the video's host from here on.
+    // The screen takes the video's own shape while it plays
+    function fitTo(container, width, height) {
+        if (width > 0 && height > 0) container.style.setProperty('--visit-video-shape', `${width} / ${height}`);
+    }
+
     function play(container, visit, video) {
+        fitTo(container, video.width, video.height);
         const el = document.createElement('video');
+        el.addEventListener('loadedmetadata', () => fitTo(container, el.videoWidth, el.videoHeight));
         el.controls = true;
         el.playsInline = true;
         el.preload = 'none';
         el.src = video.video;
         el.setAttribute('aria-label', `Video: ${describe(visit)}`);
         el.addEventListener('error', () => {
+            container.style.removeProperty('--visit-video-shape');
             container.innerHTML = note('No video', 'It could not play here. Open it on Nostr.');
         });
         container.replaceChildren(el);
