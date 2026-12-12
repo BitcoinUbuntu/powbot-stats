@@ -23,6 +23,14 @@ Run from the repo root (needs nostr-sdk, the version the bot pins):
 
 Each --tracker adds a tracker file; posts in none of them are dropped from the
 output, so after a rollover pass the frozen file as well as the live one.
+
+On the server (root crontab, every 5 minutes, 2 minutes after export_data.sh),
+it reads the fresh export and writes next to it, where Caddy serves it as
+api.powbot.africa/data/visit-videos.json. Never point --out into
+/opt/powbot-stats: an uncommitted change there stops the twice-daily push.
+
+    /opt/telegram-bot/venv/bin/python /opt/powbot-stats/scripts/resolve_visit_videos.py \
+        --tracker /opt/powbot-data/tracker-data.json --out /opt/powbot-data/visit-videos.json
 """
 
 import argparse
