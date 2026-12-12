@@ -439,6 +439,33 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
 /* Dates with a year ("27 Jan 2026") and no time need less room */
 .visits.dated { --visit-when: 11ch; }
 
+/* A visit's video (visit-video.js, renderVisitVideo). Every screen starts
+   landscape (16:9, the shape most visit videos have), so cards line up; once
+   played it takes the video's own shape (--visit-video-shape, set by the
+   script), capped so a portrait video still fits the window. A Play button
+   fills it until pressed, and nothing is fetched from the video's host before
+   then. Pages can change the starting shape with --visit-video-ratio. */
+.visit-video {
+    position: relative; aspect-ratio: var(--visit-video-shape, var(--visit-video-ratio, 16 / 9));
+    max-height: min(80svh, 46rem);
+    background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+/* Pinned to the frame: a portrait video's own height would stretch it */
+.visit-video video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: var(--panel); }
+.visit-video-play, .visit-video-note {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2);
+    width: 100%; height: 100%; padding: var(--s3); text-align: center;
+}
+.visit-video-play { background: none; border: 0; color: var(--link); cursor: pointer; transition: background-color var(--t-fast) ease; }
+.visit-video-play:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .visit-video-play:hover { background: var(--panel-hi); } }
+.visit-video-icon { width: 22px; height: 40px; }
+.visit-video-label { font: 400 var(--fs-2xl)/1 var(--font-display); text-transform: uppercase; color: var(--heading); text-shadow: var(--lcd); }
+.visit-video-play .visit-video-label { color: var(--link); }
+.visit-video-sub { font: 400 var(--fs-xs)/1.3 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+/* No video to play here: an X-only visit, or a note not looked up yet */
+.visit-video-note { gap: var(--s2); border: 1px dashed var(--line-strong); margin: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
+
 /* Period switch above the board */
 .seg { display: inline-flex; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 .seg button { min-height: var(--tap); padding: 0 var(--s4); background: none; border: 0; color: var(--muted); font: 400 var(--fs-sm)/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }

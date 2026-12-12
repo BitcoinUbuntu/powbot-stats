@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <title>Videos – watch the proof-of-work visits | PoWBoT</title>
+    <meta name="description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <link rel="canonical" href="https://powbot.africa/videos.html">
+    <meta name="theme-color" content="#CFE5BE">
+    <script>
+        // Dark, if chosen with the header switch (light is the default), and
+        // screen effects if turned off (both kept by includes/inject.js):
+        // applied before the page first paints, so it never flashes
+        (function () {
+            try {
+                if (localStorage.getItem('pb-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+                if (localStorage.getItem('pb-screen-effects') === 'off') document.documentElement.classList.add('fx-off');
+            } catch (e) { /* storage blocked: the defaults, light with effects on */ }
+        })();
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Link previews (Open Graph, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://powbot.africa/videos.html">
+    <meta property="og:site_name" content="PoWBoT">
+    <meta property="og:title" content="Videos – watch the proof-of-work visits | PoWBoT">
+    <meta property="og:description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <meta property="og:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://powbot.africa/videos.html">
+    <meta name="twitter:title" content="Videos – watch the proof-of-work visits | PoWBoT">
+    <meta name="twitter:description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <meta name="twitter:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta name="twitter:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+
+    <!-- Current epoch name and number. Edit epoch-config.js at each rollover. -->
+    <script src="epoch-config.js"></script>
+    <!-- Defines fetchEpochData(): VPS first, this repo as fallback -->
+    <script src="data-source.js"></script>
+    <script src="flags.js"></script>
+    <!-- groupVisits(): an X and a Nostr post of one visit become one card -->
+    <script src="visits.js"></script>
+    <!-- renderVisitVideo(): the Play screen and its video; styles .visit-video in css/powbot.css -->
+    <script src="visit-video.js"></script>
+
+    <link rel="preload" href="fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/powbot.css">
+    <style>
+        /* Videos layout only. Colours, type and components: css/powbot.css */
+        #main { padding-bottom: var(--s7); }
+
+        .filters { display: grid; grid-template-columns: minmax(0, 22rem); padding: var(--s5) 0; }
+        .filters .active { border-color: var(--link); }
+        .results-count { margin: 0; padding: var(--s3) 0; border-top: 1px solid var(--line); color: var(--muted); }
+
+        /* ----------------------------------------------------------- Cards -- */
+        .vgrid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+            gap: var(--s6) var(--s5); margin: var(--s4) 0 0; padding: 0; list-style: none;
+            align-items: start;   /* a played portrait video grows its card alone */
+        }
+        .vcard { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+
+        .vcard-title { margin: 0; font: 700 var(--fs-base)/1.4 var(--font-text); letter-spacing: 0; text-shadow: none; color: var(--muted); overflow-wrap: anywhere; }
+        .vcard-title a { color: var(--text); }
+        .vcard-when { margin: 0; color: var(--muted); font: 400 var(--fs-xs)/1 var(--font-mono); }
+
+        .list-state { padding: var(--s6) 0; max-width: 60ch; }
+        .list-state p { margin: 0 0 var(--s2); }
+        .list-state p:first-child { font: 700 var(--fs-md)/1.4 var(--font-text); color: var(--text); }
+        .list-state p + p { color: var(--muted); }
+        .more-bar { margin-top: var(--s6); }
+    </style>
+</head>
+<body class="pb">
+    <!-- Navigation (loaded from includes/nav.html) -->
+    <div id="site-nav"></div>
+
+    <main id="main">
+        <div class="wrap">
+            <header class="page-head">
+                <h1>Videos</h1>
+                <p class="lede">Approved visits from <span class="epoch-name">this epoch</span>, as the projects posted them, newest first. Nostr videos play here, straight from the host each project uploaded them to, and nothing loads until you press play. X posts open on X.</p>
+            </header>
+
+            <div class="filters" role="search" aria-label="Filter videos">
+                <div class="field">
+                    <label class="field-label" for="filter-project">Project</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-project">
+                            <option value="">All projects</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <p class="results-count" id="results-count" role="status">Loading visits…</p>
+
+            <h2 class="visually-hidden">Visits</h2>
+            <div id="videos-container">
+                <div class="list-state"><p>Loading visits…</p></div>
+            </div>
+
+            <div class="more-bar">
+                <button type="button" class="btn" id="show-more" aria-controls="videos-container" hidden>Show more</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (loaded from includes/footer.html) -->
+    <div id="site-footer"></div>
+
+    <script src="includes/inject.js"></script>
+    <script>
+        // The current epoch's approved visits (tracker-data.json, grouped by
+        // visits.js), each with its Nostr video where there is one.
+        // Each card's screen is visit-video.js (renderVisitVideo), shared so
+        // any page showing a visit's video shows it the same way.
+        const STEP = 12;
+        const EPOCH = window.POWBOT_EPOCH || { number: 7, name: 'Epoch 7' };
+
+        let visits = [];
+        let shown = STEP;
+
+        const escapeHtml = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const formatNumber = n => Number(n || 0).toLocaleString('en-GB');
+        const plural = (n, one, many) => `${formatNumber(n)} ${n === 1 ? one : many}`;
+        const FLAG_RE = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
+        const flagOf = name => (String(name || '').match(FLAG_RE) || [''])[0];
+        // Tracker names read "Bitcoin Chama (Kenya) 🇰🇪"; the flag already says where
+        const displayName = name => String(name || '').replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '').trim().replace(/\s*\([^)]*\)\s*$/, '');
+        // "Bitcoin Chama" -> "bitcoin-chama", the profile id of every member
+        const slug = name => String(name || '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-');
+        const parseTrackerTime = ts => new Date(String(ts || '').replace(' UTC', 'Z').replace(' ', 'T'));
+
+        function formatDateTimeUTC(date) {
+            if (isNaN(date)) return '';
+            const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+            const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+            return `${day}, ${time} UTC`;
+        }
+
+        async function loadVideos() {
+            try {
+                const [tracker] = await Promise.all([
+                    // Live, or the epoch's frozen copy once it is over
+                    fetchEpochData('tracker-data'),
+                    loadVisitVideos()
+                ]);
+                visits = groupVisits((tracker.submissions || []).filter(sub => sub.status === 'Processed'));
+                populateFilter();
+                applyURLFilter();
+                render();
+            } catch (error) {
+                console.error('Error loading visits:', error);
+                document.getElementById('results-count').textContent = 'The visits could not load';
+                document.getElementById('videos-container').innerHTML = `
+                    <div class="list-state">
+                        <p>The visits could not load.</p>
+                        <p>Reload the page, or try again in a few minutes.</p>
+                    </div>`;
+            }
+        }
+
+        // ------------------------------------------------------------ Filter --
+
+        function populateFilter() {
+            const names = [...new Set(visits.map(v => displayName(v.project)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            document.getElementById('filter-project').insertAdjacentHTML('beforeend',
+                names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join(''));
+        }
+
+        // ?project=Bitcoin Chama or ?project=bitcoin-chama
+        function applyURLFilter() {
+            const value = new URLSearchParams(location.search).get('project');
+            if (!value) return;
+            const el = document.getElementById('filter-project');
+            const match = [...el.options].find(o => o.value && (o.value.toLowerCase() === value.toLowerCase() || slug(o.value) === slug(value)));
+            if (match) el.value = match.value;
+        }
+
+        function updateURL() {
+            const project = document.getElementById('filter-project').value;
+            history.replaceState({}, '', project ? `?${new URLSearchParams({ project: slug(project) })}` : 'videos.html');
+        }
+
+        function filtered() {
+            const el = document.getElementById('filter-project');
+            el.classList.toggle('active', !!el.value);
+            return el.value ? visits.filter(v => displayName(v.project) === el.value) : visits;
+        }
+
+        // ------------------------------------------------------------ Render --
+
+        function cardHtml(v, index) {
+            const name = displayName(v.project);
+            const merchant = v.merchant
+                ? `<a href="merchant-profile.html?id=${encodeURIComponent(slug(v.merchant))}">${escapeHtml(v.merchant)}</a>`
+                : 'a merchant';
+            const context = `${name} at ${v.merchant || 'a merchant'}`;
+            const links = ['Nostr', 'X'].filter(p => v.links[p]).map(p =>
+                `<li><a class="chip" href="${escapeHtml(v.links[p])}" target="_blank" rel="noopener" aria-label="Open on ${p}: ${escapeHtml(context)}">Open on ${p}</a></li>`).join('');
+            return `<li class="vcard">
+                <div class="vcard-screen" data-index="${index}"></div>
+                <h3 class="vcard-title"><a href="profile.html?id=${encodeURIComponent(slug(name))}">${nameWithFlag(name, flagOf(v.project))}</a> at ${merchant}</h3>
+                <p class="vcard-when">${formatDateTimeUTC(parseTrackerTime(v.first))}</p>
+                <ul class="chips">${links}</ul>
+            </li>`;
+        }
+
+        let list = [];
+
+        function updateCount() {
+            const rows = Math.min(shown, list.length);
+            const more = document.getElementById('show-more');
+            document.getElementById('results-count').textContent = list.length
+                ? `Showing ${formatNumber(rows)} of ${plural(list.length, 'visit', 'visits')}`
+                : 'No visits to show';
+            const left = list.length - rows;
+            more.hidden = left <= 0;
+            more.textContent = `Show ${formatNumber(Math.min(STEP, left))} more`;
+        }
+
+        function render() {
+            list = filtered();
+            const container = document.getElementById('videos-container');
+            container.innerHTML = list.length
+                ? `<ul class="vgrid">${list.slice(0, shown).map(cardHtml).join('')}</ul>`
+                : `<div class="list-state">
+                        <p>No approved visits ${document.getElementById('filter-project').value ? 'from this project ' : ''}yet in ${escapeHtml(EPOCH.name)}.</p>
+                        <p>Visits show here once they are approved.</p>
+                    </div>`;
+            fillScreens();
+            updateCount();
+            updateURL();
+        }
+
+        // Each new card's screen: its Play button, or what to do instead
+        function fillScreens() {
+            document.querySelectorAll('#videos-container .vcard-screen:empty').forEach(el =>
+                renderVisitVideo(el, list[Number(el.dataset.index)]));
+        }
+
+        // Add the next cards below the ones shown, leaving a playing video be
+        function showMore() {
+            const from = shown;
+            shown += STEP;
+            const grid = document.querySelector('#videos-container .vgrid');
+            grid.insertAdjacentHTML('beforeend', list.slice(from, shown).map((v, i) => cardHtml(v, from + i)).join(''));
+            fillScreens();
+            updateCount();
+            // Keyboard and screen reader users carry on from the first new card
+            grid.children[from]?.querySelector('a')?.focus();
+        }
+
+        document.getElementById('filter-project').addEventListener('change', () => { shown = STEP; render(); });
+        document.getElementById('show-more').addEventListener('click', showMore);
+
+        document.querySelectorAll('.epoch-name').forEach(el => { el.textContent = EPOCH.name; });
+        loadVideos();
+    </script>
+</body>
+</html>
