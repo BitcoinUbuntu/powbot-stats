@@ -14,93 +14,12 @@
     }
   },
   "today": {
-    "date": "2026-12-11",
-    "payments": 30,
-    "by_type": {
-      "merchant": {
-        "count": 10
-      },
-      "project": {
-        "count": 10
-      },
-      "reviewer": {
-        "count": 10
-      }
-    },
-    "approved": 10,
+    "date": "2026-12-12",
+    "payments": 0,
+    "by_type": {},
+    "approved": 0,
     "rejected": 0,
-    "videos": [
-      {
-        "url": "https://x.com/i/status/2131377652556521633",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "Brothers kukufc",
-        "platform": "X",
-        "time": "13:27"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqs9h2xpgh0ysj5napfl8fjqt9skt0f9sw9grf2efka0kked4scz7aslyhgfm",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "Brothers kukufc",
-        "platform": "Nostr",
-        "time": "13:26"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsrm04n24en43jdzlydzzx2rwqwcc6aqxe56zryr4z0z24yz57nd3smfjg5t",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Aqua Selim",
-        "platform": "Nostr",
-        "time": "12:27"
-      },
-      {
-        "url": "https://x.com/i/status/2131362461433418159",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Aqua Selim",
-        "platform": "X",
-        "time": "12:26"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsyzstfnxjr7vg0vmzfxj3vr9dxzcm7e0ef9x6m8p83jjwr0u95hccaskyhe",
-        "project": "Bitcoin Sisonke 🇿🇦",
-        "merchant": "Albaytalabiid",
-        "platform": "Nostr",
-        "time": "08:38"
-      },
-      {
-        "url": "https://x.com/i/status/2131304247295648016",
-        "project": "Bitcoin Sisonke 🇿🇦",
-        "merchant": "Albaytalabiid",
-        "platform": "X",
-        "time": "08:38"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsr2wp8kfuk5jsz4zkx6d7hpxhd4wytpjr5hum4e299dcpn25evxzq077adh",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "Peace Pot",
-        "platform": "Nostr",
-        "time": "07:50"
-      },
-      {
-        "url": "https://x.com/i/status/2131280116474888537",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "Peace Pot",
-        "platform": "X",
-        "time": "07:48"
-      },
-      {
-        "url": "https://yakihonne.com/note/nevent1qqsyxqapd8cpc8a5eye8776tr2u5lm0tpjnartwvzqz54ynp7gv3esspp4mhxue69uhkummn9ekx7mqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdupzpx5hjzvsvxt38rf5392fm829fewp8wplqws0pjc5w7tk2j20jd85qvzqqqqqqytse7z4",
-        "project": "Bitsavers Eduhub 🇰🇪",
-        "merchant": "Valfay Malimali Shop",
-        "platform": "Nostr",
-        "time": "05:22"
-      },
-      {
-        "url": "https://x.com/i/status/2131127841613840878",
-        "project": "Bitsavers Eduhub 🇰🇪",
-        "merchant": "Valfay Malimali Shop",
-        "platform": "X",
-        "time": "05:20"
-      }
-    ]
+    "videos": []
   },
   "last_24h": {
     "videos": [
@@ -127,15 +46,6 @@
       },
       {
         "project": "Bitcoin Aves 🇬🇭"
-      },
-      {
-        "project": "Bitsavers Eduhub 🇰🇪"
-      },
-      {
-        "project": "Bitsavers Eduhub 🇰🇪"
-      },
-      {
-        "project": "Soweto BTC 🇿🇦"
       }
     ]
   },
@@ -290,6 +200,14 @@
       "merchant_count": 10,
       "reviewer_count": 10,
       "approved": 10,
+      "rejected": 0
+    },
+    {
+      "date": "2026-12-12",
+      "project_count": 0,
+      "merchant_count": 0,
+      "reviewer_count": 0,
+      "approved": 0,
       "rejected": 0
     }
   ],
@@ -3138,13 +3056,13 @@
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 19,
-    "daily_average_payments": 34
+    "days_active": 20,
+    "daily_average_payments": 33
   },
   "burn_rate": {
-    "percentage": 105,
+    "percentage": 100,
     "status": "on_target",
-    "days_active": 19
+    "days_active": 20
   },
   "lightning_providers": [
     {
@@ -3207,6 +3125,6 @@
       "count": 330
     }
   ],
-  "generated_at": "2026-12-11T19:05:01.862476+00:00",
+  "generated_at": "2026-12-12T07:05:02.078981+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
