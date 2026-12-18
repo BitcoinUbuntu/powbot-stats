@@ -181,7 +181,7 @@
 
         <div class="wrap">
             <div class="profile-footnote" id="profile-footnote" hidden><p>
-                Spot something wrong? Tell the <a href="https://t.me/bitcoinubuntu" target="_blank" rel="noopener" id="contact-admin-link">administrators on Telegram</a>. Registered project leads can <a href="#" id="edit-profile-link">sign in</a> to request changes.
+                Spot something wrong? <a href="contact.html?topic=wrong" id="contact-admin-link">Tell us</a>. Registered project leads can <a href="#" id="edit-profile-link">sign in</a> to request changes.
             </p></div>
         </div>
     </main>
@@ -200,6 +200,7 @@
 
             if (editLink && footnote) {
                 editLink.href = `profile-edit.html?id=${encodeURIComponent(memberId)}`;
+                document.getElementById('contact-admin-link').href = `contact.html?topic=wrong&about=${encodeURIComponent(memberId)}`;
                 footnote.style.display = 'block';
             }
         }

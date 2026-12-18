@@ -232,13 +232,14 @@
     const TAB_SETS = [['members', 'merchants'], ['tracker', 'videos']];
     // Pages opened from the footer or a link on another page: from a page of
     // this site they get the back arrow; arriving from outside, the bot head
-    const ASIDES = ['about', 'disclaimer'];
+    const ASIDES = ['about', 'disclaimer', 'contact', 'privacy-policy'];
 
     // What to call each page in "Back to ..."
     const PAGE_NAMES = {
         index: 'the stats', members: 'the directory', merchants: 'the merchants', tracker: 'the tracker', videos: 'the videos', archive: 'the archive',
         epoch4: 'Epoch 4', epoch5: 'Epoch 5', epoch6: 'Epoch 6', profile: 'the profile', 'merchant-profile': 'the merchant',
-        about: 'About', guidelines: 'the guidelines', disclaimer: 'the disclaimer'
+        about: 'About', guidelines: 'the guidelines', disclaimer: 'the disclaimer',
+        contact: 'the contact form', 'privacy-policy': 'the privacy page'
     };
     const pageOf = path => path.split('/').pop().replace(/\.html$/, '') || 'index';
 

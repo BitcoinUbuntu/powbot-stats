@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <title>Contact | PoWBoT Stats</title>
+    <meta name="description" content="Ask PoWBoT a question, report something that looks wrong, or change or remove your project’s or business’s details.">
+    <link rel="canonical" href="https://powbot.africa/contact.html">
+    <meta name="theme-color" content="#CFE5BE">
+    <script>
+        // Dark, if chosen with the header switch (light is the default), and
+        // screen effects if turned off (both kept by includes/inject.js):
+        // applied before the page first paints, so it never flashes
+        (function () {
+            try {
+                if (localStorage.getItem('pb-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+                if (localStorage.getItem('pb-screen-effects') === 'off') document.documentElement.classList.add('fx-off');
+            } catch (e) { /* storage blocked: the defaults, light with effects on */ }
+        })();
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Link previews (Open Graph, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://powbot.africa/contact.html">
+    <meta property="og:site_name" content="PoWBoT">
+    <meta property="og:title" content="Contact | PoWBoT Stats">
+    <meta property="og:description" content="Ask PoWBoT a question, report something that looks wrong, or change or remove your project’s or business’s details.">
+    <meta property="og:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://powbot.africa/contact.html">
+    <meta name="twitter:title" content="Contact | PoWBoT Stats">
+    <meta name="twitter:description" content="Ask PoWBoT a question, report something that looks wrong, or change or remove your project’s or business’s details.">
+    <meta name="twitter:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta name="twitter:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+
+    <link rel="preload" href="fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/share-tech-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/powbot.css">
+    <style>
+        /* Contact layout only. Colours, type and components: css/powbot.css */
+        .contact-body { display: grid; gap: var(--s5); max-width: 46rem; padding: var(--s6) 0 var(--s7); }
+        .contact-body [hidden] { display: none !important; }
+        #contact-form { display: grid; gap: var(--s5); }
+        .contact-body p { margin: 0; }
+        .reply { display: grid; gap: var(--s4); margin: 0; padding: 0; border: 0; min-width: 0; }
+        .reply legend { padding: 0; margin-bottom: var(--s1); }
+        .reply-ways { display: flex; flex-wrap: wrap; column-gap: var(--s5); }
+        .reply-ways .check { gap: var(--s2); }
+        #send { justify-self: start; }
+        .small-print { color: var(--muted); font-size: var(--fs-sm); }
+        .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .sent { display: grid; gap: var(--s3); }
+        .sent h2 { margin: 0; }
+        .sent h2:focus { outline: none; }
+        .sent p { overflow-wrap: anywhere; }
+        .sent .btn { justify-self: start; }
+        @media (max-width: 720px) {
+            #contact-form { padding: var(--s4); }
+            .reply-ways { display: grid; grid-template-columns: 1fr 1fr; }
+            #send { justify-self: stretch; }
+        }
+    </style>
+</head>
+<body class="pb">
+    <!-- Navigation (loaded from includes/nav.html) -->
+    <div id="site-nav"></div>
+
+    <main id="main">
+        <div class="wrap">
+            <header class="page-head">
+                <h1>Contact</h1>
+                <p class="lede">Ask a question, tell us something looks wrong, or change or remove your details.</p>
+            </header>
+
+            <div class="contact-body">
+                <noscript><p class="callout">The contact form needs JavaScript. Turn it on and reload the page.</p></noscript>
+
+                <form id="contact-form" class="box" novalidate>
+                    <div class="field">
+                        <label class="field-label" for="topic">What’s it about?</label>
+                        <div class="select-wrap">
+                            <select class="select" id="topic" name="topic">
+                                <option value="question">I have a question</option>
+                                <option value="wrong">Something looks wrong</option>
+                                <option value="details">Change or remove my details</option>
+                                <option value="other">Something else</option>
+                            </select>
+                        </div>
+                        <p class="field-hint" id="about" hidden>About: <strong id="about-name"></strong></p>
+                        <p class="field-hint" id="lead-hint" hidden>Project leads can edit their own profile: open it in the <a href="members.html">directory</a> and choose “sign in” at the bottom.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="message">Your message</label>
+                        <textarea class="input" id="message" name="message" rows="6" maxlength="2000" aria-describedby="message-error"></textarea>
+                        <p class="field-error" id="message-error" hidden></p>
+                    </div>
+
+                    <fieldset class="reply">
+                        <legend class="field-label">How should we reply?</legend>
+                        <div class="reply-ways">
+                            <label class="check"><input type="radio" name="reply_via" value="email" checked> Email</label>
+                            <label class="check"><input type="radio" name="reply_via" value="whatsapp"> WhatsApp</label>
+                            <label class="check"><input type="radio" name="reply_via" value="telegram"> Telegram</label>
+                            <label class="check"><input type="radio" name="reply_via" value="none"> No reply needed</label>
+                        </div>
+                        <div class="field" id="reply-to-field">
+                            <label class="field-label" for="reply-to" id="reply-to-label">Your email address</label>
+                            <input class="input" type="email" id="reply-to" name="reply_to" maxlength="120" autocomplete="email" placeholder="name@example.com" autocapitalize="none" spellcheck="false" aria-describedby="reply-to-error">
+                            <p class="field-error" id="reply-to-error" hidden></p>
+                        </div>
+                        <div class="field" id="name-field">
+                            <label class="field-label" for="name">Your name (optional)</label>
+                            <input class="input" type="text" id="name" name="name" maxlength="80" autocomplete="name">
+                        </div>
+                    </fieldset>
+
+                    <!-- Off screen and skipped by people: only a bot fills it in -->
+                    <div class="trap" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <p class="field-error" id="form-error" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-solid" id="send">Send message</button>
+                    <p class="small-print">Your message is sent to us on Telegram. The site doesn’t keep a copy. <a href="privacy-policy.html">Privacy</a></p>
+                </form>
+
+                <section class="box sent" id="sent" aria-labelledby="sent-title" hidden>
+                    <h2 id="sent-title" tabindex="-1">Message sent</h2>
+                    <p id="sent-text"></p>
+                    <button type="button" class="btn" id="another">Send another</button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (loaded from includes/footer.html) -->
+    <div id="site-footer"></div>
+
+    <!-- Shared nav/footer injection -->
+    <script src="includes/inject.js"></script>
+    <script>
+        // The message goes to our own server, which forwards it to the administrators
+        // on Telegram and stores nothing.
+        (function () {
+            const CONTACT_URL = 'https://api.powbot.africa/contact';
+            const $ = id => document.getElementById(id);
+            const form = $('contact-form');
+            const UNREACHABLE = 'Your message could not be sent. It’s still here: try again in a few minutes.';
+
+            // Each way to reply: the field it needs, what counts as filled in, and how we say it back
+            const REPLY = {
+                email: { label: 'Your email address', type: 'email', mode: 'email', auto: 'email', example: 'name@example.com',
+                    ok: v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), wrong: 'Enter an email address like name@example.com.', back: 'by email at' },
+                whatsapp: { label: 'Your WhatsApp number, with country code', type: 'tel', mode: 'tel', auto: 'tel', example: '+27821234567',
+                    ok: v => /^\+\d{7,15}$/.test(v.replace(/[\s().-]/g, '')), wrong: 'Enter your number with its country code, like +27821234567.', back: 'on WhatsApp at' },
+                telegram: { label: 'Your Telegram username', type: 'text', mode: 'text', auto: 'off', example: '@username',
+                    ok: v => /^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v), wrong: 'Enter your Telegram username, like @username.', back: 'on Telegram at' },
+                none: null
+            };
+            const via = () => form.elements.reply_via.value;
+
+            function showError(id, text) {
+                const line = $(id + '-error');
+                line.textContent = text || '';
+                line.hidden = !text;
+                if ($(id)) text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+            }
+
+            function showTopic() { $('lead-hint').hidden = $('topic').value !== 'details'; }
+
+            function showReply() {
+                const way = REPLY[via()], input = $('reply-to');
+                $('reply-to-field').hidden = $('name-field').hidden = !way;
+                showError('reply-to', '');
+                if (!way) return;
+                $('reply-to-label').textContent = way.label;
+                input.type = way.type; input.inputMode = way.mode; input.autocomplete = way.auto; input.placeholder = way.example;
+            }
+
+            // Marks every field that needs fixing and returns the first one
+            function firstProblem() {
+                const way = REPLY[via()];
+                const checks = [['message', $('message').value.trim().length < 5 && 'Write your message.']];
+                if (way) checks.push(['reply-to', !way.ok($('reply-to').value.trim()) && way.wrong]);
+                checks.forEach(([id, text]) => showError(id, text));
+                const bad = checks.find(([, text]) => text);
+                return bad && $(bad[0]);
+            }
+
+            let about = null, sending = false;
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                if (sending) return;
+                showError('form', '');
+                const bad = firstProblem();
+                if (bad) { bad.focus(); return; }
+                const way = REPLY[via()], to = $('reply-to').value.trim();
+                sending = true;
+                $('send').setAttribute('aria-disabled', 'true');
+                $('send').textContent = 'Sending…';
+                try {
+                    const res = await fetch(CONTACT_URL, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            topic: $('topic').value, about, message: $('message').value.trim(),
+                            reply_via: via(), reply_to: way ? to : '', name: (way && $('name').value.trim()) || 'Anonymous', website: $('website').value
+                        })
+                    });
+                    if (!res.ok) {
+                        // The server's sentence is written for the visitor: show it as it is
+                        const detail = (await res.json().catch(() => ({}))).detail;
+                        showError('form', typeof detail === 'string' ? detail : UNREACHABLE);
+                        return;
+                    }
+                    $('sent-text').textContent = way ? 'Thank you. We’ll reply ' + way.back + ' ' + to + '.' : 'Thank you. We’ll take a look.';
+                    form.hidden = true; $('sent').hidden = false; $('sent-title').focus();
+                } catch (err) {
+                    showError('form', UNREACHABLE);
+                } finally {
+                    sending = false;
+                    $('send').removeAttribute('aria-disabled');
+                    $('send').textContent = 'Send message';
+                }
+            });
+
+            $('another').addEventListener('click', () => {
+                $('message').value = '';
+                $('sent').hidden = true; form.hidden = false; $('message').focus();
+            });
+            $('topic').addEventListener('change', showTopic);
+            form.addEventListener('change', e => { if (e.target.name === 'reply_via') { $('reply-to').value = ''; showReply(); } });
+            ['message', 'reply-to'].forEach(id => $(id).addEventListener('input', () => showError(id, '')));
+
+            // Opened from a project's profile: say which project, if it is one of ours
+            const asked = new URLSearchParams(location.search);
+            if ([...$('topic').options].some(o => o.value === asked.get('topic'))) $('topic').value = asked.get('topic');
+            if (asked.get('about')) fetch('members.json').then(r => r.json()).then(d => {
+                const project = d.members.find(m => m.id === asked.get('about'));
+                if (!project) return;
+                about = project.id; $('about-name').textContent = project.name; $('about').hidden = false;
+            }).catch(() => {});
+            showTopic(); showReply();
+        })();
+    </script>
+</body>
+</html>
