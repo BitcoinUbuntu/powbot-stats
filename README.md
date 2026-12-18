@@ -18,7 +18,8 @@ committed here is the fallback and the record for finished epochs.
 | `profile.html`, `merchant-profile.html` | A project's or merchant's page |
 | `profile-edit.html` | Sign-in and self-service editing for project leaders |
 | `archive.html`, `epoch5.html`, `epoch6.html` | Finished epochs |
-| `about.html`, `guidelines.html`, `disclaimer.html` | Background and rules |
+| `about.html`, `guidelines.html`, `disclaimer.html`, `privacy-policy.html` | Background and rules |
+| `contact.html` | Contact form: a message is forwarded to us, the site keeps no copy |
 
 The design is a two-tone Nokia 3310 screen: light by default, dark on request. Fonts are
 self-hosted (`fonts/`), so the site makes no external font requests.
