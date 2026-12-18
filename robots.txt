@@ -1,0 +1,14 @@
+# Content signals (contentsignals.org) say how this site's content may be used
+# once it has been accessed:
+#   search=yes    building a search index and showing links and short excerpts
+#   ai-input=yes  using the content to answer a question, with a link back
+#   ai-train=no   training or fine-tuning AI models
+# Agents: the data behind these pages is described at
+# https://powbot.africa/.well-known/api-catalog and in the skill at
+# https://powbot.africa/.well-known/agent-skills/powbot-data/SKILL.md
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://powbot.africa/sitemap.xml

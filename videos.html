@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <title>Videos – watch the proof-of-work visits | PoWBoT</title>
+    <meta name="description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <link rel="canonical" href="https://powbot.africa/videos.html">
+    <meta name="theme-color" content="#CFE5BE">
+    <script>
+        // Dark, if chosen with the header switch (light is the default), and
+        // screen effects if turned off (both kept by includes/inject.js):
+        // applied before the page first paints, so it never flashes
+        (function () {
+            try {
+                if (localStorage.getItem('pb-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+                if (localStorage.getItem('pb-screen-effects') === 'off') document.documentElement.classList.add('fx-off');
+            } catch (e) { /* storage blocked: the defaults, light with effects on */ }
+        })();
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Link previews (Open Graph, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://powbot.africa/videos.html">
+    <meta property="og:site_name" content="PoWBoT">
+    <meta property="og:title" content="Videos – watch the proof-of-work visits | PoWBoT">
+    <meta property="og:description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <meta property="og:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://powbot.africa/videos.html">
+    <meta name="twitter:title" content="Videos – watch the proof-of-work visits | PoWBoT">
+    <meta name="twitter:description" content="Watch the approved proof-of-work visits of CBAF projects: Nostr videos play on the page, X posts open on X.">
+    <meta name="twitter:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta name="twitter:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+
+    <!-- Current epoch name and number. Edit epoch-config.js at each rollover. -->
+    <script src="epoch-config.js"></script>
+    <!-- Defines fetchEpochData(): VPS first, this repo as fallback -->
+    <script src="data-source.js"></script>
+    <script src="flags.js"></script>
+    <!-- groupVisits(): an X and a Nostr post of one visit become one card -->
+    <script src="visits.js"></script>
+    <!-- renderVisitVideo(): the Play screen and its video; styles .visit-video in css/powbot.css -->
+    <script src="visit-video.js"></script>
+
+    <link rel="preload" href="fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/share-tech-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/powbot.css">
+    <style>
+        /* Videos layout only. Colours, type and components: css/powbot.css */
+        #main { padding-bottom: var(--s7); }
+
+        /* ---------------------------------------------------------- Filters -- */
+        /* The tracker's filter grid and pager (tracker.html), so the two read alike */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: var(--s4);
+            padding: var(--s5) 0;
+        }
+        .filters .field-search, #custom-date-range { grid-column: 1 / -1; }
+        .date-range { display: grid; grid-template-columns: repeat(2, minmax(0, 14rem)); gap: var(--s4); }
+        /* A filter that is narrowing the list gets a phosphor edge */
+        .filters .active { border-color: var(--link); }
+        .epoch-note { margin: 0 0 var(--s4); max-width: 60ch; color: var(--muted); }
+        .epoch-note[hidden] { display: none; }
+
+        /* -------------------------------------------------- Count and pager -- */
+        .results-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: var(--s3) var(--s4);
+            padding: var(--s3) 0;
+            border-top: 1px solid var(--line);
+        }
+        .results-bar[hidden] { display: none; }
+        .results-bar-bottom { margin-top: var(--s6); }
+        .results-count { margin: 0; color: var(--muted); }
+        .pager { display: flex; align-items: center; gap: var(--s3); }
+        .pager[hidden] { display: none; }
+        .page-info { font: 400 var(--fs-sm)/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; }
+
+        /* ----------------------------------------------------------- Cards -- */
+        .vgrid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+            gap: var(--s6) var(--s5); margin: var(--s4) 0 0; padding: 0; list-style: none;
+            align-items: start;   /* a played portrait video grows its card alone */
+        }
+        .vcard { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+
+        .vcard-title { margin: 0; font: 700 var(--fs-base)/1.4 var(--font-text); letter-spacing: 0; text-shadow: none; color: var(--muted); overflow-wrap: anywhere; }
+        .vcard-title a { color: var(--text); }
+        .vcard-when { margin: 0; color: var(--muted); font: 400 var(--fs-xs)/1 var(--font-mono); }
+
+        .list-state { padding: var(--s6) 0; max-width: 60ch; }
+        .list-state p { margin: 0 0 var(--s2); }
+        .list-state p:first-child { font: 700 var(--fs-md)/1.4 var(--font-text); color: var(--text); }
+        .list-state p + p { color: var(--muted); }
+
+        /* Five filters: two rows of three below desktop width */
+        @media (max-width: 1100px) {
+            .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 720px) {
+            /* Two dropdowns a row, so the videos start within a screen or so */
+            .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); padding: var(--s4) 0; }
+            .date-range { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .results-bar { flex-direction: column; align-items: stretch; }
+            /* The page number takes its own line above the buttons, so the
+               bracketed Previous and Next always fit side by side */
+            .pager { justify-content: space-between; flex-wrap: wrap; }
+            .pager .page-info { order: -1; flex-basis: 100%; text-align: center; }
+            .pager .btn { flex: 1; }
+        }
+        /* A date field needs about 10.5rem: below that the From and To fields stack */
+        @media (max-width: 400px) {
+            .date-range { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body class="pb">
+    <!-- Navigation (loaded from includes/nav.html) -->
+    <div id="site-nav"></div>
+
+    <main id="main">
+        <div class="wrap">
+            <header class="page-head">
+                <!-- The Tracker's two tabs, like the Directory's. The filters
+                     both pages share go along (includes/inject.js). -->
+                <nav class="page-tabs" aria-label="Tracker">
+                    <a href="tracker.html" data-carry>Posts</a>
+                    <a href="videos.html" aria-current="page">Videos</a>
+                </nav>
+                <h1>Videos</h1>
+                <p class="lede">Approved visits, as the projects posted them, newest first. Nostr videos play here, straight from the host each project uploaded them to. X posts open on X.</p>
+            </header>
+
+            <div class="filters" role="search" aria-label="Filter videos">
+                <div class="field field-search">
+                    <label class="field-label" for="filter-search">Search</label>
+                    <input type="search" class="input" id="filter-search" placeholder="Project or merchant" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="filter-epoch">Epoch</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-epoch">
+                            <option value="">All epochs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="filter-project">Project</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-project">
+                            <option value="">All projects</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="filter-country">Country</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-country">
+                            <option value="">All countries</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="filter-platform">Platform</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-platform">
+                            <option value="">All platforms</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="filter-date">Date range</label>
+                    <div class="select-wrap">
+                        <select class="select" id="filter-date">
+                            <option value="all">All time</option>
+                            <option value="today">Today</option>
+                            <option value="7days">Last 7 days</option>
+                            <option value="30days">Last 30 days</option>
+                            <option value="custom">Custom range</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Shown when "Custom range" is chosen -->
+                <div id="custom-date-range" hidden>
+                    <div class="date-range">
+                        <div class="field">
+                            <label class="field-label" for="filter-date-from">From (UTC)</label>
+                            <input type="date" class="input" id="filter-date-from">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="filter-date-to">To (UTC)</label>
+                            <input type="date" class="input" id="filter-date-to">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shown while Epoch 4 or its testing period is listed -->
+            <p class="epoch-note" id="epoch-note" hidden>Epoch 4 shows the day of each visit, without the time.</p>
+
+            <!-- Count and pager -->
+            <div class="results-bar">
+                <!-- Blank (one line held) on the first load: the list below says "Loading visits…" once -->
+                <p class="results-count" id="results-count" role="status">&nbsp;</p>
+                <nav class="pager" id="pager-top" aria-label="Pages, top" hidden>
+                    <button type="button" class="btn" data-step="-1">Previous</button>
+                    <span class="page-info">Page <span class="current-page">1</span> of <span class="total-pages">1</span></span>
+                    <button type="button" class="btn" data-step="1">Next</button>
+                </nav>
+            </div>
+
+            <h2 class="visually-hidden">Visits</h2>
+            <div id="videos-container">
+                <div class="list-state" data-loading><p>Loading visits…</p></div>
+            </div>
+
+            <!-- Bottom pager -->
+            <div class="results-bar results-bar-bottom" id="results-bar-bottom" hidden>
+                <p class="results-count" id="results-count-bottom"></p>
+                <nav class="pager" aria-label="Pages, bottom">
+                    <button type="button" class="btn" data-step="-1">Previous</button>
+                    <span class="page-info">Page <span class="current-page">1</span> of <span class="total-pages">1</span></span>
+                    <button type="button" class="btn" data-step="1">Next</button>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (loaded from includes/footer.html) -->
+    <div id="site-footer"></div>
+
+    <script src="includes/inject.js"></script>
+    <script>
+        // The current epoch's approved visits (tracker-data.json, grouped by
+        // visits.js), each with its Nostr video where there is one.
+        // Each card's screen is visit-video.js (renderVisitVideo), shared so
+        // any page showing a visit's video shows it the same way.
+        // Filters and pages work like the submission tracker's (tracker.js):
+        // the same fields, the same URL parameters, the same pager.
+        const PAGE_SIZE = 24;   // fills 2, 3 or 4 columns evenly
+        const DAY_MS = 24 * 60 * 60 * 1000;
+
+        // Epochs, as the tracker keys them: "7", "6", ... and "4t" for the
+        // Epoch 4 testing period. The current one comes live from the server;
+        // a finished one from its frozen tracker-data-epochN.json and
+        // visit-videos-epochN.json in this repo, fetched only when it is picked.
+        // ==> AT EACH ROLLOVER: add the frozen epoch here (as in tracker.js,
+        //     TRACKER_ARCHIVES), once its visit-videos-epochN.json is made. <==
+        const ARCHIVED_EPOCHS = ['6', '5', '4', '4t'];
+        const DAY_ONLY_EPOCHS = ['4', '4t'];   // rebuilt from the stats files: dates without times
+        const currentEpoch = () => String(window.POWBOT_EPOCH?.number ?? 7);
+        const epochs = () => [currentEpoch(), ...ARCHIVED_EPOCHS];
+        const epochLabel = key => key === '4t' ? 'Epoch 4 testing' : `Epoch ${key}`;
+        const epochVisits = new Map();   // epoch -> promise of its visits
+        let loadToken = 0;               // the latest epoch pick wins
+
+        let visits = [];
+        let list = [];
+        let page = 1;
+
+        const $ = id => document.getElementById(id);
+        const escapeHtml = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const formatNumber = n => Number(n || 0).toLocaleString('en-GB');
+        const FLAG_RE = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
+        const flagOf = name => (String(name || '').match(FLAG_RE) || [''])[0];
+        // Tracker names read "Bitcoin Chama (Kenya) 🇰🇪"; the flag already says where
+        const displayName = name => String(name || '').replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '').trim().replace(/\s*\([^)]*\)\s*$/, '');
+        // "Bitbiashara (Kenya) 🇰🇪" -> "Kenya"
+        const countryOf = name => ((String(name || '').match(/\(([^)]+)\)/) || [])[1] || '').trim();
+        // "Bitcoin Chama" -> "bitcoin-chama", the profile id of every member
+        const slug = name => String(name || '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-');
+        const parseTrackerTime = ts => new Date(String(ts || '').replace(' UTC', 'Z').replace(' ', 'T'));
+
+        // Epoch 4's visits are dated to the day ("2026-03-02"): no time to show
+        function formatWhen(ts) {
+            const date = parseTrackerTime(ts);
+            if (isNaN(date)) return '';
+            const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+            if (/^\d{4}-\d{2}-\d{2}$/.test(String(ts))) return day;
+            const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+            return `${day}, ${time} UTC`;
+        }
+
+        // One epoch's approved visits, fetched once. Visits are grouped within
+        // an epoch, so an X post and a Nostr post never pair across two.
+        function loadEpoch(epoch) {
+            if (!epochVisits.has(epoch)) {
+                const archived = epoch !== currentEpoch();
+                const tracker = archived
+                    ? fetch(`tracker-data-epoch${epoch}.json`).then(r => { if (!r.ok) throw new Error(`Epoch ${epoch}: HTTP ${r.status}`); return r.json(); })
+                    // Live, or the epoch's frozen copy once it is over
+                    : fetchEpochData('tracker-data');
+                const rows = Promise.all([tracker, archived ? loadArchivedVisitVideos(epoch) : loadVisitVideos()])
+                    .then(([data]) => groupVisits((data.submissions || []).filter(sub => sub.status === 'Processed'))
+                        .map(v => ({ ...v, epoch })))
+                    .catch(error => { epochVisits.delete(epoch); throw error; });
+                epochVisits.set(epoch, rows);
+            }
+            return epochVisits.get(epoch);
+        }
+
+        // Loads the visits for the Epoch filter's choice. False when it failed
+        // or a newer pick overtook it.
+        async function loadSelectedEpochs() {
+            const value = $('filter-epoch').value;
+            const picked = value ? [value] : epochs();
+            const token = ++loadToken;
+            // The list says it on the first load; after that the old list stays
+            // up while the new one loads, so the count line says it
+            if (!document.querySelector('#videos-container [data-loading]'))
+                $('results-count').textContent = `Loading ${value ? epochLabel(value) : 'every epoch'}…`;
+            let rows;
+            try {
+                rows = (await Promise.all(picked.map(loadEpoch))).flat();
+            } catch (error) {
+                console.error('Error loading visits:', error);
+                if (token === loadToken) showError(`${value ? epochLabel(value) : 'Every epoch'} could not load.`);
+                return false;
+            }
+            if (token !== loadToken) return false;
+            visits = rows.sort((a, b) => String(b.first).localeCompare(String(a.first)));
+            $('epoch-note').hidden = !picked.some(e => DAY_ONLY_EPOCHS.includes(e));
+            return true;
+        }
+
+        function showError(message) {
+            $('results-count').textContent = 'The visits could not load';
+            $('pager-top').hidden = true;
+            $('results-bar-bottom').hidden = true;
+            $('videos-container').innerHTML = `
+                <div class="list-state" role="alert">
+                    <p>${escapeHtml(message)}</p>
+                    <p>Reload the page, or try again in a few minutes.</p>
+                </div>`;
+        }
+
+        async function loadVideos() {
+            const select = $('filter-epoch');
+            select.insertAdjacentHTML('beforeend', epochs().map(e => `<option value="${e}">${epochLabel(e)}</option>`).join(''));
+            // ?epoch=6 picks that epoch, ?epoch=all every one; none, the current one
+            const param = (new URLSearchParams(location.search).get('epoch') || '').toLowerCase();
+            select.value = param === 'all' ? '' : epochs().includes(param) ? param : currentEpoch();
+            if (!await loadSelectedEpochs()) return;
+            fillMenus(() => true);
+            applyURLFilters();
+            applyFilters();
+        }
+
+        // ----------------------------------------------------------- Filters --
+
+        const values = () => ({
+            epoch: $('filter-epoch').value,
+            search: $('filter-search').value.trim().toLowerCase(),
+            project: $('filter-project').value,
+            country: $('filter-country').value,
+            platform: $('filter-platform').value,
+            date: $('filter-date').value,
+            from: $('filter-date-from').value,
+            to: $('filter-date-to').value
+        });
+
+        // Date filters work in UTC days, like every date on the site
+        function passesDate(visit, f) {
+            if (f.date === 'all') return true;
+            const t = parseTrackerTime(visit.first).getTime();
+            if (isNaN(t)) return false;
+            const now = Date.now();
+            if (f.date === 'today') return new Date(t).toISOString().slice(0, 10) === new Date(now).toISOString().slice(0, 10);
+            if (f.date === '7days') return t >= now - 7 * DAY_MS;
+            if (f.date === '30days') return t >= now - 30 * DAY_MS;
+            if (f.date === 'custom') {
+                if (f.from && t < Date.parse(f.from + 'T00:00:00Z')) return false;
+                if (f.to && t > Date.parse(f.to + 'T23:59:59.999Z')) return false;
+            }
+            return true;
+        }
+
+        // Does a visit pass every filter, leaving out the one named in skip?
+        // The project, country and platform menus each list only what the
+        // other filters leave, so no choice leads to an empty list.
+        function passes(visit, f, skip) {
+            if (skip !== 'project' && f.project && displayName(visit.project) !== f.project) return false;
+            if (skip !== 'country' && f.country && countryOf(visit.project) !== f.country) return false;
+            if (skip !== 'platform' && f.platform && platformOf(visit) !== f.platform) return false;
+            if (!passesDate(visit, f)) return false;
+            if (f.search && ![visit.project, visit.merchant].some(v => String(v || '').toLowerCase().includes(f.search))) return false;
+            return true;
+        }
+
+        // Rebuilds a dropdown after its "All" option. A choice the rows lack
+        // stays listed, so the filter still shows and the list says no match.
+        function fillSelect(select, options, label = o => o) {
+            const chosen = select.value;
+            if (chosen && !options.includes(chosen)) options = [...options, chosen];
+            select.length = 1;
+            select.insertAdjacentHTML('beforeend', options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(label(o))}</option>`).join(''));
+            select.value = chosen;
+        }
+
+        const PLATFORMS = { nostr: 'Nostr, plays here', x: 'X only' };
+        const platformOf = visit => visit.links.Nostr ? 'nostr' : 'x';
+
+        function fillMenus(test) {
+            const of = (skip, key) => [...new Set(visits.filter(v => test(v, skip)).map(key).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            fillSelect($('filter-project'), of('project', v => displayName(v.project)));
+            fillSelect($('filter-country'), of('country', v => countryOf(v.project)));
+            const platforms = of('platform', platformOf);
+            fillSelect($('filter-platform'), Object.keys(PLATFORMS).filter(p => platforms.includes(p)), p => PLATFORMS[p]);
+        }
+
+        // ?project= (a name or its slug), ?country=, ?platform=, ?date= with
+        // ?from= and ?to=, ?search=: the tracker's names for the same things
+        function applyURLFilters() {
+            const params = new URLSearchParams(location.search);
+            const pick = (id, value, same) => {
+                if (!value) return;
+                const match = [...$(id).options].find(o => o.value && same(o.value, value));
+                if (match) $(id).value = match.value;
+            };
+            pick('filter-project', params.get('project'), (o, v) => o.toLowerCase() === v.toLowerCase() || slug(o) === slug(v));
+            pick('filter-country', params.get('country'), (o, v) => o.toLowerCase() === v.toLowerCase());
+            pick('filter-platform', params.get('platform'), (o, v) => o === v.toLowerCase());
+            pick('filter-date', params.get('date'), (o, v) => o === v);
+            if ($('filter-date').value === 'custom') {
+                $('filter-date-from').value = params.get('from') || '';
+                $('filter-date-to').value = params.get('to') || '';
+            }
+            $('filter-search').value = params.get('search') || '';
+        }
+
+        function updateURL(f) {
+            const params = new URLSearchParams();
+            if (f.epoch !== currentEpoch()) params.set('epoch', f.epoch || 'all');
+            if (f.project) params.set('project', slug(f.project));
+            if (f.country) params.set('country', f.country);
+            if (f.platform) params.set('platform', f.platform);
+            if (f.date !== 'all') {
+                params.set('date', f.date);
+                if (f.date === 'custom' && f.from) params.set('from', f.from);
+                if (f.date === 'custom' && f.to) params.set('to', f.to);
+            }
+            if (f.search) params.set('search', f.search);
+            history.replaceState({}, '', params.toString() ? `?${params}` : 'videos.html');
+        }
+
+        function applyFilters() {
+            const f = values();
+            $('custom-date-range').hidden = f.date !== 'custom';
+            $('filter-epoch').classList.toggle('active', f.epoch !== currentEpoch());
+            $('filter-search').classList.toggle('active', !!f.search);
+            $('filter-project').classList.toggle('active', !!f.project);
+            $('filter-country').classList.toggle('active', !!f.country);
+            $('filter-platform').classList.toggle('active', !!f.platform);
+            $('filter-date').classList.toggle('active', f.date !== 'all');
+
+            list = visits.filter(v => passes(v, f));
+            fillMenus((v, skip) => passes(v, f, skip));
+            page = 1;
+            updateURL(f);
+            render();
+        }
+
+        // ------------------------------------------------------------ Render --
+
+        function cardHtml(v, index) {
+            const name = displayName(v.project);
+            const merchant = v.merchant
+                ? `<a href="merchant-profile.html?id=${encodeURIComponent(slug(v.merchant))}">${escapeHtml(v.merchant)}</a>`
+                : 'a merchant';
+            const context = `${name} at ${v.merchant || 'a merchant'}`;
+            const links = ['Nostr', 'X'].filter(p => v.links[p]).map(p =>
+                `<li><a class="chip" href="${escapeHtml(v.links[p])}" target="_blank" rel="noopener" aria-label="Open on ${p}: ${escapeHtml(context)}">Open on ${p}</a></li>`).join('');
+            return `<li class="vcard">
+                <div class="vcard-screen" data-index="${index}"></div>
+                <h3 class="vcard-title"><a href="profile.html?id=${encodeURIComponent(slug(name))}">${nameWithFlag(name, flagOf(v.project))}</a> at ${merchant}</h3>
+                <p class="vcard-when">${formatWhen(v.first)}</p>
+                <ul class="chips">${links}</ul>
+            </li>`;
+        }
+
+        const totalPages = () => Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+
+        function resultsText() {
+            const start = (page - 1) * PAGE_SIZE;
+            const end = Math.min(start + PAGE_SIZE, list.length);
+            return `Showing ${formatNumber(start + 1)}–${formatNumber(end)} of ${formatNumber(list.length)} ${list.length === 1 ? 'visit' : 'visits'}`;
+        }
+
+        function render() {
+            const container = $('videos-container');
+            const start = (page - 1) * PAGE_SIZE;
+            if (!visits.length) {
+                container.innerHTML = `<div class="list-state">
+                        <p>No approved visits yet in ${escapeHtml($('filter-epoch').value ? epochLabel($('filter-epoch').value) : 'any epoch')}.</p>
+                        <p>Visits show here once they are approved.</p>
+                    </div>`;
+            } else if (!list.length) {
+                container.innerHTML = `<div class="list-state">
+                        <p>No visits match these filters.</p>
+                        <p>Try a shorter search, or set epoch, project, country, platform and date range back to all.</p>
+                    </div>`;
+            } else {
+                container.innerHTML = `<ul class="vgrid">${list.slice(start, start + PAGE_SIZE).map((v, i) => cardHtml(v, start + i)).join('')}</ul>`;
+                // Each card's screen: its Play button, or what to do instead
+                container.querySelectorAll('.vcard-screen').forEach(el => renderVisitVideo(el, list[Number(el.dataset.index)]));
+            }
+
+            const many = totalPages() > 1;
+            $('results-count').textContent = !visits.length ? 'No visits yet'
+                : list.length ? resultsText() : 'No visits match';
+            $('results-count-bottom').textContent = list.length ? resultsText() : '';
+            $('pager-top').hidden = !many;
+            $('results-bar-bottom').hidden = !many;
+            document.querySelectorAll('.current-page').forEach(el => { el.textContent = page; });
+            document.querySelectorAll('.total-pages').forEach(el => { el.textContent = totalPages(); });
+            document.querySelectorAll('.pager [data-step="-1"]').forEach(b => { b.disabled = page === 1; });
+            document.querySelectorAll('.pager [data-step="1"]').forEach(b => { b.disabled = page === totalPages(); });
+        }
+
+        function goToPage(n) {
+            page = Math.min(Math.max(1, n), totalPages());
+            render();
+            // Back to the top of the list, as the tracker does
+            const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+        }
+
+        $('filter-epoch').addEventListener('change', async () => {
+            if (await loadSelectedEpochs()) applyFilters();
+        });
+        ['filter-project', 'filter-country', 'filter-platform', 'filter-date', 'filter-date-from', 'filter-date-to']
+            .forEach(id => $(id).addEventListener('change', applyFilters));
+        $('filter-search').addEventListener('input', applyFilters);
+        document.querySelectorAll('.pager [data-step]').forEach(b =>
+            b.addEventListener('click', () => goToPage(page + Number(b.dataset.step))));
+
+        loadVideos();
+    </script>
+</body>
+</html>

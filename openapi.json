@@ -1,0 +1,382 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PoWBoT public data",
+    "version": "1.0.0",
+    "summary": "Read-only JSON behind powbot.africa: Bitcoin circular economy projects across Africa and their proof-of-work posts.",
+    "description": "Static JSON files on powbot.africa, no key or sign-in. The current epoch's files (stats.json, tracker-data.json, visit-videos.json) are refreshed twice a day, at 07:07 and 19:07 UTC; finished epochs are frozen files. The data holds counts, not amounts. How to read it: https://powbot.africa/.well-known/agent-skills/powbot-data/SKILL.md"
+  },
+  "servers": [
+    {
+      "url": "https://powbot.africa",
+      "description": "GitHub Pages"
+    }
+  ],
+  "paths": {
+    "/stats.json": {
+      "get": {
+        "operationId": "getCurrentEpochStats",
+        "summary": "The current epoch's standings",
+        "description": "Totals, top_projects and top_merchants (each with count and posts), countries, daily counts and generated_at. Posts approved is the sum of top_projects[].count.",
+        "responses": {
+          "200": {
+            "description": "Current epoch stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tracker-data.json": {
+      "get": {
+        "operationId": "getCurrentEpochSubmissions",
+        "summary": "Every submission this epoch",
+        "description": "submissions[] with project_name, merchant_name, platform, post_url, timestamp (UTC) and status: Processed (approved), Rejected, or Pending Review / Approved (waiting).",
+        "responses": {
+          "200": {
+            "description": "Current epoch submissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracker"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visit-videos.json": {
+      "get": {
+        "operationId": "getVisitVideos",
+        "summary": "Video files for approved Nostr posts",
+        "description": "posts: an object keyed by post URL, each with video (the file URL), type, and width, height and duration where known.",
+        "responses": {
+          "200": {
+            "description": "Video lookup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members.json": {
+      "get": {
+        "operationId": "getMemberProjects",
+        "summary": "The member projects",
+        "description": "members[] with id (the profile slug), name, flag, country, city, tagline, description and public links.",
+        "responses": {
+          "200": {
+            "description": "Member directory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Members"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/merchants-index.json": {
+      "get": {
+        "operationId": "getFinishedEpochMerchants",
+        "summary": "Every merchant from finished epochs",
+        "description": "merchants[] with name, flag, country, projects, epochs (approved posts per epoch key) and first (date of the first post).",
+        "responses": {
+          "200": {
+            "description": "Merchant index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/project-merchants.json": {
+      "get": {
+        "operationId": "getProjectMerchants",
+        "summary": "The merchants each project has paid",
+        "description": "About 30 KB. projects[] has name, country, merchants_paid, posts_approved and merchants[], each with name, posts and epochs (the project's approved posts there per epoch key). Covers the Epoch 4 testing period (4t) to the current epoch; last_updated is the time of the current epoch's counts. Read this before the full submissions.",
+        "responses": {
+          "200": {
+            "description": "Merchants per project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats-epoch{epoch}.json": {
+      "get": {
+        "operationId": "getFinishedEpochStats",
+        "summary": "Final standings of a finished epoch",
+        "parameters": [
+          {
+            "name": "epoch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "4",
+                "5",
+                "6"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Frozen epoch stats, same shape as stats.json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/weeks.json": {
+      "get": {
+        "operationId": "getFinishedEpochWeeks",
+        "summary": "The weeks each project was active, for every finished epoch",
+        "description": "Small. epochs[], latest first, each with epoch, start, end, total_weeks, weeks[] (each week's dates, Monday to Sunday, UTC) and projects[] with name, country, posts_approved, weeks_active and active_in_weeks. Read this before the full submissions.",
+        "responses": {
+          "200": {
+            "description": "Weeks active per project and epoch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tracker-data-epoch{epoch}.json": {
+      "get": {
+        "operationId": "getFinishedEpochSubmissions",
+        "summary": "Submissions of a finished epoch",
+        "description": "4t is the Epoch 4 testing period. Epoch 4 was rebuilt from its stats: approved posts only, dated to the day.",
+        "parameters": [
+          {
+            "name": "epoch",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "4t",
+                "4",
+                "5",
+                "6"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Frozen epoch submissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracker"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats-historical.json": {
+      "get": {
+        "operationId": "getEarlyEpochs",
+        "summary": "Epochs 1 to 3 and the Epoch 4 testing period",
+        "responses": {
+          "200": {
+            "description": "epochs keyed epoch1, epoch2, epoch3, epoch4_testing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Stats": {
+        "type": "object",
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "top_projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "posts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "top_merchants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "posts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "country": {
+                  "type": "string"
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "daily": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Tracker": {
+        "type": "object",
+        "properties": {
+          "last_updated": {
+            "type": "string"
+          },
+          "submissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD HH:MM:SS UTC"
+                },
+                "project_name": {
+                  "type": "string"
+                },
+                "merchant_name": {
+                  "type": "string"
+                },
+                "platform": {
+                  "type": "string"
+                },
+                "post_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Members": {
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "tagline": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "website": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

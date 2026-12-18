@@ -1,0 +1,35 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "name": "PoWBoT",
+    "url": "https://powbot.africa/",
+    "description": "Bitcoin circular economy projects across Africa post proof-of-work videos of paying local merchants in bitcoin; PoWBoT counts the approved posts per project, merchant and country."
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:powbot.africa:skills:powbot-data",
+      "displayName": "PoWBoT data skill",
+      "type": "application/agent-skills+md",
+      "url": "https://powbot.africa/.well-known/agent-skills/powbot-data/SKILL.md",
+      "description": "How to read PoWBoT's public data: where each file is, how the site counts posts, projects, merchants and countries, and how to link to a project or merchant.",
+      "representativeQueries": [
+        "Which Bitcoin projects in Africa have the most approved proof-of-work posts this epoch?",
+        "How many merchants accepted bitcoin through PoWBoT projects in Kenya?",
+        "Show the history of a Bitcoin circular economy project on powbot.africa",
+        "Which countries take part in PoWBoT?"
+      ]
+    },
+    {
+      "identifier": "urn:air:powbot.africa:api:powbot-public-data",
+      "displayName": "PoWBoT public data (OpenAPI)",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://powbot.africa/openapi.json",
+      "description": "Read-only JSON files behind powbot.africa: the current epoch's standings and submissions, member projects, merchants and finished epochs. No key needed.",
+      "representativeQueries": [
+        "Get the current PoWBoT epoch standings as JSON",
+        "List PoWBoT member projects with their countries",
+        "Download every proof-of-work submission for an epoch"
+      ]
+    }
+  ]
+}
