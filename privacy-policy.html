@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <title>Privacy | PoWBoT Stats</title>
+    <meta name="description" content="PoWBoT Stats has no visitor accounts, ads, analytics or tracking cookies. What your browser keeps, what our servers receive and what project leads share when they sign in.">
+    <link rel="canonical" href="https://powbot.africa/privacy-policy.html">
+    <meta name="theme-color" content="#CFE5BE">
+    <script>
+        // Dark, if chosen with the header switch (light is the default), and
+        // screen effects if turned off (both kept by includes/inject.js):
+        // applied before the page first paints, so it never flashes
+        (function () {
+            try {
+                if (localStorage.getItem('pb-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+                if (localStorage.getItem('pb-screen-effects') === 'off') document.documentElement.classList.add('fx-off');
+            } catch (e) { /* storage blocked: the defaults, light with effects on */ }
+        })();
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Link previews (Open Graph, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://powbot.africa/privacy-policy.html">
+    <meta property="og:site_name" content="PoWBoT">
+    <meta property="og:title" content="Privacy | PoWBoT Stats">
+    <meta property="og:description" content="PoWBoT Stats has no visitor accounts, ads, analytics or tracking cookies. What your browser keeps, what our servers receive and what project leads share when they sign in.">
+    <meta property="og:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://powbot.africa/privacy-policy.html">
+    <meta name="twitter:title" content="Privacy | PoWBoT Stats">
+    <meta name="twitter:description" content="PoWBoT Stats has no visitor accounts, ads, analytics or tracking cookies. What your browser keeps, what our servers receive and what project leads share when they sign in.">
+    <meta name="twitter:image" content="https://powbot.africa/images/PoWBoT_card_v2.jpg">
+    <meta name="twitter:image:alt" content="PoWBoT, a robot with a bitcoin coin for a face, holding a phone above the words POWBOT.AFRICA and Proof of work across Africa, on a green LCD screen with signal bars and a battery.">
+
+    <link rel="preload" href="fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/share-tech-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/powbot.css">
+    <style>
+        /* Privacy layout only. Colours, type and components: css/powbot.css */
+        .page-head .updated { margin: var(--s3) 0 0; color: var(--muted); font: 400 var(--fs-xs)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    </style>
+</head>
+<body class="pb">
+    <!-- Navigation (loaded from includes/nav.html) -->
+    <div id="site-nav"></div>
+
+    <main id="main">
+        <div class="wrap">
+            <header class="page-head">
+                <h1>Privacy</h1>
+                <p class="lede">PoWBoT Stats has no visitor accounts, no ads, no analytics and no tracking cookies. Here is what little the site does keep.</p>
+                <p class="updated">Last updated 18 December 2026</p>
+            </header>
+
+            <section class="section" aria-labelledby="browser">
+                <h2 id="browser">What your browser keeps</h2>
+                <div class="prose">
+                    <p>Your browser remembers two settings, on your device only: light or dark mode, and whether screen effects are on. It also remembers your place on each page until you close the tab. Clear your browser’s site data to remove all of this.</p>
+                    <p>Project leads who sign in to edit a profile also keep, on their own device, a sign-in session that ends when the tab closes or after two hours, and a draft of any unsaved edits.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="servers">
+                <h2 id="servers">What our servers receive</h2>
+                <div class="prose">
+                    <p>The site is served by GitHub Pages, and the latest stats come from our own server. Like any web server, both receive your IP address and browser details with each request. We use these only to run the site, and we don’t sell or share them.</p>
+                    <p>If you use the contact form, your message and your reply details are sent to us on Telegram. The site doesn’t keep a copy.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="leads">
+                <h2 id="leads">Project leads who sign in</h2>
+                <div class="prose">
+                    <p>Project leads sign in through Telegram. We keep their Telegram ID and username private, and use them to sign them in, recognise them in Telegram and contact them. Changes they submit are public on GitHub straight away, and appear on this site after review.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="public">
+                <h2 id="public">Public information</h2>
+                <div class="prose">
+                    <p>Project details, merchants, payment addresses and the X and Nostr posts we count are public. Projects provide their own details, and merchant names and locations come from BTC Map. To change or remove something about your project or business, <a href="contact.html?topic=details">contact us</a>.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="others">
+                <h2 id="others">Other sites</h2>
+                <div class="prose">
+                    <p>Payment videos stream from wherever the project uploaded them, and only once you press Play. Links to X, Nostr, Telegram, BTC Map and our partners take you to sites with their own privacy policies.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="contact">
+                <h2 id="contact">Contact</h2>
+                <div class="prose">
+                    <p>Questions or requests: use the <a href="contact.html">contact form</a>.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer (loaded from includes/footer.html) -->
+    <div id="site-footer"></div>
+
+    <!-- Shared nav/footer injection -->
+    <script src="includes/inject.js"></script>
+</body>
+</html>
