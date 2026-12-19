@@ -1,30 +1,121 @@
 {
   "totals": {
-    "all_payments": 911,
+    "all_payments": 944,
     "by_type": {
       "merchant": {
-        "count": 305
+        "count": 316
       },
       "project": {
-        "count": 305
+        "count": 316
       },
       "reviewer": {
-        "count": 301
+        "count": 312
       }
     }
   },
   "today": {
     "date": "2026-12-19",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 33,
+    "by_type": {
+      "merchant": {
+        "count": 11
+      },
+      "project": {
+        "count": 11
+      },
+      "reviewer": {
+        "count": 11
+      }
+    },
+    "approved": 11,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://x.com/i/status/2134309231339725176",
+        "project": "Bitbiashara 🇰🇪",
+        "merchant": "Bricks food eatery",
+        "platform": "X",
+        "time": "16:55"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs0300cknjp9swstz4ycvkn9npmqjlx53tepkkljnc934zq5gxdjrqthfu95",
+        "project": "Bitbiashara 🇰🇪",
+        "merchant": "Bricks food eatery",
+        "platform": "Nostr",
+        "time": "16:54"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsy0pm0jq00p4354k6wyuhw503y294ffs2tjd6eepnlwq6meehza7gtaldpt",
+        "project": "Bitcoin Famba 🇲🇿",
+        "merchant": "Gentleman's Barber Shop, Av 24 Julho",
+        "platform": "Nostr",
+        "time": "12:35"
+      },
+      {
+        "url": "https://x.com/i/status/2134263262166311250",
+        "project": "Bitcoin Famba 🇲🇿",
+        "merchant": "Gentleman's Barber Shop, Av 24 Julho",
+        "platform": "X",
+        "time": "12:34"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs8ge7zzyedp55a4xch86m4cmha2re7uql9xd6d2n76px7hg2ng5as82lru7",
+        "project": "EcoBitz 🇰🇪",
+        "merchant": "Master Groceries",
+        "platform": "Nostr",
+        "time": "10:13"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsxca6gmcrhh7gc9pc9w9c7n2n0cswap5e6x6dx7u5l0pp55l84jkqccn3se",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Innocent",
+        "platform": "Nostr",
+        "time": "10:12"
+      },
+      {
+        "url": "https://x.com/i/status/2134008782544044238",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Innocent",
+        "platform": "X",
+        "time": "10:12"
+      },
+      {
+        "url": "https://x.com/i/status/2134216542741045454",
+        "project": "Bitcoin Ikorodu 🇳🇬",
+        "merchant": "Alvin Game House",
+        "platform": "X",
+        "time": "10:11"
+      },
+      {
+        "url": "https://x.com/i/status/2134152825668014336",
+        "project": "Bitcoin Dombo 🇲🇿",
+        "merchant": "Uaieca Car Wash",
+        "platform": "X",
+        "time": "07:36"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Leni Boutique",
+        "platform": "Nostr",
+        "time": "07:36"
+      },
+      {
+        "url": "https://x.com/i/status/2134057580406477133",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Leni Boutique",
+        "platform": "X",
+        "time": "07:35"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
-        "project": "EcoBitz 🇰🇪"
+        "project": "Bitbiashara 🇰🇪"
+      },
+      {
+        "project": "Bitbiashara 🇰🇪"
       },
       {
         "project": "Bitcoin Famba 🇲🇿"
@@ -33,19 +124,25 @@
         "project": "Bitcoin Famba 🇲🇿"
       },
       {
-        "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
         "project": "EcoBitz 🇰🇪"
       },
       {
-        "project": "Bitcoin Ekiti 🇳🇬"
+        "project": "BTC Shule 🇧🇮"
       },
       {
-        "project": "Bitcoin Ekiti 🇳🇬"
+        "project": "BTC Shule 🇧🇮"
+      },
+      {
+        "project": "Bitcoin Ikorodu 🇳🇬"
+      },
+      {
+        "project": "Bitcoin Dombo 🇲🇿"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
       }
     ]
   },
@@ -260,16 +357,16 @@
     },
     {
       "date": "2026-12-19",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 11,
+      "merchant_count": 11,
+      "reviewer_count": 11,
+      "approved": 11,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 301,
-    "approved": 301,
+    "total_reviewed": 312,
+    "approved": 312,
     "rejected": 0
   },
   "top_projects": [
@@ -401,8 +498,18 @@
     },
     {
       "name": "Bitbiashara 🇰🇪",
-      "count": 22,
+      "count": 24,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2134309231339725176",
+          "date": "2026-12-19",
+          "merchant": "Bricks food eatery"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0300cknjp9swstz4ycvkn9npmqjlx53tepkkljnc934zq5gxdjrqthfu95",
+          "date": "2026-12-19",
+          "merchant": "Bricks food eatery"
+        },
         {
           "url": "https://x.com/i/status/2133538918750359727",
           "date": "2026-12-17",
@@ -512,6 +619,117 @@
           "url": "https://x.com/i/status/2124860846048149664",
           "date": "2026-11-23",
           "merchant": "Grandsmatt"
+        }
+      ]
+    },
+    {
+      "name": "BTC Shule 🇧🇮",
+      "count": 21,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsxca6gmcrhh7gc9pc9w9c7n2n0cswap5e6x6dx7u5l0pp55l84jkqccn3se",
+          "date": "2026-12-19",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2134008782544044238",
+          "date": "2026-12-19",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2133279422610579633",
+          "date": "2026-12-17",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgdmvhjq3m09czgy395h0uwre0zdkkymn9q755cwhx2a6shawuhnqpmr6qd",
+          "date": "2026-12-17",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2132553885604888768",
+          "date": "2026-12-15",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
+          "date": "2026-12-15",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxw92rgdgpkht2get4reh48p5aw3aual7vnmgsv3vwq6n0k59cxvg8fn62f",
+          "date": "2026-12-12",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2131765238261551594",
+          "date": "2026-12-12",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
+          "date": "2026-12-10",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2130740155401351673",
+          "date": "2026-12-10",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2130001310309048670",
+          "date": "2026-12-07",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
+          "date": "2026-12-07",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2128856603697062221",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2128189019091870099",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2127472644517994794",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2126370597487653262",
+          "date": "2026-11-28",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2124967986490413496",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
         }
       ]
     },
@@ -728,107 +946,6 @@
       ]
     },
     {
-      "name": "BTC Shule 🇧🇮",
-      "count": 19,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2133279422610579633",
-          "date": "2026-12-17",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgdmvhjq3m09czgy395h0uwre0zdkkymn9q755cwhx2a6shawuhnqpmr6qd",
-          "date": "2026-12-17",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2132553885604888768",
-          "date": "2026-12-15",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
-          "date": "2026-12-15",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsxw92rgdgpkht2get4reh48p5aw3aual7vnmgsv3vwq6n0k59cxvg8fn62f",
-          "date": "2026-12-12",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2131765238261551594",
-          "date": "2026-12-12",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
-          "date": "2026-12-10",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2130740155401351673",
-          "date": "2026-12-10",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2130001310309048670",
-          "date": "2026-12-07",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
-          "date": "2026-12-07",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
-          "date": "2026-12-05",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2128856603697062221",
-          "date": "2026-12-05",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2128189019091870099",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2127472644517994794",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2126370597487653262",
-          "date": "2026-11-28",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2124967986490413496",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin Victoria Falls 🇿🇲",
       "count": 18,
       "posts": [
@@ -1021,9 +1138,110 @@
       ]
     },
     {
-      "name": "Bitcoin Dombo 🇲🇿",
-      "count": 16,
+      "name": "Bitcoin Dua 🇬🇭",
+      "count": 18,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
+          "date": "2026-12-19",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2134057580406477133",
+          "date": "2026-12-19",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2132225723674845495",
+          "date": "2026-12-14",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
+          "date": "2026-12-14",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsflfewaap60xs3wa9nvtqjnfvjldpgehfkaqkf5r5662s6ek26u8gpfuga5",
+          "date": "2026-12-10",
+          "merchant": "Klenam Stores"
+        },
+        {
+          "url": "https://x.com/i/status/2130928249953726628",
+          "date": "2026-12-10",
+          "merchant": "Klenam Stores"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz327ng095ezmwk975ml85uwg9vx78zl44cuepe4yhmcp4ja5rejsd7wxfp",
+          "date": "2026-12-06",
+          "merchant": "Klenam Stores"
+        },
+        {
+          "url": "https://x.com/i/status/2129521867207643152",
+          "date": "2026-12-06",
+          "merchant": "Klenam Stores"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2128006231302234181",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://x.com/i/status/2127856627193704753",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2126935684275405106",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125858229196341279",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125686834256896452",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Dombo 🇲🇿",
+      "count": 17,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2134152825668014336",
+          "date": "2026-12-19",
+          "merchant": "Uaieca Car Wash"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsp87uhl48j979w6thkvcxg4nf9gse7gg8fhnphec2cd9y7jc9dzlsygym6q",
           "date": "2026-12-13",
@@ -1193,92 +1411,6 @@
       ]
     },
     {
-      "name": "Bitcoin Dua 🇬🇭",
-      "count": 16,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2132225723674845495",
-          "date": "2026-12-14",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
-          "date": "2026-12-14",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsflfewaap60xs3wa9nvtqjnfvjldpgehfkaqkf5r5662s6ek26u8gpfuga5",
-          "date": "2026-12-10",
-          "merchant": "Klenam Stores"
-        },
-        {
-          "url": "https://x.com/i/status/2130928249953726628",
-          "date": "2026-12-10",
-          "merchant": "Klenam Stores"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz327ng095ezmwk975ml85uwg9vx78zl44cuepe4yhmcp4ja5rejsd7wxfp",
-          "date": "2026-12-06",
-          "merchant": "Klenam Stores"
-        },
-        {
-          "url": "https://x.com/i/status/2129521867207643152",
-          "date": "2026-12-06",
-          "merchant": "Klenam Stores"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
-          "date": "2026-12-02",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2128006231302234181",
-          "date": "2026-12-02",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
-          "date": "2026-12-01",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://x.com/i/status/2127856627193704753",
-          "date": "2026-12-01",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2126935684275405106",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125858229196341279",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125686834256896452",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin Ekiti 🇳🇬",
       "count": 16,
       "posts": [
@@ -1366,8 +1498,13 @@
     },
     {
       "name": "EcoBitz 🇰🇪",
-      "count": 14,
+      "count": 15,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs8ge7zzyedp55a4xch86m4cmha2re7uql9xd6d2n76px7hg2ng5as82lru7",
+          "date": "2026-12-19",
+          "merchant": "Master Groceries"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsqrr45jhkf3ynqsjvzwpeen0q6qgxaxddzak6vzea84cup7qynmaqksd8x3",
           "date": "2026-12-18",
@@ -1442,8 +1579,13 @@
     },
     {
       "name": "Bitcoin Ikorodu 🇳🇬",
-      "count": 13,
+      "count": 14,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2134216542741045454",
+          "date": "2026-12-19",
+          "merchant": "Alvin Game House"
+        },
         {
           "url": "https://primal.net/e/nevent1qqs8m9jvht09u9gs6w5z9j08xg7gtx50v5vr0unpxke8940zcuh0ljslhqqpp",
           "date": "2026-12-17",
@@ -1634,6 +1776,62 @@
       ]
     },
     {
+      "name": "Bitcoin Famba 🇲🇿",
+      "count": 10,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy0pm0jq00p4354k6wyuhw503y294ffs2tjd6eepnlwq6meehza7gtaldpt",
+          "date": "2026-12-19",
+          "merchant": "Gentleman's Barber Shop, Av 24 Julho"
+        },
+        {
+          "url": "https://x.com/i/status/2134263262166311250",
+          "date": "2026-12-19",
+          "merchant": "Gentleman's Barber Shop, Av 24 Julho"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0zdgdqwwf3dj7unnapr0qt5aytrsw3elav48pmy7mkpapqmzglnq6klste",
+          "date": "2026-12-18",
+          "merchant": "Olympia Chicken"
+        },
+        {
+          "url": "https://x.com/i/status/2133849008606953472",
+          "date": "2026-12-18",
+          "merchant": "Olympia Chicken"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsr72wu2z7ahxaql8f44juhmh0q6wl394fx7ac9gyk7kwjxj8e895q53cmqc",
+          "date": "2026-12-17",
+          "merchant": "Connectix"
+        },
+        {
+          "url": "https://x.com/i/status/2133648650454651165",
+          "date": "2026-12-17",
+          "merchant": "Connectix"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs9wthyvmlnn659apk0h7tvtepzn0mte9esk2qdd4q44lpecfwfvycgp8qel",
+          "date": "2026-12-07",
+          "merchant": "La Casa Moz"
+        },
+        {
+          "url": "https://x.com/i/status/2130022616475795920",
+          "date": "2026-12-07",
+          "merchant": "La Casa Moz"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsyz3vzxgetfa7zc9p9wq4wx76h09lamlnvqvjs5a5uhk5fdg5frjggjfnzn",
+          "date": "2026-12-07",
+          "merchant": "Olympia Chicken"
+        },
+        {
+          "url": "https://x.com/i/status/2130016618918957069",
+          "date": "2026-12-07",
+          "merchant": "Olympia Chicken"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Ekasi 🇿🇦",
       "count": 8,
       "posts": [
@@ -1676,52 +1874,6 @@
           "url": "https://x.com/i/status/2122316988496093328",
           "date": "2026-11-23",
           "merchant": "Jabulani Shop 3"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Famba 🇲🇿",
-      "count": 8,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs0zdgdqwwf3dj7unnapr0qt5aytrsw3elav48pmy7mkpapqmzglnq6klste",
-          "date": "2026-12-18",
-          "merchant": "Olympia Chicken"
-        },
-        {
-          "url": "https://x.com/i/status/2133849008606953472",
-          "date": "2026-12-18",
-          "merchant": "Olympia Chicken"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsr72wu2z7ahxaql8f44juhmh0q6wl394fx7ac9gyk7kwjxj8e895q53cmqc",
-          "date": "2026-12-17",
-          "merchant": "Connectix"
-        },
-        {
-          "url": "https://x.com/i/status/2133648650454651165",
-          "date": "2026-12-17",
-          "merchant": "Connectix"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs9wthyvmlnn659apk0h7tvtepzn0mte9esk2qdd4q44lpecfwfvycgp8qel",
-          "date": "2026-12-07",
-          "merchant": "La Casa Moz"
-        },
-        {
-          "url": "https://x.com/i/status/2130022616475795920",
-          "date": "2026-12-07",
-          "merchant": "La Casa Moz"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsyz3vzxgetfa7zc9p9wq4wx76h09lamlnvqvjs5a5uhk5fdg5frjggjfnzn",
-          "date": "2026-12-07",
-          "merchant": "Olympia Chicken"
-        },
-        {
-          "url": "https://x.com/i/status/2130016618918957069",
-          "date": "2026-12-07",
-          "merchant": "Olympia Chicken"
         }
       ]
     },
@@ -2095,6 +2247,52 @@
       ]
     },
     {
+      "name": "Kwa Innocent",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsxca6gmcrhh7gc9pc9w9c7n2n0cswap5e6x6dx7u5l0pp55l84jkqccn3se",
+          "date": "2026-12-19",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2134008782544044238",
+          "date": "2026-12-19",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2130001310309048670",
+          "date": "2026-12-07",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
+          "date": "2026-12-07",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
+          "date": "2026-12-03",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2128189019091870099",
+          "date": "2026-12-03",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
+          "date": "2026-11-24",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2124967986490413496",
+          "date": "2026-11-24",
+          "project": "BTC Shule 🇧🇮"
+        }
+      ]
+    },
+    {
       "name": "Kwa Jiyeve",
       "count": 7,
       "posts": [
@@ -2136,45 +2334,14 @@
       ]
     },
     {
-      "name": "Kwa Innocent",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2130001310309048670",
-          "date": "2026-12-07",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
-          "date": "2026-12-07",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
-          "date": "2026-12-03",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://x.com/i/status/2128189019091870099",
-          "date": "2026-12-03",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
-          "date": "2026-11-24",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://x.com/i/status/2124967986490413496",
-          "date": "2026-11-24",
-          "project": "BTC Shule 🇧🇮"
-        }
-      ]
-    },
-    {
       "name": "Alvin Game House",
-      "count": 6,
+      "count": 7,
       "posts": [
+        {
+          "url": "https://x.com/i/status/2134216542741045454",
+          "date": "2026-12-19",
+          "project": "Bitcoin Ikorodu 🇳🇬"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsv5ve7hjqtlyfmdlwsggkl2appxtjqzcuxddrevgtj828l6hzqzvcgcf3rs",
           "date": "2026-12-08",
@@ -3265,6 +3432,32 @@
       ]
     },
     {
+      "name": "Leni Boutique",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
+          "date": "2026-12-19",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2134057580406477133",
+          "date": "2026-12-19",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
+          "date": "2026-11-29",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2126935684275405106",
+          "date": "2026-11-29",
+          "project": "Bitcoin Dua 🇬🇭"
+        }
+      ]
+    },
+    {
       "name": "Brothers kukufc",
       "count": 3,
       "posts": [
@@ -3303,6 +3496,27 @@
           "url": "https://primal.net/e/nevent1qqsw2wlnrfylpf7tth33ca8h2tfnyhtxhejcwch6tmk62kj4xzgnghq00q7cw",
           "date": "2026-12-12",
           "project": "EcoBitz 🇰🇪"
+        }
+      ]
+    },
+    {
+      "name": "Uaieca Car Wash",
+      "count": 3,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2134152825668014336",
+          "date": "2026-12-19",
+          "project": "Bitcoin Dombo 🇲🇿"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsp87uhl48j979w6thkvcxg4nf9gse7gg8fhnphec2cd9y7jc9dzlsygym6q",
+          "date": "2026-12-13",
+          "project": "Bitcoin Dombo 🇲🇿"
+        },
+        {
+          "url": "https://x.com/i/status/2132094113604407589",
+          "date": "2026-12-13",
+          "project": "Bitcoin Dombo 🇲🇿"
         }
       ]
     },
@@ -3399,22 +3613,6 @@
           "url": "https://x.com/i/status/2126205082278740308",
           "date": "2026-11-27",
           "project": "Bitcoin Githurai 🇰🇪"
-        }
-      ]
-    },
-    {
-      "name": "Leni Boutique",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
-          "date": "2026-11-29",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2126935684275405106",
-          "date": "2026-11-29",
-          "project": "Bitcoin Dua 🇬🇭"
         }
       ]
     },
@@ -3819,22 +4017,6 @@
       ]
     },
     {
-      "name": "Uaieca Car Wash",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsp87uhl48j979w6thkvcxg4nf9gse7gg8fhnphec2cd9y7jc9dzlsygym6q",
-          "date": "2026-12-13",
-          "project": "Bitcoin Dombo 🇲🇿"
-        },
-        {
-          "url": "https://x.com/i/status/2132094113604407589",
-          "date": "2026-12-13",
-          "project": "Bitcoin Dombo 🇲🇿"
-        }
-      ]
-    },
-    {
       "name": "Liberty trading point",
       "count": 2,
       "posts": [
@@ -3963,6 +4145,38 @@
       ]
     },
     {
+      "name": "Gentleman's Barber Shop, Av 24 Julho",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy0pm0jq00p4354k6wyuhw503y294ffs2tjd6eepnlwq6meehza7gtaldpt",
+          "date": "2026-12-19",
+          "project": "Bitcoin Famba 🇲🇿"
+        },
+        {
+          "url": "https://x.com/i/status/2134263262166311250",
+          "date": "2026-12-19",
+          "project": "Bitcoin Famba 🇲🇿"
+        }
+      ]
+    },
+    {
+      "name": "Bricks food eatery",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2134309231339725176",
+          "date": "2026-12-19",
+          "project": "Bitbiashara 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0300cknjp9swstz4ycvkn9npmqjlx53tepkkljnc934zq5gxdjrqthfu95",
+          "date": "2026-12-19",
+          "project": "Bitbiashara 🇰🇪"
+        }
+      ]
+    },
+    {
       "name": "Abebo Vegez",
       "count": 1,
       "posts": [
@@ -4038,21 +4252,32 @@
           "project": "Afribit Kibera 🇰🇪"
         }
       ]
+    },
+    {
+      "name": "Master Groceries",
+      "count": 1,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs8ge7zzyedp55a4xch86m4cmha2re7uql9xd6d2n76px7hg2ng5as82lru7",
+          "date": "2026-12-19",
+          "project": "EcoBitz 🇰🇪"
+        }
+      ]
     }
   ],
   "launch": {
     "date": "Nov 23",
     "days_active": 27,
-    "daily_average_payments": 33
+    "daily_average_payments": 34
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 880
+      "count": 911
     },
     {
       "domain": "rurbit.com",
-      "count": 19
+      "count": 21
     },
     {
       "domain": "8333.mobi",
@@ -4098,14 +4323,14 @@
   ],
   "platforms": [
     {
-      "platform": "Nostr",
-      "count": 457
+      "platform": "X",
+      "count": 472
     },
     {
-      "platform": "X",
-      "count": 454
+      "platform": "Nostr",
+      "count": 472
     }
   ],
-  "generated_at": "2026-12-19T07:05:01.831215+00:00",
+  "generated_at": "2026-12-19T19:05:01.380864+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
