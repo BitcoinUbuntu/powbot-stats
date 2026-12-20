@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-20T07:05:02.077253+00:00",
+"last_updated": "2026-12-20T19:05:01.954009+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -78,11 +78,11 @@
   {"name": "Wa Jose Groceries", "posts": 2, "epochs": {"4t": 1, "4": 1}},
   {"name": "Pay Depot Bitcoin ATM", "posts": 1, "epochs": {"4t": 1}}
 ]},
-{"name": "Bitcoin Chama", "country": "Kenya", "merchants_paid": 13, "posts_approved": 654, "merchants": [
-  {"name": "Orero shop", "posts": 214, "epochs": {"4t": 9, "4": 97, "5": 95, "6": 11, "7": 2}},
-  {"name": "Mary Shop", "posts": 154, "epochs": {"4t": 2, "4": 8, "5": 118, "6": 22, "7": 4}},
+{"name": "Bitcoin Chama", "country": "Kenya", "merchants_paid": 13, "posts_approved": 660, "merchants": [
+  {"name": "Orero shop", "posts": 216, "epochs": {"4t": 9, "4": 97, "5": 95, "6": 11, "7": 4}},
+  {"name": "Mary Shop", "posts": 156, "epochs": {"4t": 2, "4": 8, "5": 118, "6": 22, "7": 6}},
   {"name": "Flo Salon", "posts": 115, "epochs": {"4t": 1, "4": 2, "5": 90, "6": 18, "7": 4}},
-  {"name": "Dama shop", "posts": 112, "epochs": {"5": 80, "6": 26, "7": 6}},
+  {"name": "Dama shop", "posts": 114, "epochs": {"5": 80, "6": 26, "7": 8}},
   {"name": "Chicken farm", "posts": 21, "epochs": {"4t": 3, "4": 8, "5": 8, "6": 2}},
   {"name": "Obwanchani Farm", "posts": 11, "epochs": {"4t": 1, "5": 8, "6": 2}},
   {"name": "Mwabosire", "posts": 8, "epochs": {"4t": 1, "4": 4, "5": 3}},
@@ -93,15 +93,15 @@
   {"name": "Westlink Cyber", "posts": 2, "epochs": {"5": 2}},
   {"name": "Bodhi collective Ltd", "posts": 1, "epochs": {"5": 1}}
 ]},
-{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 372, "merchants": [
+{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 373, "merchants": [
   {"name": "Isac Mini-Shop", "posts": 55, "epochs": {"5": 46, "6": 9}},
   {"name": "Tenorio Baber Shop", "posts": 54, "epochs": {"5": 46, "6": 8}},
   {"name": "Dona Marta Stand Shop", "posts": 45, "epochs": {"4": 6, "5": 25, "6": 10, "7": 4}},
   {"name": "Stay Safe Restaurante & Lounge", "posts": 41, "epochs": {"4t": 2, "4": 15, "5": 24}},
   {"name": "Nelton Services Shop", "posts": 39, "epochs": {"4": 11, "5": 20, "6": 8}},
   {"name": "Mercearia Abençoada", "posts": 30, "epochs": {"5": 16, "6": 10, "7": 4}},
+  {"name": "Uaieca Car Wash", "posts": 27, "epochs": {"4": 6, "5": 13, "6": 4, "7": 4}},
   {"name": "Folami Game Zone", "posts": 26, "epochs": {"5": 18, "6": 6, "7": 2}},
-  {"name": "Uaieca Car Wash", "posts": 26, "epochs": {"4": 6, "5": 13, "6": 4, "7": 3}},
   {"name": "Barbearia IG", "posts": 24, "epochs": {"4": 2, "5": 12, "6": 8, "7": 2}},
   {"name": "Nubelle", "posts": 12, "epochs": {"4": 4, "5": 4, "6": 4}},
   {"name": "Paulo Take Away", "posts": 12, "epochs": {"5": 2, "6": 8, "7": 2}},
@@ -109,8 +109,8 @@
   {"name": "Horta Viva", "posts": 2, "epochs": {"6": 2}},
   {"name": "Lwandi Surf", "posts": 2, "epochs": {"4": 2}}
 ]},
-{"name": "Bitcoin Dua", "country": "Ghana", "merchants_paid": 16, "posts_approved": 323, "merchants": [
-  {"name": "Preso's Food and Drinks", "posts": 143, "epochs": {"4": 113, "5": 10, "6": 16, "7": 4}},
+{"name": "Bitcoin Dua", "country": "Ghana", "merchants_paid": 16, "posts_approved": 325, "merchants": [
+  {"name": "Preso's Food and Drinks", "posts": 145, "epochs": {"4": 113, "5": 10, "6": 16, "7": 6}},
   {"name": "Antitor Provision Store", "posts": 35, "epochs": {"5": 12, "6": 17, "7": 6}},
   {"name": "Leni Boutique", "posts": 30, "epochs": {"5": 12, "6": 14, "7": 4}},
   {"name": "Sena Store", "posts": 30, "epochs": {"5": 14, "6": 16}},
@@ -231,12 +231,12 @@
   {"name": "Emmy Store", "posts": 109, "epochs": {"4": 71, "5": 4, "6": 26, "7": 8}},
   {"name": "Sabahood Academy", "posts": 14, "epochs": {"6": 10, "7": 4}}
 ]},
-{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 144, "merchants": [
+{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 146, "merchants": [
   {"name": "T-Junction fast food", "posts": 44, "epochs": {"4": 6, "5": 14, "6": 18, "7": 6}},
   {"name": "P.S Takeaways", "posts": 39, "epochs": {"4t": 1, "4": 16, "5": 2, "6": 14, "7": 6}},
   {"name": "Mkambi", "posts": 38, "epochs": {"4t": 2, "4": 4, "5": 6, "6": 22, "7": 4}},
   {"name": "Albaytalabiid", "posts": 12, "epochs": {"4": 2, "5": 2, "6": 4, "7": 4}},
-  {"name": "Nyambose Prints", "posts": 10, "epochs": {"5": 2, "6": 8}},
+  {"name": "Nyambose Prints", "posts": 12, "epochs": {"5": 2, "6": 8, "7": 2}},
   {"name": "Ntombana", "posts": 1, "epochs": {"4t": 1}}
 ]},
 {"name": "Bitcoin Tofo", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 67, "merchants": [
@@ -251,27 +251,28 @@
   {"name": "Covela Phone & Accessories", "posts": 2, "epochs": {"7": 2}},
   {"name": "Jorge Bitcoin Tofo Clothes Market", "posts": 2, "epochs": {"5": 2}}
 ]},
-{"name": "Bitcoin Victoria Falls", "country": "Zambia", "merchants_paid": 50, "posts_approved": 163, "merchants": [
+{"name": "Bitcoin Victoria Falls", "country": "Zambia", "merchants_paid": 50, "posts_approved": 169, "merchants": [
   {"name": "Sombo Groceries", "posts": 14, "epochs": {"4t": 1, "4": 1, "5": 3, "6": 7, "7": 2}},
   {"name": "Mundayam Restaurant", "posts": 13, "epochs": {"4t": 4, "4": 3, "5": 3, "6": 1, "7": 2}},
   {"name": "IT Enterprise", "posts": 10, "epochs": {"4t": 1, "5": 2, "6": 3, "7": 4}},
   {"name": "Alice Luzendos Greens", "posts": 9, "epochs": {"4": 1, "5": 1, "6": 5, "7": 2}},
-  {"name": "Doris Mweetwa's Grocery", "posts": 7, "epochs": {"4t": 2, "4": 1, "5": 2, "7": 2}},
+  {"name": "Doris Mweetwa's Grocery", "posts": 9, "epochs": {"4t": 2, "4": 1, "5": 2, "7": 4}},
   {"name": "Catherine Mbao Greens", "posts": 6, "epochs": {"4t": 1, "4": 2, "5": 2, "6": 1}},
   {"name": "Daily Need Groceries", "posts": 6, "epochs": {"6": 4, "7": 2}},
   {"name": "First Sping Enterprise", "posts": 6, "epochs": {"6": 4, "7": 2}},
   {"name": "Judy's grocery & fruits", "posts": 6, "epochs": {"4": 1, "5": 1, "6": 2, "7": 2}},
   {"name": "Mr Mwanza", "posts": 6, "epochs": {"4t": 1, "5": 1, "6": 4}},
+  {"name": "Liberty trading point", "posts": 5, "epochs": {"5": 1, "6": 2, "7": 2}},
   {"name": "Mwaka Mo Cosmetics", "posts": 5, "epochs": {"4": 2, "5": 2, "6": 1}},
   {"name": "Obrien Shop", "posts": 5, "epochs": {"5": 2, "6": 3}},
   {"name": "Camp Kiosk", "posts": 4, "epochs": {"4t": 1, "6": 3}},
   {"name": "Fai's Kiosk", "posts": 4, "epochs": {"6": 4}},
   {"name": "Andrews Grocery", "posts": 3, "epochs": {"5": 1, "6": 2}},
   {"name": "Astridah's grocery", "posts": 3, "epochs": {"4t": 1, "4": 2}},
+  {"name": "Cartia's Shawarma & Hot wings", "posts": 3, "epochs": {"5": 1, "7": 2}},
   {"name": "Fork Cafe", "posts": 3, "epochs": {"6": 3}},
   {"name": "JM General Dealers", "posts": 3, "epochs": {"4": 1, "5": 1, "6": 1}},
   {"name": "Jobesa Food Centre", "posts": 3, "epochs": {"4t": 1, "5": 1, "6": 1}},
-  {"name": "Liberty trading point", "posts": 3, "epochs": {"5": 1, "6": 2}},
   {"name": "Ndiyo Lovers", "posts": 3, "epochs": {"4t": 1, "6": 2}},
   {"name": "Stop Shop", "posts": 3, "epochs": {"4t": 2, "5": 1}},
   {"name": "Watson Fruits", "posts": 3, "epochs": {"4": 2, "5": 1}},
@@ -286,7 +287,6 @@
   {"name": "B'Hive Cafe", "posts": 1, "epochs": {"4t": 1}},
   {"name": "Bridget Stores", "posts": 1, "epochs": {"4": 1}},
   {"name": "Cafe Au Lait", "posts": 1, "epochs": {"4t": 1}},
-  {"name": "Cartia's Shawarma & Hot wings", "posts": 1, "epochs": {"5": 1}},
   {"name": "Chipo's Beauty Salon", "posts": 1, "epochs": {"4": 1}},
   {"name": "Dajaso - icstech", "posts": 1, "epochs": {"4": 1}},
   {"name": "Famous Barbershop;Phone Accessories", "posts": 1, "epochs": {"4": 1}},
@@ -321,10 +321,10 @@
   {"name": "Kashi Creations Closet & Hair Salon", "posts": 1, "epochs": {"4": 1}},
   {"name": "Mukuni Park Curio 48", "posts": 1, "epochs": {"4t": 1}}
 ]},
-{"name": "BitKwa", "country": "Nigeria", "merchants_paid": 4, "posts_approved": 101, "merchants": [
-  {"name": "Lawee Business Concept", "posts": 55, "epochs": {"4": 49, "7": 6}},
-  {"name": "Dolphins Swimming Pool", "posts": 17, "epochs": {"4": 13, "7": 4}},
-  {"name": "Space Cutz", "posts": 16, "epochs": {"4": 12, "7": 4}},
+{"name": "BitKwa", "country": "Nigeria", "merchants_paid": 4, "posts_approved": 107, "merchants": [
+  {"name": "Lawee Business Concept", "posts": 57, "epochs": {"4": 49, "7": 8}},
+  {"name": "Dolphins Swimming Pool", "posts": 19, "epochs": {"4": 13, "7": 6}},
+  {"name": "Space Cutz", "posts": 18, "epochs": {"4": 12, "7": 6}},
   {"name": "Mega Standard", "posts": 13, "epochs": {"4": 9, "7": 4}}
 ]},
 {"name": "Bitsavers Eduhub", "country": "Kenya", "merchants_paid": 8, "posts_approved": 28, "merchants": [
