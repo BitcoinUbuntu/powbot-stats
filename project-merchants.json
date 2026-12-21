@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-21T07:05:02.342909+00:00",
+"last_updated": "2026-12-21T19:05:01.858099+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -58,9 +58,9 @@
   {"name": "Burger Chicken and Co", "posts": 6, "epochs": {"4t": 6}},
   {"name": "Trenches by Burger Chicken", "posts": 1, "epochs": {"4": 1}}
 ]},
-{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 173, "merchants": [
+{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 175, "merchants": [
   {"name": "Peace Pot", "posts": 54, "epochs": {"4t": 5, "4": 3, "5": 20, "6": 18, "7": 8}},
-  {"name": "Topic's Pub", "posts": 42, "epochs": {"4t": 1, "4": 7, "5": 14, "6": 14, "7": 6}},
+  {"name": "Topic's Pub", "posts": 44, "epochs": {"4t": 1, "4": 7, "5": 14, "6": 14, "7": 8}},
   {"name": "Padis Eatery", "posts": 30, "epochs": {"4t": 1, "5": 16, "6": 9, "7": 4}},
   {"name": "Dora's Joint", "posts": 18, "epochs": {"4": 2, "5": 4, "6": 10, "7": 2}},
   {"name": "Speare Electricals", "posts": 11, "epochs": {"4t": 1, "6": 10}},
@@ -93,16 +93,16 @@
   {"name": "Westlink Cyber", "posts": 2, "epochs": {"5": 2}},
   {"name": "Bodhi collective Ltd", "posts": 1, "epochs": {"5": 1}}
 ]},
-{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 375, "merchants": [
+{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 379, "merchants": [
   {"name": "Isac Mini-Shop", "posts": 55, "epochs": {"5": 46, "6": 9}},
   {"name": "Tenorio Baber Shop", "posts": 54, "epochs": {"5": 46, "6": 8}},
   {"name": "Dona Marta Stand Shop", "posts": 45, "epochs": {"4": 6, "5": 25, "6": 10, "7": 4}},
+  {"name": "Nelton Services Shop", "posts": 41, "epochs": {"4": 11, "5": 20, "6": 8, "7": 2}},
   {"name": "Stay Safe Restaurante & Lounge", "posts": 41, "epochs": {"4t": 2, "4": 15, "5": 24}},
-  {"name": "Nelton Services Shop", "posts": 40, "epochs": {"4": 11, "5": 20, "6": 8, "7": 1}},
   {"name": "Mercearia Abençoada", "posts": 30, "epochs": {"5": 16, "6": 10, "7": 4}},
-  {"name": "Folami Game Zone", "posts": 27, "epochs": {"5": 18, "6": 6, "7": 3}},
+  {"name": "Folami Game Zone", "posts": 28, "epochs": {"5": 18, "6": 6, "7": 4}},
   {"name": "Uaieca Car Wash", "posts": 27, "epochs": {"4": 6, "5": 13, "6": 4, "7": 4}},
-  {"name": "Barbearia IG", "posts": 24, "epochs": {"4": 2, "5": 12, "6": 8, "7": 2}},
+  {"name": "Barbearia IG", "posts": 26, "epochs": {"4": 2, "5": 12, "6": 8, "7": 4}},
   {"name": "Nubelle", "posts": 12, "epochs": {"4": 4, "5": 4, "6": 4}},
   {"name": "Paulo Take Away", "posts": 12, "epochs": {"5": 2, "6": 8, "7": 2}},
   {"name": "Ueica Car Wash", "posts": 4, "epochs": {"4": 4}},
