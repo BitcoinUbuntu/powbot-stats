@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-22T07:05:02.287778+00:00",
+"last_updated": "2026-12-22T19:05:02.288775+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -31,7 +31,7 @@
   {"name": "Jennymira Africa Food and Spices", "posts": 6, "epochs": {"6": 6}},
   {"name": "JB Clothing and Promotions", "posts": 4, "epochs": {"5": 4}}
 ]},
-{"name": "Bitbiashara", "country": "Kenya", "merchants_paid": 19, "posts_approved": 1224, "merchants": [
+{"name": "Bitbiashara", "country": "Kenya", "merchants_paid": 19, "posts_approved": 1226, "merchants": [
   {"name": "Haven food court", "posts": 238, "epochs": {"4t": 1, "4": 93, "5": 118, "6": 22, "7": 4}},
   {"name": "Grandsmatt", "posts": 226, "epochs": {"4t": 6, "4": 106, "5": 96, "6": 12, "7": 6}},
   {"name": "Bliss beauty Salon", "posts": 139, "epochs": {"4t": 4, "4": 51, "5": 80, "6": 4}},
@@ -45,7 +45,7 @@
   {"name": "Peshy's beauty parlour", "posts": 39, "epochs": {"4t": 1, "4": 2, "5": 28, "6": 8}},
   {"name": "Anselim Diapers", "posts": 20, "epochs": {"5": 18, "6": 2}},
   {"name": "Sarah Nutritives Eastlands", "posts": 16, "epochs": {"4": 14, "5": 2}},
-  {"name": "Kings & Queens Barber & Beauty Spa", "posts": 9, "epochs": {"4t": 1, "4": 4, "5": 2, "6": 2}},
+  {"name": "Kings & Queens Barber & Beauty Spa", "posts": 11, "epochs": {"4t": 1, "4": 4, "5": 2, "6": 2, "7": 2}},
   {"name": "Cyber palace", "posts": 4, "epochs": {"4t": 4}},
   {"name": "Kirathimo ventures", "posts": 4, "epochs": {"4t": 2, "5": 2}},
   {"name": "Borjulink communications Eastlands", "posts": 2, "epochs": {"5": 2}},
@@ -153,7 +153,7 @@
   {"name": "Skhokho Waya Waya Car Wash", "posts": 2, "epochs": {"4": 2}},
   {"name": "Urban Kota Bites/Chips", "posts": 2, "epochs": {"6": 2}}
 ]},
-{"name": "Bitcoin Ekiti", "country": "Nigeria", "merchants_paid": 10, "posts_approved": 204, "merchants": [
+{"name": "Bitcoin Ekiti", "country": "Nigeria", "merchants_paid": 10, "posts_approved": 205, "merchants": [
   {"name": "Ayoola Minimart", "posts": 42, "epochs": {"4": 9, "5": 17, "6": 12, "7": 4}},
   {"name": "KJ Mulitipurpose Store", "posts": 36, "epochs": {"4t": 1, "4": 15, "5": 10, "6": 8, "7": 2}},
   {"name": "Diamond Barbing Saloon", "posts": 31, "epochs": {"4t": 1, "4": 10, "5": 10, "6": 6, "7": 4}},
@@ -162,7 +162,7 @@
   {"name": "T and N Gas Station", "posts": 16, "epochs": {"4t": 2, "4": 6, "5": 4, "6": 4}},
   {"name": "Asha Botanical Garden", "posts": 14, "epochs": {"4t": 4, "4": 6, "5": 4}},
   {"name": "Harmony Enterprises", "posts": 13, "epochs": {"4t": 1, "4": 2, "5": 6, "6": 4}},
-  {"name": "Adeopefemtelecom", "posts": 9, "epochs": {"4t": 3, "7": 6}},
+  {"name": "Adeopefemtelecom", "posts": 10, "epochs": {"4t": 3, "7": 7}},
   {"name": "Tofun'sleatherwork", "posts": 2, "epochs": {"5": 2}}
 ]},
 {"name": "Bitcoin Famba", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 63, "merchants": [
@@ -337,9 +337,9 @@
   {"name": "Bitglam Fashions", "posts": 1, "epochs": {"6": 1}},
   {"name": "Saint Lukuu", "posts": 1, "epochs": {"6": 1}}
 ]},
-{"name": "BTC Shule", "country": "Burundi", "merchants_paid": 4, "posts_approved": 137, "merchants": [
+{"name": "BTC Shule", "country": "Burundi", "merchants_paid": 4, "posts_approved": 139, "merchants": [
   {"name": "Kwa Innocent", "posts": 72, "epochs": {"4t": 2, "4": 9, "5": 32, "6": 21, "7": 8}},
-  {"name": "Kwa Jiyeve", "posts": 42, "epochs": {"4t": 2, "4": 8, "5": 8, "6": 17, "7": 7}},
+  {"name": "Kwa Jiyeve", "posts": 44, "epochs": {"4t": 2, "4": 8, "5": 8, "6": 17, "7": 9}},
   {"name": "Kwa Yanusi", "posts": 22, "epochs": {"6": 16, "7": 6}},
   {"name": "Ivmech Mechatronics", "posts": 1, "epochs": {"6": 1}}
 ]},
