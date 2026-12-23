@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-23T07:05:01.593513+00:00",
+"last_updated": "2026-12-23T19:05:01.876436+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -165,17 +165,17 @@
   {"name": "Adeopefemtelecom", "posts": 10, "epochs": {"4t": 3, "7": 7}},
   {"name": "Tofun'sleatherwork", "posts": 2, "epochs": {"5": 2}}
 ]},
-{"name": "Bitcoin Famba", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 63, "merchants": [
+{"name": "Bitcoin Famba", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 65, "merchants": [
   {"name": "Milofa Skate Shop", "posts": 16, "epochs": {"4": 4, "5": 8, "6": 4}},
   {"name": "Olympia Chicken", "posts": 16, "epochs": {"5": 10, "7": 6}},
   {"name": "La Casa Moz", "posts": 10, "epochs": {"5": 6, "6": 2, "7": 2}},
   {"name": "Brasukas - Bar & Surf", "posts": 6, "epochs": {"4": 2, "5": 4}},
   {"name": "GAM, Consultoria e Serviços Lda", "posts": 4, "epochs": {"5": 4}},
+  {"name": "Olympia Gym", "posts": 4, "epochs": {"5": 2, "7": 2}},
   {"name": "Lwandi Surf", "posts": 3, "epochs": {"4t": 1, "4": 2}},
   {"name": "Connectix", "posts": 2, "epochs": {"7": 2}},
   {"name": "Connectix Lda - Informatica e Tecnologias", "posts": 2, "epochs": {"4": 2}},
-  {"name": "Gentleman's Barber Shop, Av 24 Julho", "posts": 2, "epochs": {"7": 2}},
-  {"name": "Olympia Gym", "posts": 2, "epochs": {"5": 2}}
+  {"name": "Gentleman's Barber Shop, Av 24 Julho", "posts": 2, "epochs": {"7": 2}}
 ]},
 {"name": "Bitcoin Githurai", "country": "Kenya", "merchants_paid": 19, "posts_approved": 258, "merchants": [
   {"name": "Jovi Water Refilling", "posts": 41, "epochs": {"4": 14, "6": 19, "7": 8}},
@@ -227,12 +227,12 @@
   {"name": "RS Beauty Salon", "posts": 1, "epochs": {"4t": 1}},
   {"name": "Zingie Tyres", "posts": 1, "epochs": {"4": 1}}
 ]},
-{"name": "Bitcoin NextGen", "country": "Nigeria", "merchants_paid": 2, "posts_approved": 123, "merchants": [
-  {"name": "Emmy Store", "posts": 109, "epochs": {"4": 71, "5": 4, "6": 26, "7": 8}},
+{"name": "Bitcoin NextGen", "country": "Nigeria", "merchants_paid": 2, "posts_approved": 125, "merchants": [
+  {"name": "Emmy Store", "posts": 111, "epochs": {"4": 71, "5": 4, "6": 26, "7": 10}},
   {"name": "Sabahood Academy", "posts": 14, "epochs": {"6": 10, "7": 4}}
 ]},
-{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 146, "merchants": [
-  {"name": "T-Junction fast food", "posts": 44, "epochs": {"4": 6, "5": 14, "6": 18, "7": 6}},
+{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 148, "merchants": [
+  {"name": "T-Junction fast food", "posts": 46, "epochs": {"4": 6, "5": 14, "6": 18, "7": 8}},
   {"name": "P.S Takeaways", "posts": 39, "epochs": {"4t": 1, "4": 16, "5": 2, "6": 14, "7": 6}},
   {"name": "Mkambi", "posts": 38, "epochs": {"4t": 2, "4": 4, "5": 6, "6": 22, "7": 4}},
   {"name": "Albaytalabiid", "posts": 12, "epochs": {"4": 2, "5": 2, "6": 4, "7": 4}},
@@ -354,7 +354,7 @@
   {"name": "Orzzy Ventures", "posts": 4, "epochs": {"4": 4}},
   {"name": "Crave Xpress", "posts": 2, "epochs": {"4": 2}}
 ]},
-{"name": "EcoBitz", "country": "Kenya", "merchants_paid": 27, "posts_approved": 80, "merchants": [
+{"name": "EcoBitz", "country": "Kenya", "merchants_paid": 27, "posts_approved": 81, "merchants": [
   {"name": "Rehoboth freshmilk diary", "posts": 13, "epochs": {"4": 3, "5": 9, "6": 1}},
   {"name": "CJ Cyber", "posts": 9, "epochs": {"5": 2, "6": 3, "7": 4}},
   {"name": "Wa Ngala Hardware", "posts": 6, "epochs": {"4": 1, "5": 3, "7": 2}},
@@ -369,6 +369,7 @@
   {"name": "Mrefu Groceries", "posts": 3, "epochs": {"5": 1, "6": 2}},
   {"name": "Chinese Street Fastfoods", "posts": 2, "epochs": {"4": 2}},
   {"name": "Koma Beauty Palour", "posts": 2, "epochs": {"6": 2}},
+  {"name": "Master Groceries", "posts": 2, "epochs": {"7": 2}},
   {"name": "Mitaboniplaystation", "posts": 2, "epochs": {"5": 1, "6": 1}},
   {"name": "Vision City Bakers", "posts": 2, "epochs": {"6": 2}},
   {"name": "Addict Electrical", "posts": 1, "epochs": {"4": 1}},
@@ -378,7 +379,6 @@
   {"name": "Demimah Dishes", "posts": 1, "epochs": {"4": 1}},
   {"name": "Joylove Cyber", "posts": 1, "epochs": {"5": 1}},
   {"name": "Karim Glass Solutions", "posts": 1, "epochs": {"6": 1}},
-  {"name": "Master Groceries", "posts": 1, "epochs": {"7": 1}},
   {"name": "Ozone Cyber", "posts": 1, "epochs": {"6": 1}},
   {"name": "Richards Bakers", "posts": 1, "epochs": {"4": 1}},
   {"name": "Smart carwash", "posts": 1, "epochs": {"6": 1}}
