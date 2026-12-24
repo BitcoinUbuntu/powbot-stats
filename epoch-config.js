@@ -12,7 +12,8 @@
  * `python scripts/build_epoch_weeks.py` and commit weeks.json, a small file LLMs
  * read first. The data skill (SKILL.md) needs no edit.
  * Last, with the values below updated, run
- * `python scripts/build_project_merchants.py` and commit project-merchants.json.
+ * `python ../telegram-bot/site_jobs/build_project_merchants.py .` (the script
+ * lives in the bot's repo) and commit project-merchants.json.
  *
  * All times are UTC. `end` is the moment the epoch closes: midnight UTC at the
  * end of its last day, so an epoch whose last day is 21 October ends
