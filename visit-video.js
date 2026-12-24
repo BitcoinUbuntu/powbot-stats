@@ -24,7 +24,7 @@
 // (capped in CSS to fit the window) instead of playing as a thin strip.
 //
 // The video files come from visit-videos.json (post URL -> video URL, type,
-// size, length), built by scripts/resolve_visit_videos.py from each note's
+// size, length), built by resolve_visit_videos.py (in the bot's repo) from each note's
 // imeta tag. The server runs it every 5 minutes against the fresh export and
 // serves the result next to tracker-data.json, so pages read it like the
 // tracker: the VPS first, the copy committed in this repo if that fails
@@ -76,7 +76,7 @@
 
     // A finished epoch's videos, from visit-videos-epochN.json: looked up once
     // by hand when the epoch froze and committed next to its frozen tracker
-    // (scripts/resolve_visit_videos.py says how), so it comes from this site.
+    // (resolve_visit_videos.py in the bot's repo says how), so it comes from this site.
     // Added to the same map, once per page. Never rejects: without the file
     // that epoch's visits show their no-video screen, and asking again retries.
     const archives = {};
