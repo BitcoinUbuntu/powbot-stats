@@ -35,9 +35,10 @@
                 ? `<img class="flag-img${cls}" src="images/flags/${code}.svg" alt="${attr(country)}" title="${attr(country)}" width="20" height="15" decoding="async">`
                 : `<img class="flag-img${cls}" src="images/flags/${code}.svg" alt="" width="20" height="15" decoding="async">`;
         }
+        // No SVG: the flag is shown as text, so it is escaped like any other text
         return country
-            ? `<span class="flag-emoji${cls}" role="img" aria-label="${attr(country)}">${flag}</span>`
-            : `<span class="flag-emoji${cls}" aria-hidden="true">${flag}</span>`;
+            ? `<span class="flag-emoji${cls}" role="img" aria-label="${attr(country)}">${attr(flag)}</span>`
+            : `<span class="flag-emoji${cls}" aria-hidden="true">${attr(flag)}</span>`;
     };
 
     // A name followed by its flag. The flag is drawn as a background in the
