@@ -1,29 +1,60 @@
 {
   "totals": {
-    "all_payments": 1109,
+    "all_payments": 1115,
     "by_type": {
       "merchant": {
-        "count": 371
+        "count": 373
       },
       "project": {
-        "count": 371
+        "count": 373
       },
       "reviewer": {
-        "count": 367
+        "count": 369
       }
     }
   },
   "today": {
     "date": "2026-12-24",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 6,
+    "by_type": {
+      "merchant": {
+        "count": 2
+      },
+      "project": {
+        "count": 2
+      },
+      "reviewer": {
+        "count": 2
+      }
+    },
+    "approved": 2,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://primal.net/e/nevent1qqsp9nxzsmt7h8y5j42cn39hj0qnhe4cu76gt3gtacddyysmd7f0kqqulj9kl",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Leni Boutique",
+        "platform": "Nostr",
+        "time": "07:59"
+      },
+      {
+        "url": "https://x.com/i/status/2135873370004578739",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Leni Boutique",
+        "platform": "X",
+        "time": "07:59"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
         "project": "Bitcoin Sisonke 🇿🇦"
       },
       {
@@ -34,15 +65,6 @@
       },
       {
         "project": "Bitcoin NextGen 🇳🇬"
-      },
-      {
-        "project": "EcoBitz 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Famba 🇲🇿"
-      },
-      {
-        "project": "Bitcoin Famba 🇲🇿"
       }
     ]
   },
@@ -297,16 +319,16 @@
     },
     {
       "date": "2026-12-24",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 2,
+      "merchant_count": 2,
+      "reviewer_count": 2,
+      "approved": 2,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 367,
-    "approved": 367,
+    "total_reviewed": 369,
+    "approved": 369,
     "rejected": 0
   },
   "top_projects": [
@@ -1431,8 +1453,18 @@
     },
     {
       "name": "Bitcoin Dua 🇬🇭",
-      "count": 20,
+      "count": 22,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsp9nxzsmt7h8y5j42cn39hj0qnhe4cu76gt3gtacddyysmd7f0kqqulj9kl",
+          "date": "2026-12-24",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2135873370004578739",
+          "date": "2026-12-24",
+          "merchant": "Leni Boutique"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsfuv6rgrlptfh04rhejy6fa6w95w5xpthm2sz3a8nuwj8e3w6hq9cd6s73u",
           "date": "2026-12-20",
@@ -1466,22 +1498,22 @@
         {
           "url": "https://primal.net/e/nevent1qqsflfewaap60xs3wa9nvtqjnfvjldpgehfkaqkf5r5662s6ek26u8gpfuga5",
           "date": "2026-12-10",
-          "merchant": "Klenam Stores"
+          "merchant": "Mawulorm Special Drinks"
         },
         {
           "url": "https://x.com/i/status/2130928249953726628",
           "date": "2026-12-10",
-          "merchant": "Klenam Stores"
+          "merchant": "Mawulorm Special Drinks"
         },
         {
           "url": "https://primal.net/e/nevent1qqsz327ng095ezmwk975ml85uwg9vx78zl44cuepe4yhmcp4ja5rejsd7wxfp",
           "date": "2026-12-06",
-          "merchant": "Klenam Stores"
+          "merchant": "Mawulorm Special Drinks"
         },
         {
           "url": "https://x.com/i/status/2129521867207643152",
           "date": "2026-12-06",
-          "merchant": "Klenam Stores"
+          "merchant": "Mawulorm Special Drinks"
         },
         {
           "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
@@ -3267,6 +3299,42 @@
       ]
     },
     {
+      "name": "Leni Boutique",
+      "count": 6,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsp9nxzsmt7h8y5j42cn39hj0qnhe4cu76gt3gtacddyysmd7f0kqqulj9kl",
+          "date": "2026-12-24",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2135873370004578739",
+          "date": "2026-12-24",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
+          "date": "2026-12-19",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2134057580406477133",
+          "date": "2026-12-19",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
+          "date": "2026-11-29",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2126935684275405106",
+          "date": "2026-11-29",
+          "project": "Bitcoin Dua 🇬🇭"
+        }
+      ]
+    },
+    {
       "name": "De Rust TennisKlub",
       "count": 5,
       "posts": [
@@ -3480,7 +3548,7 @@
       ]
     },
     {
-      "name": "Klenam Stores",
+      "name": "Mawulorm Special Drinks",
       "count": 4,
       "posts": [
         {
@@ -3814,32 +3882,6 @@
           "url": "https://primal.net/e/nevent1qqsp9xudlem66r9m835u74skj0hcmgfm4qp8edalfyhzh8hhq07snxqyz5pak",
           "date": "2026-11-24",
           "project": "EcoBitz 🇰🇪"
-        }
-      ]
-    },
-    {
-      "name": "Leni Boutique",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
-          "date": "2026-12-19",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2134057580406477133",
-          "date": "2026-12-19",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
-          "date": "2026-11-29",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2126935684275405106",
-          "date": "2026-11-29",
-          "project": "Bitcoin Dua 🇬🇭"
         }
       ]
     },
@@ -4799,7 +4841,7 @@
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 1070
+      "count": 1076
     },
     {
       "domain": "rurbit.com",
@@ -4854,13 +4896,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 556
+      "count": 559
     },
     {
       "platform": "Nostr",
-      "count": 553
+      "count": 556
     }
   ],
-  "generated_at": "2026-12-24T07:05:01.425235+00:00",
+  "generated_at": "2026-12-24T12:00:01.647535+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }

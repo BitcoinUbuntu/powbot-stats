@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-24T07:05:01.724215+00:00",
+"last_updated": "2026-12-24T12:00:02.106988+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -109,13 +109,14 @@
   {"name": "Horta Viva", "posts": 2, "epochs": {"6": 2}},
   {"name": "Lwandi Surf", "posts": 2, "epochs": {"4": 2}}
 ]},
-{"name": "Bitcoin Dua", "country": "Ghana", "merchants_paid": 16, "posts_approved": 325, "merchants": [
+{"name": "Bitcoin Dua", "country": "Ghana", "merchants_paid": 16, "posts_approved": 327, "merchants": [
   {"name": "Preso's Food and Drinks", "posts": 145, "epochs": {"4": 113, "5": 10, "6": 16, "7": 6}},
   {"name": "Antitor Provision Store", "posts": 35, "epochs": {"5": 12, "6": 17, "7": 6}},
-  {"name": "Leni Boutique", "posts": 30, "epochs": {"5": 12, "6": 14, "7": 4}},
+  {"name": "Leni Boutique", "posts": 32, "epochs": {"5": 12, "6": 14, "7": 6}},
   {"name": "Sena Store", "posts": 30, "epochs": {"5": 14, "6": 16}},
-  {"name": "Klenam Stores", "posts": 14, "epochs": {"5": 6, "6": 4, "7": 4}},
   {"name": "Aliasadex Provisions And More", "posts": 10, "epochs": {"5": 6, "6": 4}},
+  {"name": "Klenam Stores", "posts": 10, "epochs": {"5": 6, "6": 4}},
+  {"name": "Mawulorm Special Drinks", "posts": 10, "epochs": {"5": 2, "6": 4, "7": 4}},
   {"name": "RozzyBeads Store", "posts": 10, "epochs": {"5": 6, "6": 4}},
   {"name": "Kyn Design", "posts": 8, "epochs": {"4": 6, "5": 2}},
   {"name": "Pokpixel Studio & Dezigns", "posts": 8, "epochs": {"4": 6, "5": 2}},
@@ -123,7 +124,6 @@
   {"name": "Dehart Brothers Ventures", "posts": 6, "epochs": {"5": 6}},
   {"name": "Jiro Enterprise", "posts": 6, "epochs": {"5": 6}},
   {"name": "Lawabi Creations", "posts": 6, "epochs": {"5": 6}},
-  {"name": "Mawulorm Special Drinks", "posts": 6, "epochs": {"5": 2, "6": 4}},
   {"name": "Peace and Love Shop", "posts": 2, "epochs": {"5": 2}},
   {"name": "The Young Shall Grow", "posts": 2, "epochs": {"5": 2}}
 ]},
