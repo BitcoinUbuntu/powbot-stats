@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-24T12:35:01.496508+00:00",
+"last_updated": "2026-12-24T19:05:02.033851+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -58,8 +58,8 @@
   {"name": "Burger Chicken and Co", "posts": 6, "epochs": {"4t": 6}},
   {"name": "Trenches by Burger Chicken", "posts": 1, "epochs": {"4": 1}}
 ]},
-{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 175, "merchants": [
-  {"name": "Peace Pot", "posts": 54, "epochs": {"4t": 5, "4": 3, "5": 20, "6": 18, "7": 8}},
+{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 177, "merchants": [
+  {"name": "Peace Pot", "posts": 56, "epochs": {"4t": 5, "4": 3, "5": 20, "6": 18, "7": 10}},
   {"name": "Topic's Pub", "posts": 44, "epochs": {"4t": 1, "4": 7, "5": 14, "6": 14, "7": 8}},
   {"name": "Padis Eatery", "posts": 30, "epochs": {"4t": 1, "5": 16, "6": 9, "7": 4}},
   {"name": "Dora's Joint", "posts": 18, "epochs": {"4": 2, "5": 4, "6": 10, "7": 2}},
@@ -396,8 +396,8 @@
 {"name": "Sats and Stories", "country": "Zambia", "merchants_paid": 1, "posts_approved": 2, "merchants": [
   {"name": "Gift Mukosayi", "posts": 2, "epochs": {"7": 2}}
 ]},
-{"name": "Soweto BTC", "country": "South Africa", "merchants_paid": 5, "posts_approved": 42, "merchants": [
-  {"name": "Zwakala Cafe", "posts": 25, "epochs": {"4t": 4, "4": 4, "5": 10, "6": 5, "7": 2}},
+{"name": "Soweto BTC", "country": "South Africa", "merchants_paid": 5, "posts_approved": 43, "merchants": [
+  {"name": "Zwakala Cafe", "posts": 26, "epochs": {"4t": 4, "4": 4, "5": 10, "6": 5, "7": 3}},
   {"name": "Kelokitso Community Farm", "posts": 9, "epochs": {"4": 3, "5": 4, "7": 2}},
   {"name": "Matsogo Maatle Projects", "posts": 4, "epochs": {"5": 2, "6": 2}},
   {"name": "Phenyo SpaTherapy & Wellness", "posts": 3, "epochs": {"4t": 3}},
