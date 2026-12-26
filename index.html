@@ -195,7 +195,8 @@
             /* Room for the two lines it fills on a phone, so it doesn't grow */
             .summary { font-size: var(--fs-base); min-height: calc(2em * 1.55); }
             .countries { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-            .country-map canvas { margin-bottom: 0; }
+            /* Here it runs into the gap above the list, and stops short of the list */
+            .country-map canvas { aspect-ratio: 328 / 320; margin-bottom: calc(4px - var(--s5)); }
             .featured { grid-template-columns: minmax(0, 1fr); }
             .standings { grid-template-columns: minmax(0, 1fr); }
             .board-note { min-height: 3.1em; }
