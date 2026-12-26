@@ -94,6 +94,7 @@ async function startRobot(canvas, options = {}) {
   const SPIN = { across: 240, start: 6, flick: 1800, carry: 0.45, pull: 22, brake: 7.5 };  // dragging him round: degrees for a drag as wide as he is, pixels before it counts as a drag, fastest flick (degrees a second), then how he swings back
   const DIZZY = { flings: 2, turns: 2, within: 4 };                   // he gets dizzy after this many flings in a row that each send him round at least this many times, let go within so many seconds of each other. One fling never does it, however hard
   const TIP = [0.5, 0.42, 1.99], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
+  const ROOM = { hand: 1.4, tip: 0.35, most: 0.9 };                   // what the camera keeps in the picture round the wrist (for the fingers) and the end of an antenna, and the most it may ease back: more shows as a pulse, while a fingertip cut off for a moment in a fast spin doesn't
   const PAUSE = [3.5, 7.5];                                           // seconds between random acts
   const BLINK = [2.2, 5.5];                                           // seconds between blinks
   const NECK_LEAN = 8.5;                                              // degrees
@@ -363,15 +364,15 @@ async function startRobot(canvas, options = {}) {
 
   function leftArm(wanted, dt) {
     if (!wanted && !arm.frame) return stance.rest.left;
-    const { up: raised, down: lowering, length } = wave(), pace = 1.5 * wave().fps * dt, was = arm.frame;
-    if (wanted) arm.frame = wanted;
+    const { up: raised, down: lowering, length } = wave(), pace = (arm.hurry ? 4.5 : 1.5) * wave().fps * dt, settle = arm.hurry ? 0.08 : 0.3, was = arm.frame;
+    if (wanted) { arm.frame = wanted; arm.hurry = false; }
     else if (was < raised) arm.frame = was - pace;         // interrupted on the way up: back the way it came
     else if (was < lowering) arm.frame = lowering;     // interrupted while waving: settle the raised hand first
-    else if (arm.since >= 0.3) arm.frame = was + pace; // then lower it
+    else if (arm.since >= settle) arm.frame = was + pace; // then lower it
     if (was && abs(arm.frame - was) > 4) { arm.from = arm.pose; arm.since = 0; }
-    if (arm.frame < 1 || arm.frame > length) { arm.frame = 0; arm.pose = null; return stance.rest.left; }
+    if (arm.frame < 1 || arm.frame > length) { arm.frame = 0; arm.pose = null; arm.hurry = false; return stance.rest.left; }
     arm.since += dt;
-    const next = waving(arm.frame), t = soft(arm.since / 0.3);
+    const next = waving(arm.frame), t = soft(arm.since / settle);
     if (arm.from && t < 1) {
       const blend = (p, q) => Float32Array.from(p, (v, k) => mix(v, q[k], t));
       next.open = mix(arm.from.open, next.open, t);
@@ -510,6 +511,7 @@ async function startRobot(canvas, options = {}) {
     if (!spin.held) {
       if (abs(e.clientX - spin.x) < SPIN.start) return;
       if (act === "twirl") act = null;
+      if (act === "wave") { act = asked = null; arm.hurry = true; }   // taken hold of while waving: his arm comes down at once, or it would stick out of the picture as he turns
       spin.held = spin.dragged = true; spin.trail = []; spin.x = e.clientX; spin.start = spin.seen = spin.angle; spin.rate = SPIN.across * shown() / (stance.width * canvas.clientHeight); canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing";
     }
     spin.angle = spin.start + (e.clientX - spin.x) * spin.rate;
@@ -565,8 +567,8 @@ async function startRobot(canvas, options = {}) {
   }
 
   // ---------- moving ----------
-  const now = { yaw: stance.home, nod: 0, eyeX: 0, eyeZ: 0, tilt: 0, reach: 0, face: {} };
-  const shownLast = {}, left = {}, arm = { frame: 0, pose: null, from: null, since: 9 };
+  const now = { yaw: stance.home, nod: 0, eyeX: 0, eyeZ: 0, tilt: 0, wide: 0, face: {} };
+  const shownLast = {}, left = {}, arm = { frame: 0, pose: null, from: null, since: 9, hurry: false };
   let started = null;
   const spring = { x: 0, vx: 0, y: 0, vy: 0 };
   const catchUp = (value, target, seconds, dt) => value + (target - value) * (1 - exp(-dt / seconds));
@@ -583,9 +585,8 @@ async function startRobot(canvas, options = {}) {
     if (spin.held && !s.face) s.face = "smile";
     const away = sin(rad(spin.angle)), facing = cos(rad(spin.angle));   // turned from the visitor, he looks back over his shoulder
     aim(facing);
-    // Turned round, a waving hand or a jump reaches further out, so the camera eases back a little
-    const turned = soft((1 - facing) * 5); now.reach = catchUp(now.reach, arm.frame || s.arm ? 1 : 0, 0.2, dt);
-    view.width = stance.width + 2.6 * turned * now.reach; view.height = stance.height + turned * max(0, s.hop);
+    // Turned round, a jump reaches further out, so the camera eases back a little
+    view.height = stance.height + soft((1 - facing) * 5) * max(0, s.hop);
     // When one act interrupts another, what is left of the old one fades out instead of jumping
     const sign = act + began, changed = sign !== started; started = sign;
     for (const k in s) if (typeof s[k] === "number" && k !== "arm" && k !== "flash") {
@@ -655,6 +656,10 @@ async function startRobot(canvas, options = {}) {
     const mouth = {}; for (const k of ["Smile", "Laugh", "Surprised"]) mouth[k] = weight(2, k);
     for (const m of meshes) if (m.shapes)
       reshape(m, m.name.startsWith("Eye") ? eyes[m.name.endsWith("left") ? 0 : 1] : m.name === "Mouth" || m.name === "Tongue" ? mouth : { Open: m.name.includes("left") ? armLeft.open || 0 : 0 });
+    // A hand still up, or an antenna swinging out, can reach past the picture as he turns: the camera eases back just that far, and only for that moment
+    const out = (m, [x, y, z], room) => abs(dot([0, 1, 2].map(i => m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i] - view.centre[i]), right)) + room;
+    const reach = max(arm.frame ? out(at["Hand left"], [0, 0, 0], ROOM.hand) : 0, out(at["Antenna left"], TIP, ROOM.tip), out(at["Antenna right"], [-TIP[0], TIP[1], TIP[2]], ROOM.tip));
+    now.wide = catchUp(now.wide, clamp(2 * reach - stance.width, 0, ROOM.most), 2 * reach > stance.width + now.wide ? 0.03 : 0.2, dt); view.width = stance.width + now.wide;
     return { at, hoses, stars: s.stars, turning: clock * 4.2, flash: calm || facing < 0.7 ? 0 : s.flash };
   }
 
