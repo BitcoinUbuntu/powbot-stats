@@ -92,6 +92,8 @@ async function startRobot(canvas, options = {}) {
   const LOOK = { yaw: 22, up: 13, down: 11, eyeX: 0.09, eyeZ: 0.07 };  // furthest his head turns (degrees) and his eyes slide
   const EYES_FOLLOW = 0.07, HEAD_FOLLOW = 0.32;                       // seconds to catch up: the eyes lead, the head comes after
   const SPIN = { across: 240, start: 6, flick: 1100, carry: 0.35, pull: 22, brake: 7.5 };  // dragging him round: degrees for a drag as wide as he is, pixels before it counts as a drag, fastest flick (degrees a second), then how he swings back
+  const DIZZY = { spins: 2, speed: 600, within: 4 };                  // he gets dizzy after this many hard flings: how fast each has to be at its fastest (degrees a second), and the longest time between them (seconds)
+  const TIP = [0.5, 0.42, 1.99], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
   const PAUSE = [3.5, 7.5];                                           // seconds between random acts
   const BLINK = [2.2, 5.5];                                           // seconds between blinks
   const NECK_LEAN = 8.5;                                              // degrees
@@ -187,7 +189,7 @@ async function startRobot(canvas, options = {}) {
   const WHOLE = `#version 300 es
     out vec2 at; void main() { at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(at * 2.0 - 1.0, 0.0, 1.0); }`;
   const OUTLINE = `#version 300 es
-    precision highp float; in vec2 at; out vec4 colour; uniform sampler2D uPicture; uniform vec2 uReach, uFlashAt, uSize; uniform vec3 uInkColour; uniform float uFlash, uUnit;
+    precision highp float; in vec2 at; out vec4 colour; uniform sampler2D uPicture; uniform vec2 uReach, uFlashAt, uStarsAt, uSize; uniform vec3 uInkColour; uniform float uFlash, uStars, uTurning, uUnit;
     float spike(vec2 d, float reach) {  // about how far a point lies outside a star with four sharp points
       vec2 a = sqrt(abs(d) + 0.0004); float f = a.x + a.y - sqrt(max(reach, 0.001));
       return max(f / length(0.5 / a), max(abs(d.x), abs(d.y)) - reach);  // the second part stops the ink at the tip
@@ -199,6 +201,16 @@ async function startRobot(canvas, options = {}) {
         ink = max(ink, max(texture(uPicture, at + way).a, texture(uPicture, at + way * 0.5).a));
       }
       colour = vec4(figure.rgb + uInkColour * ink * (1.0 - figure.a), figure.a + ink * (1.0 - figure.a));
+      if (uStars > 0.02) {             // dizzy: four gold stars circling his head, passing behind it on the far side
+        vec2 d = (at * uSize - uStarsAt) / uUnit; float fine = 0.75 / uUnit;
+        for (int i = 0; i < 4; i++) {
+          float a = uTurning + float(i) * 1.5708, near = -sin(a), size = uStars * (0.86 + 0.16 * near), t = a * 1.7; vec2 e = d - vec2(cos(a) * 4.35, sin(a) * 0.95);
+          e = mat2(cos(t), sin(t), -sin(t), cos(t)) * e; float ring = atan(e.x, e.y), wedge = abs(mod(ring + 0.62832, 1.25664) - 0.62832);
+          vec2 q = length(e) * vec2(sin(wedge), cos(wedge)); float star = dot(q - vec2(0.0, 0.62 * size), normalize(vec2(0.62 - 0.27 * 0.80902, 0.27 * 0.58779)));   // a five-pointed star
+          vec4 c = mix(vec4(0.0), vec4(uInkColour, 1.0), 1.0 - smoothstep(-fine, fine, star - 0.11)); c = mix(c, vec4(1.0, 0.78, 0.24, 1.0), 1.0 - smoothstep(-fine, fine, star));
+          colour = near > 0.0 ? c + colour * (1.0 - c.a) : colour + c * (1.0 - colour.a);
+        }
+      }
       if (uFlash > 0.0) {              // a cartoon star with an ink edge, and a soft glow round it
         vec2 d = (at * uSize - uFlashAt) / uUnit; float r = length(d);
         float grow = smoothstep(0.0, 0.05, uFlash) * (1.0 - smoothstep(0.12, 0.34, uFlash));
@@ -425,6 +437,22 @@ async function startRobot(canvas, options = {}) {
       s.face = t < 0.3 ? null : t < 1.9 ? "drawn" : t < 2.95 ? "surprised" : t < 3.7 ? "squeeze" : "smile";
     } },
   };
+  // Only ever answers to the visitor, so not among the random movements
+  acts.poke = { time: 2.1, run(t, s) {   // someone twanged an antenna: it whips about, he looks at it, then giggles
+    const side = poked === "left" ? 1 : -1, ring = exp(-t * 2.1) * sin(t * 30) * soft(t / 0.04) * (1 - soft((t - 1.6) / 0.4)), look = between(t, 0.05, 0.25, 0.75, 1.05), giggle = between(t, 0.9, 1.05, 1.6, 1.95);
+    s[side > 0 ? "wagLeft" : "wagRight"] = 20 * ring; s[side > 0 ? "wagRight" : "wagLeft"] = 5 * ring;
+    s.follow = 1 - between(t, 0, 0.15, 1.4, 2.0); s.eyeX += LOOK.eyeX * side * look; s.eyeZ += LOOK.eyeZ * look; s.yaw += 10 * side * look; s.tilt -= 5 * side * look; s.nod -= 4 * look;
+    s.hop = 0.12 * between(t, 0, 0.09, 0.09, 0.2); s.bob += 0.05 * giggle * sin(t * 38); s.face = t < 0.85 ? "surprised" : "laugh";
+  } };
+  acts.dizzy = { time: 5, run(t, s) {   // whirled round too fast: he sways with stars round his head, shakes it off, and laughs
+    const on = soft(t / 0.35) * (1 - soft((t - 2.2) / 1.0)), w = t * 2 * PI * 0.95, shake = between(t, 3.2, 3.35, 3.75, 4.05);
+    s.follow = 1 - between(t, 0, 0.2, 4.1, 4.7); s.still = on;
+    s.lean += 5 * on * sin(w); s.pivot += 8 * on * sin(w - 0.9); s.tilt += 8 * on * sin(w - 0.7); s.nod += 7 * on * cos(w - 0.7); s.yaw += 9 * on * sin(w - 1.2); s.bob -= 0.07 * on * abs(sin(w));
+    s.eyeX += LOOK.eyeX * on * cos(t * 11); s.eyeZ += LOOK.eyeZ * on * sin(t * 11);
+    s.wagLeft = 9 * on * sin(t * 13); s.wagRight = 9 * on * sin(t * 11 + 1); s.yaw += 17 * shake * sin((t - 3.2) * 2 * PI * 2.6);
+    s.stars = between(t, 0.1, 0.4, 3.2, 3.45); s.face = t < 3.1 ? "surprised" : t < 3.95 ? "squeeze" : "laugh";
+  } };
+  let poked = "left";
   acts.twirl = { time: 2.6, run(t, s) {  // winds up, spins once all the way round, and is pleased with himself
     if (t < spin.from.at) spin.from = { at: 0, angle: spin.angle };
     spin.from.at = t;
@@ -449,40 +477,63 @@ async function startRobot(canvas, options = {}) {
   document.documentElement.addEventListener("pointerleave", () => { pointer.here = false; }, on);
   // A click always gets its answer: at once, or after a wave, a jump or a spin, which would look broken cut short
   const FINISH = ["wave", "hop", "twirl"];
-  let asked = false;
-  canvas.addEventListener("click", () => {
-    if (paused || spin.dragged || act === stance.click) return;
-    if (FINISH.includes(act)) asked = true; else play(stance.click);
+  let asked = null;
+  canvas.addEventListener("click", e => {
+    if (paused || spin.dragged) return;
+    const side = antennaAt(e, e.pointerType === "touch" ? REACH.touch : REACH.mouse), wanted = side ? "poke" : stance.click;
+    if (side) poked = side;
+    if (act === wanted && !side) return;
+    if (FINISH.includes(act)) asked = wanted; else play(wanted);
   }, on);
+  function antennaAt(e, reach) {      // which antenna is under the pointer, if any: measured to its upper part, as the foot is on his ear
+    const at = stats.pose?.at; if (!at) return null;
+    const box = canvas.getBoundingClientRect(), unitPx = box.height / shown(), x = e.clientX - box.left - box.width / 2, y = box.top + box.height / 2 - e.clientY;
+    let best = null, nearest = reach;
+    for (const side of ["left", "right"]) {
+      const m = at[`Antenna ${side}`], spot = k => { const q = [side === "left" ? TIP[0] * k : -TIP[0] * k, TIP[1] * k, TIP[2] * k], w = [0, 1, 2].map(i => m[i] * q[0] + m[4 + i] * q[1] + m[8 + i] * q[2] + m[12 + i] - view.centre[i]); return [dot(w, right) * unitPx, dot(w, up) * unitPx]; };
+      const [ax, ay] = spot(0.4), [bx, by] = spot(1.05), k = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1), 0, 1), far = hypot(x - mix(ax, bx, k), y - mix(ay, by, k));
+      if (far < nearest) { nearest = far; best = side; }
+    }
+    return best;
+  }
 
   // Dragging sideways turns him round; when let go he swings back to face the visitor. Up and down still scrolls the page.
-  const spin = { angle: 0, speed: 0, goal: 0, held: false, dragged: false, id: null, x: 0, start: 0, seen: 0, rate: 1, from: { at: 9, angle: 0 } };
+  const spin = { angle: 0, speed: 0, goal: 0, held: false, dragged: false, id: null, x: 0, start: 0, seen: 0, rate: 1, count: 0, flung: -99, top: 0, from: { at: 9, angle: 0 } };
   canvas.style.touchAction = "pan-y"; canvas.style.cursor = "grab";
   canvas.addEventListener("pointerdown", e => {
     if (!e.isPrimary || e.button || paused) return;
     spin.id = e.pointerId; spin.x = e.clientX; spin.dragged = false;
   }, on);
   canvas.addEventListener("pointermove", e => {
+    if (e.pointerType === "mouse" && !spin.held && !paused) canvas.style.cursor = antennaAt(e, REACH.mouse) ? "pointer" : "grab";
     if (e.pointerId !== spin.id) return;
     if (!spin.held) {
       if (abs(e.clientX - spin.x) < SPIN.start) return;
       if (act === "twirl") act = null;
-      spin.held = spin.dragged = true; spin.x = e.clientX; spin.start = spin.seen = spin.angle; spin.rate = SPIN.across * shown() / (stance.width * canvas.clientHeight); canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing";
+      spin.held = spin.dragged = true; spin.top = 0; spin.x = e.clientX; spin.start = spin.seen = spin.angle; spin.rate = SPIN.across * shown() / (stance.width * canvas.clientHeight); canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing";
     }
     spin.angle = spin.start + (e.clientX - spin.x) * spin.rate;
   }, on);
   const letGo = e => {
     if (e.pointerId !== spin.id) return;
     spin.id = null; canvas.style.cursor = "grab";
-    if (spin.held) { spin.held = false; swingBack(); }
+    if (spin.held) { spin.held = false; countSpin(); swingBack(); }
   };
   for (const kind of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(kind, letGo, on);
   function swingBack() { spin.goal = 360 * Math.round((spin.angle + spin.speed * SPIN.carry) / 360); }  // on round after a flick, otherwise the shortest way
+  function countSpin() {              // one hard fling only swings him round; a second soon after makes him dizzy
+    if (calm || spin.top < DIZZY.speed) return;
+    spin.count = clock - spin.flung < DIZZY.within ? spin.count + 1 : 1; spin.flung = clock;
+  }
+  function giddy() {                  // it shows once he is nearly back
+    if (spin.count < DIZZY.spins || spin.held || abs(spin.goal - spin.angle) > 25 || abs(spin.speed) > 160) return;
+    spin.count = 0; play("dizzy");
+  }
   function turnRound(dt) {
     if (act === "twirl") { spin.goal = 360; return; }
     if (spin.held) {
       if (dt) spin.speed = clamp(catchUp(spin.speed, (spin.angle - spin.seen) / dt, 0.05, dt), -SPIN.flick, SPIN.flick);
-      spin.seen = spin.angle; next = max(next, clock + 2); return;
+      spin.top = max(spin.top, abs(spin.speed)); spin.seen = spin.angle; next = max(next, clock + 2); return;
     }
     if (!spin.angle && !spin.speed) return;
     for (let k = 0; k < 4; k++) { spin.speed += (SPIN.pull * (spin.goal - spin.angle) - SPIN.brake * spin.speed) * dt / 4; spin.angle += spin.speed * dt / 4; }
@@ -493,7 +544,7 @@ async function startRobot(canvas, options = {}) {
   function play(name) {
     if (!acts[name] || paused) return;
     if (act === "twirl") swingBack();
-    act = name; began = clock; asked = false;
+    act = name; began = clock; asked = null;
     if (name === "twirl") { spin.angle -= 360 * Math.round(spin.angle / 360); spin.from.at = 9; }
     if (name === "wave" && arm.frame) {   // the arm is still up from the last wave: lift it from where it is
       const { fps, up: raised, down: lowering } = wave(), f = arm.frame < raised ? arm.frame : arm.frame < lowering ? raised : max(1, raised - (arm.frame - lowering));
@@ -515,13 +566,13 @@ async function startRobot(canvas, options = {}) {
 
   function step(dt) {
     clock += dt;
-    if (act && clock - began > acts[act].time) { act = null; next = clock + random(PAUSE); if (asked) { asked = false; play(stance.click); } }
+    if (act && clock - began > acts[act].time) { act = null; next = clock + random(PAUSE); if (asked) play(asked); }
     if (!act && auto && clock > next) play(began ? choose() : stance.greet);
     if (clock > restUntil) { resting = resting === "drawn" ? "smile" : "drawn"; restUntil = clock + random([7, 14]); }  // his face at rest changes slowly
 
-    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, wagLeft: 0, wagRight: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, still: 0, arm: 0, face: null };
+    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, wagLeft: 0, wagRight: 0, stars: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, still: 0, arm: 0, face: null };
     if (act) acts[act].run(clock - began, s);
-    turnRound(dt);
+    turnRound(dt); giddy();
     if (spin.held && !s.face) s.face = "smile";
     const away = sin(rad(spin.angle)), facing = cos(rad(spin.angle));   // turned from the visitor, he looks back over his shoulder
     aim(facing);
@@ -597,7 +648,7 @@ async function startRobot(canvas, options = {}) {
     const mouth = {}; for (const k of ["Smile", "Laugh", "Surprised"]) mouth[k] = weight(2, k);
     for (const m of meshes) if (m.shapes)
       reshape(m, m.name.startsWith("Eye") ? eyes[m.name.endsWith("left") ? 0 : 1] : m.name === "Mouth" || m.name === "Tongue" ? mouth : { Open: m.name.includes("left") ? armLeft.open || 0 : 0 });
-    return { at, hoses, flash: calm || facing < 0.7 ? 0 : s.flash };
+    return { at, hoses, stars: s.stars, turning: clock * 4.2, flash: calm || facing < 0.7 ? 0 : s.flash };
   }
 
   // ---------- drawing ----------
@@ -648,6 +699,12 @@ async function startRobot(canvas, options = {}) {
     gl.useProgram(outline.p); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, picture); gl.uniform1i(outline.at.uPicture, 1);
     const reach = 0.077 * high / shown(); gl.uniform2f(outline.at.uReach, reach / wide, reach / high); gl.uniform3fv(outline.at.uInkColour, inkOnScreen);
     gl.uniform1f(outline.at.uFlash, pose.at.Phone ? pose.flash : 0);
+    gl.uniform1f(outline.at.uStars, pose.stars);
+    if (pose.stars) {
+      const m = pose.at.Head, from = [m[12] - view.centre[0], m[13] - view.centre[1], m[14] + 1.85 - view.centre[2]], unitPx = high / shown();
+      gl.uniform2f(outline.at.uStarsAt, wide / 2 + dot(from, right) * unitPx, high / 2 + dot(from, up) * unitPx); gl.uniform1f(outline.at.uTurning, pose.turning);
+      gl.uniform2f(outline.at.uSize, wide, high); gl.uniform1f(outline.at.uUnit, unitPx);
+    }
     if (pose.flash && pose.at.Phone) {
       const m = pose.at.Phone, l = SNAP.lens, from = [0, 1, 2].map(i => m[i] * l[0] + m[4 + i] * l[1] + m[8 + i] * l[2] + m[12 + i] - view.centre[i]), unitPx = high / shown();
       gl.uniform2f(outline.at.uFlashAt, wide / 2 + dot(from, right) * unitPx, high / 2 + dot(from, up) * unitPx);
@@ -673,7 +730,7 @@ async function startRobot(canvas, options = {}) {
   }
   watcher.observe(canvas);
   function stand(name) {
-    setStance(name); act = null; bag = []; next = clock + 0.8; began = 0; arm.frame = 0; arm.pose = arm.from = null; spin.angle = spin.speed = spin.goal = 0; spring.set = false;
+    setStance(name); act = null; bag = []; next = clock + 0.8; began = 0; arm.frame = 0; arm.pose = arm.from = null; spin.angle = spin.speed = spin.goal = spin.count = 0; spin.flung = -99; spring.set = false;
     now.yaw = stance.home; now.nod = now.tilt = 0; for (const k in left) left[k] = shownLast[k] = 0;
   }
   function hold() {                   // back to the pose he starts from, the one in the still picture, and stay there
