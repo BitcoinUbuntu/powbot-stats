@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-26T07:05:02.261499+00:00",
+"last_updated": "2026-12-26T19:05:01.817024+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -165,10 +165,10 @@
   {"name": "Adeopefemtelecom", "posts": 10, "epochs": {"4t": 3, "7": 7}},
   {"name": "Tofun'sleatherwork", "posts": 2, "epochs": {"5": 2}}
 ]},
-{"name": "Bitcoin Famba", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 65, "merchants": [
+{"name": "Bitcoin Famba", "country": "Mozambique", "merchants_paid": 10, "posts_approved": 67, "merchants": [
   {"name": "Milofa Skate Shop", "posts": 16, "epochs": {"4": 4, "5": 8, "6": 4}},
   {"name": "Olympia Chicken", "posts": 16, "epochs": {"5": 10, "7": 6}},
-  {"name": "La Casa Moz", "posts": 10, "epochs": {"5": 6, "6": 2, "7": 2}},
+  {"name": "La Casa Moz", "posts": 12, "epochs": {"5": 6, "6": 2, "7": 4}},
   {"name": "Brasukas - Bar & Surf", "posts": 6, "epochs": {"4": 2, "5": 4}},
   {"name": "GAM, Consultoria e Serviços Lda", "posts": 4, "epochs": {"5": 4}},
   {"name": "Olympia Gym", "posts": 4, "epochs": {"5": 2, "7": 2}},
