@@ -834,6 +834,21 @@ textarea.input { min-height: 8rem; padding: var(--s3); line-height: 1.5; resize:
     .hb-note { margin: 2px 0 var(--s3); }
 }
 
+/* ---------------------------------------------------------- Robot --
+ * The mascot in 3D (robot/README.md). The live picture lies exactly over a still
+ * of him. The frame is as big as he is; both pictures have room round him for a
+ * wave, hence the offsets. The pause button goes in the box round the frame.
+ */
+.robot-frame { position: relative; display: block; aspect-ratio: 194 / 240; }
+.robot-frame img, .robot-frame canvas { position: absolute; left: -12.6%; top: -8.6%; width: 127.4%; max-width: none; height: auto; aspect-ratio: 9 / 10; -webkit-user-select: none; user-select: none; }
+.robot-frame:not(.is-live) canvas { visibility: hidden; }
+.robot-frame.is-live img { opacity: 0; }  /* not hidden: its alt text names the link */
+/* A 44px target round a small key, in the empty corner beside his wheels */
+.robot-pause { position: absolute; right: -10px; bottom: -11px; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.robot-pause[hidden] { display: none; }
+.robot-pause svg { display: block; background: var(--night); outline: 1px solid var(--line-strong); }
+@media print { .robot-pause { display: none; } }
+
 /* ---------------------------------------------------------- Hover --
  * Hover looks only where a pointer can hover: a touch screen would keep them after a tap.
  */
@@ -849,6 +864,7 @@ textarea.input { min-height: 8rem; padding: var(--s3); line-height: 1.5; resize:
     .subtabs a:hover { color: var(--heading); }
     .site-footer a:hover { color: var(--text); }
     .site-footer .partners a:hover span { text-decoration: underline; }
+    .robot-pause:hover svg { background: var(--accent); color: var(--night); }
     .fx-toggle:hover { color: var(--heading); border-color: var(--accent); }
     .post-list a:hover .post-name { text-decoration: underline; }
     .visit-main a:hover { text-decoration: underline; text-underline-offset: 0.2em; }

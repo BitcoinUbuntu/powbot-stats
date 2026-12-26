@@ -47,16 +47,33 @@
     <link rel="stylesheet" href="css/powbot.css">
     <style>
         /* About layout only. Colours, type and components: css/powbot.css */
-        /* The mascot beside the title and lede; on phones beside the title
-           alone, sized to its two lines, with the lede full width below */
-        .about-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title mascot" "lede mascot"; align-items: center; column-gap: var(--s5); }
-        .about-head h1 { grid-area: title; }
-        .about-head .lede { grid-area: lede; }
-        .about-head .mascot { grid-area: mascot; display: block; width: 150px; height: auto; }
-        @media (max-width: 720px) {
-            .about-head { grid-template-areas: "title mascot" "lede lede"; column-gap: var(--s3); }
-            .about-head .title-line { display: block; }
-            .about-head .mascot { width: 72px; }
+        /* The robot (robot-frame, css/powbot.css) beside the title. With room to
+           the right of the text he has a lane of his own, and travels down it
+           as the page is read (robot/robot-site.js) */
+        .about { --robot: 100px; position: relative; }
+        .robot-lane { float: right; width: var(--robot); margin: var(--s6) 0 0 var(--s3); }
+        .robot-ride { position: relative; }
+        /* A title too wide for the space (large text on a phone) drops below him */
+        .about-head h1 { display: flex; flex-wrap: wrap; align-items: center; align-content: center; column-gap: 0.4em; min-width: min-content; min-height: calc(var(--robot) * 1.24); }
+        .about-head .lede { clear: right; }
+        @media (min-width: 721px) {
+            .about { --robot: 150px; }
+            .robot-lane { float: none; position: absolute; top: var(--s6); right: max(var(--gutter), env(safe-area-inset-right)); margin: 0; }
+            .about-head { min-height: calc(var(--robot) * 1.24 + 2 * var(--s6)); }
+            .about-head h1 { min-height: 0; }
+            .about-head h1, .about-head .lede { padding-right: calc(var(--robot) + var(--s5)); }
+        }
+        @media (min-width: 64em) {
+            .about { --robot: 184px; }
+            .about .section, .about .about-head { max-width: calc(100% - var(--robot) - var(--s6)); }
+            .about-head { min-height: 0; }
+            .about-head h1, .about-head .lede { padding-right: 0; }
+        }
+        @media (min-width: 80em) { .about { --robot: 220px; } }
+        @media (min-width: 64em) and (min-height: 30em) {
+            /* Ends with his wheels on the last line of text: the section's padding, and the space under the letters */
+            .robot-lane { bottom: calc(var(--s6) + 8px); }
+            .robot-follow { position: sticky; top: 103px; }
         }
     </style>
 </head>
@@ -65,11 +82,13 @@
     <div id="site-nav"></div>
 
     <main id="main">
-        <div class="wrap">
+        <div class="wrap about">
+            <div class="robot-lane"><div class="robot-follow" data-robot-follow><div class="robot-ride">
+                <div class="robot-frame" data-robot data-robot-pause><img src="images/PoWBoT_robot_still.webp" alt="" width="468" height="520" fetchpriority="high"></div>
+            </div></div></div>
             <header class="page-head about-head">
                 <h1>About <span class="title-line">PoWBoT</span></h1>
                 <p class="lede">A Telegram bot that checks and rewards proof of Bitcoin payments at merchants across Africa.</p>
-                <img class="mascot" src="images/PoWBoT_mascot_240px.webp" alt="" width="194" height="240" fetchpriority="high">
             </header>
 
             <section class="section" aria-labelledby="what">
@@ -143,5 +162,6 @@
 
     <!-- Shared nav/footer injection -->
     <script src="includes/inject.js"></script>
+    <script src="robot/robot-site.js"></script>
 </body>
 </html>
