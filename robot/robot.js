@@ -437,7 +437,13 @@ async function startRobot(canvas, options = {}) {
   addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.here = true; pointer.moved = clock; }, on);
   addEventListener("pointerdown", e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.here = true; pointer.moved = clock; }, on);
   document.documentElement.addEventListener("pointerleave", () => { pointer.here = false; }, on);
-  canvas.addEventListener("click", () => { if (!act && !spin.dragged) play(stance.click); }, on);
+  // A click always gets its answer: at once, or after a wave, a jump or a spin, which would look broken cut short
+  const FINISH = ["wave", "hop", "twirl"];
+  let asked = false;
+  canvas.addEventListener("click", () => {
+    if (paused || spin.dragged || act === stance.click) return;
+    if (FINISH.includes(act)) asked = true; else play(stance.click);
+  }, on);
 
   // Dragging sideways turns him round; when let go he swings back to face the visitor. Up and down still scrolls the page.
   const spin = { angle: 0, speed: 0, goal: 0, held: false, dragged: false, id: null, x: 0, start: 0, seen: 0, rate: 1, from: { at: 9, angle: 0 } };
@@ -477,7 +483,7 @@ async function startRobot(canvas, options = {}) {
   function play(name) {
     if (!acts[name] || paused) return;
     if (act === "twirl") swingBack();
-    act = name; began = clock;
+    act = name; began = clock; asked = false;
     if (name === "twirl") { spin.angle -= 360 * Math.round(spin.angle / 360); spin.from.at = 9; }
     if (name === "wave" && arm.frame) {   // the arm is still up from the last wave: lift it from where it is
       const { fps, up: raised, down: lowering } = wave(), f = arm.frame < raised ? arm.frame : arm.frame < lowering ? raised : max(1, raised - (arm.frame - lowering));
@@ -499,7 +505,7 @@ async function startRobot(canvas, options = {}) {
 
   function step(dt) {
     clock += dt;
-    if (act && clock - began > acts[act].time) { act = null; next = clock + random(PAUSE); }
+    if (act && clock - began > acts[act].time) { act = null; next = clock + random(PAUSE); if (asked) { asked = false; play(stance.click); } }
     if (!act && auto && clock > next) play(began ? choose() : stance.greet);
     if (clock > restUntil) { resting = resting === "drawn" ? "smile" : "drawn"; restUntil = clock + random([7, 14]); }  // his face at rest changes slowly
 

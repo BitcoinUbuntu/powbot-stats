@@ -1,6 +1,6 @@
 /* Brings the robot to life only after the page itself has finished loading, and only when he is near the screen.
    Put data-robot on a box holding his still picture. Visitors who ask for less data or less motion, and old browsers,
-   keep the still picture and download nothing more. The box may be a link: a click follows it, a drag turns him.
+   keep the still picture and download nothing more. A click on him takes a photo (only drawn), a drag turns him.
      data-robot-after="selector"   wait for that to appear first, so on a slow line he never holds up the page's own figures
      data-robot-pause              adds a pause button right after the box; paused, he goes back to the pose of the still picture
      data-robot-follow             on a box round him that stays in view (position: sticky) inside a lane: he moves down the lane as the page is read */
@@ -22,11 +22,6 @@
       const live = await startRobot(canvas);
       if (!live) { canvas.remove(); return; }
       canvas.addEventListener("webglcontextlost", () => { live.stop(); robot = null; box.classList.remove("is-live"); button?.remove(); });
-      if (box.tagName === "A") {
-        let from = 0; box.draggable = false;
-        box.addEventListener("pointerdown", e => { from = e.clientX; });
-        box.addEventListener("click", e => { if (e.detail && Math.abs(e.clientX - from) > 6) e.preventDefault(); });
-      }
       if ("robotPause" in box.dataset) addButton();
       const check = () => { if (live.stats.frames > 1) { robot = live; box.classList.add("is-live"); show(); } else requestAnimationFrame(check); };
       check();
