@@ -118,8 +118,9 @@
             display: grid; grid-template-columns: 8.5rem auto 8.5rem; grid-template-rows: 1fr 1fr;
             align-items: center; gap: var(--s4) var(--s5);
         }
-        .mascot-link { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-        .mascot { display: block; width: 128px; height: auto; }
+        /* The robot, live over a still of himself (robot-frame, css/powbot.css) */
+        .mascot-box { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 128px; }
+        @media (min-width: 64em) { .mascot-box { width: 184px; } }
         /* Label, figure, bar; the right-hand pair mirrors the left */
         /* Bottom-aligned, so figures and bars stay level across a row even
            when a label wraps on a narrow phone */
@@ -183,8 +184,7 @@
             .epoch-status { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s3); margin-top: var(--s3); }
             /* Tall enough to span both readout rows, as on desktop, and
                standing on the bottom row: wheels level with its bars */
-            .mascot-link { align-self: end; }
-            .mascot { width: 112px; }
+            .mascot-box { align-self: end; width: 112px; }
             /* Room for the two lines it fills on a phone, so it doesn't grow */
             .summary { font-size: var(--fs-base); min-height: calc(2em * 1.55); }
             .countries { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
@@ -258,9 +258,12 @@
                 <div class="epoch-status" id="epoch-status" role="group" aria-label="Epoch at a glance">
                     <div class="es-read" data-read="0"><span class="es-label" aria-hidden="true">Countries</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                     <div class="es-read" data-read="1"><span class="es-label" aria-hidden="true">Approval</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
-                    <a class="mascot-link" href="about.html">
-                        <img class="mascot" src="images/PoWBoT_mascot_240px.webp" alt="About PoWBoT" width="150" height="186" fetchpriority="high">
-                    </a>
+                    <!-- He waits for the standings, so he never holds up the figures -->
+                    <div class="mascot-box">
+                        <a class="robot-frame" href="about.html" data-robot data-robot-pause data-robot-after="#standings:not([hidden])">
+                            <img src="images/PoWBoT_robot_still.webp" alt="About PoWBoT" width="468" height="520" fetchpriority="high">
+                        </a>
+                    </div>
                     <div class="es-read" data-read="2"><span class="es-label" aria-hidden="true">Active this&nbsp;week</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                     <div class="es-read" data-read="3"><span class="es-label" aria-hidden="true">Returning shops</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                 </div>
@@ -1380,5 +1383,6 @@
         loadStats();
         if (window.loadVisitVideos) loadVisitVideos();
     </script>
+    <script src="robot/robot-site.js"></script>
 </body>
 </html>
