@@ -357,7 +357,7 @@ body:not(.pb) > #site-nav { margin: -20px -20px 20px; }
 .site-footer .footer-meta { margin: 0 auto; max-width: 70ch; }
 .site-footer .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 var(--s2); margin: var(--s2) 0 0; padding: 0; list-style: none; }
 .site-footer .footer-links a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s2); }
-/* Screen effects on or off: the texture, the pixel shadows and the globe */
+/* Screen effects on or off: the texture, the pixel shadows and the map's build */
 .fx-toggle {
     display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--tap); margin-top: var(--s2); padding: 0 var(--s3);
     background: none; border: 1px dashed var(--line-strong); color: var(--muted); cursor: pointer;
@@ -871,8 +871,8 @@ textarea.input { min-height: 8rem; padding: var(--s3); line-height: 1.5; resize:
     a.visit-link:hover { border-color: var(--accent); background: var(--accent); color: var(--night); }
     .seg button:hover:not([aria-pressed="true"]) { color: var(--heading); }
     .page-tabs a:hover:not([aria-current]) { color: var(--heading); }
-    .list li > a:hover { background: var(--accent); color: var(--night); }
-    .list li > a:hover .li-side, .list li > a:hover .li-sub, .list li > a:hover .tag { color: var(--night); border-color: var(--night); }
+    .list li > a:hover, .list li > a.is-hot { background: var(--accent); color: var(--night); }
+    .list li > a:hover .li-side, .list li > a.is-hot .li-side, .list li > a:hover .li-sub, .list li > a:hover .tag { color: var(--night); border-color: var(--night); }
     .lb-list li > a:hover .lb-rank { color: var(--night); }
     a.hb-row:hover { background: rgba(var(--accent-rgb), 0.1); color: var(--text); }
     a.hb-row:hover .hb-name { text-decoration: underline; }
