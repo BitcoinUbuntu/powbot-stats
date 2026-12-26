@@ -78,6 +78,8 @@
         .hero-meta { grid-area: meta; margin-top: var(--s3); }
         .summary { margin: 0; font-size: var(--fs-md); color: var(--muted); max-width: 52ch; }
         .summary strong { color: var(--text); }
+        /* On a line of its own on desktop; padding widens the target, not the line */
+        .summary a { display: table; padding-block: 8px; margin-block: -8px; }
         .progress { margin-top: var(--s4); max-width: 520px; }
         .progress-text { margin: 0 0 var(--s2); font: 400 var(--fs-sm)/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
         /* [##########......] */
@@ -194,6 +196,7 @@
             .mascot-box { align-self: end; width: 112px; }
             /* Room for the two lines it fills on a phone, so it doesn't grow */
             .summary { font-size: var(--fs-base); min-height: calc(2em * 1.55); }
+            .summary a { display: inline; white-space: nowrap; }
             .countries { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
             .country-map canvas { margin-bottom: 0; }
             .featured { grid-template-columns: minmax(0, 1fr); }
@@ -266,15 +269,15 @@
                     <div class="es-read" data-read="1"><span class="es-label" aria-hidden="true">Approval</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                     <!-- He waits for the standings, so he never holds up the figures -->
                     <div class="mascot-box">
-                        <a class="robot-frame" href="about.html" data-robot data-robot-pause data-robot-after="#standings:not([hidden])">
-                            <img src="images/PoWBoT_robot_still.webp" alt="About PoWBoT" width="468" height="520" fetchpriority="high">
-                        </a>
+                        <div class="robot-frame" data-robot data-robot-pause data-robot-after="#standings:not([hidden])">
+                            <img src="images/PoWBoT_robot_still.webp" alt="" width="468" height="520" fetchpriority="high">
+                        </div>
                     </div>
                     <div class="es-read" data-read="2"><span class="es-label" aria-hidden="true">Active this&nbsp;week</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                     <div class="es-read" data-read="3"><span class="es-label" aria-hidden="true">Returning shops</span><span class="es-val num" aria-hidden="true">–</span><span class="seg-bar" style="--v:0" aria-hidden="true"></span></div>
                 </div>
                 <div class="hero-meta">
-                    <p class="summary" id="summary">Loading this epoch…</p>
+                    <p class="summary"><span id="summary">Loading this epoch…</span> <a href="about.html">What is&nbsp;PoWBoT?</a></p>
                     <div class="progress" id="progress"></div>
                 </div>
             </div>

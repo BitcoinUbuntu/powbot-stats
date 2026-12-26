@@ -842,7 +842,7 @@ textarea.input { min-height: 8rem; padding: var(--s3); line-height: 1.5; resize:
 .robot-frame { position: relative; display: block; aspect-ratio: 194 / 240; }
 .robot-frame img, .robot-frame canvas { position: absolute; left: -12.6%; top: -8.6%; width: 127.4%; max-width: none; height: auto; aspect-ratio: 9 / 10; -webkit-user-select: none; user-select: none; }
 .robot-frame:not(.is-live) canvas { visibility: hidden; }
-.robot-frame.is-live img { opacity: 0; }  /* not hidden: its alt text names the link */
+.robot-frame.is-live img { opacity: 0; }
 /* A 44px target round a small key, in the empty corner beside his wheels */
 .robot-pause { position: absolute; right: -10px; bottom: -11px; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
 .robot-pause[hidden] { display: none; }
