@@ -66,7 +66,7 @@
     const LAND = 2.6;               // thickness of the land
     const HALF = 1.75;              // half the width of a tower
     const BLOCK = 2.7, TALLEST = 17; // height of a project's block, and the most a tower may reach
-    const HEAD = 30;                // room above the land for a tower at the back, in pixels
+    const GAP = 10;                 // clear space above the map, in pixels
     const FALL = 380, NEXT_BLOCK = 120, NEXT_TOWER = 110;   // the build, in milliseconds
 
     const within = (pts, a, b) => {
@@ -142,19 +142,39 @@
         // Between the page (0) and the ink (1)
         const tone = v => `rgb(${paper.map((c, i) => Math.round(c + (ink[i] - c) * v)).join(', ')})`;
 
+        // How far the map goes above and below its turning point, in pixels, turned
+        // to `angle` and drawn at `k` pixels a degree
+        function extent(angle, k) {
+            const c = Math.cos(angle * RAD), s = Math.sin(angle * RAD);
+            const up = (x, y) => (x * s + y * c) * tilt.up * k;
+            const edge = coast.map(e => up(...e.a));
+            const tops = towers.map(t => up(t.x, t.y) + (t.count * block * tilt.z + HALF * 1.3) * k + t.h);
+            return { top: GAP + Math.max(...edge, ...tops), bottom: LAND * tilt.z * k + 3 - Math.min(...edge) };
+        }
+        // The turning point's distance from the top. The map sits close under the
+        // text, and moves down only at the angles where it would be cut off.
+        const drop = (angle, k) => Math.max(extent(START, k).top, extent(angle, k).top);
+
         function size() {
             const dpr = Math.min(2, window.devicePixelRatio || 1), r = canvas.getBoundingClientRect();
             w = r.width; h = r.height;
             canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            scale = Math.min(w / (2 * reach), (h - HEAD) / (2 * reach * tilt.up + LAND));
             towers.forEach(t => { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; });
+            // As large as fits at every angle
+            const angles = Array.from({ length: 72 }, (_, i) => i * 5);
+            scale = w / (2 * reach);
+            for (let i = 0; i < 4; i++) {
+                const need = Math.max(...angles.map(a => drop(a, scale) + extent(a, scale).bottom));
+                if (need > h) scale *= h / need;
+            }
         }
 
         function draw(now) {
             if (!w || !h) return;
             const c = Math.cos(yaw * RAD), s = Math.sin(yaw * RAD);
-            const at = (x, y, z) => [w / 2 + (x * c - y * s) * scale, (h + HEAD) / 2 - ((x * s + y * c) * tilt.up + z * tilt.z) * scale];
+            const middle = drop(yaw, scale);
+            const at = (x, y, z) => [w / 2 + (x * c - y * s) * scale, middle - ((x * s + y * c) * tilt.up + z * tilt.z) * scale];
             const far = (x, y) => x * s + y * c;
             const add = pts => { pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); };
             const paint = (pts, fill, line, width) => {

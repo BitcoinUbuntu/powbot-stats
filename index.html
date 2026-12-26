@@ -137,7 +137,8 @@
         /* Countries: the block map (country-map.js), the list of countries beside it */
         .countries { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); align-items: center; }
         .country-map { position: relative; min-width: 0; }
-        .country-map canvas { display: block; width: 100%; height: 490px; cursor: grab; touch-action: pan-y; }
+        /* Its lowest edge, used only when turned, runs into the section's padding */
+        .country-map canvas { display: block; width: 100%; aspect-ratio: 1; max-height: 487px; margin-bottom: -30px; cursor: grab; touch-action: pan-y; }
         .country-map.is-turning canvas { cursor: grabbing !important; }
         .map-label { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5px; padding: 2px 6px 2px 4px; background: var(--night); border: 2px solid var(--link); color: var(--text); font: 400 var(--fs-sm)/1.1 var(--font-mono); pointer-events: none; }
         .map-label b { font-weight: 400; }
@@ -194,11 +195,11 @@
             /* Room for the two lines it fills on a phone, so it doesn't grow */
             .summary { font-size: var(--fs-base); min-height: calc(2em * 1.55); }
             .countries { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+            .country-map canvas { margin-bottom: 0; }
             .featured { grid-template-columns: minmax(0, 1fr); }
             .standings { grid-template-columns: minmax(0, 1fr); }
             .board-note { min-height: 3.1em; }
             .board-bar h2 { font-size: 1.75rem; }
-            .country-map canvas { height: 370px; }
             #latest-list li > a { flex-direction: column; align-items: flex-start; gap: 2px; padding: var(--s3) var(--s2); }
         }
 
