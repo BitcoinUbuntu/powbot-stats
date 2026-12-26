@@ -86,8 +86,8 @@ async function startRobot(canvas, options = {}) {
   // position (checked for clipping in Blender: turn, nod, tilt), what the camera frames, and his random movements.
   const SNAP = { pivot: 29, yaw: -20, tilt: 8, nod: -9, lens: [-0.81, -0.26, 1.25] };  // the turn towards the visitor, how he peeps round the phone, and where the flash is
   const STANCES = {
-    phone: { toVisitor: 16, home: 0, yaw: [-24, 34], nod: [-12, 12], tilt: 8, height: 13.0, width: 11.7, across: 0.95, centre: 5.75, greet: "notice", acts: ["notice", "wave", "look", "wink", "hop", "dance", "doze", "chat", "scroll", "snap", "twirl"], click: "snap" },
-    standing: { toVisitor: 27, home: 16, yaw: [-30, 42], nod: [-20, 17], tilt: 14, height: 13.6, width: 11.6, across: 0.2, centre: 6.0, greet: "wave", acts: ["wave", "look", "wink", "hop", "dance", "doze", "chat", "twirl"], click: "wave" },
+    phone: { toVisitor: 16, home: 0, yaw: [-24, 34], nod: [-12, 12], tilt: 8, height: 13.0, width: 11.7, across: 0.95, centre: 5.75, greet: "notice", acts: ["notice", "wave", "look", "wink", "hop", "dance", "doze", "scroll", "snap", "twirl", "antennas"], click: "snap" },
+    standing: { toVisitor: 27, home: 16, yaw: [-30, 42], nod: [-20, 17], tilt: 14, height: 13.6, width: 11.6, across: 0.2, centre: 6.0, greet: "wave", acts: ["wave", "look", "wink", "hop", "dance", "doze", "twirl", "antennas"], click: "wave" },
   };
   const LOOK = { yaw: 22, up: 13, down: 11, eyeX: 0.09, eyeZ: 0.07 };  // furthest his head turns (degrees) and his eyes slide
   const EYES_FOLLOW = 0.07, HEAD_FOLLOW = 0.32;                       // seconds to catch up: the eyes lead, the head comes after
@@ -127,6 +127,7 @@ async function startRobot(canvas, options = {}) {
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
   // ---------- drawing programs ----------
+  const HIP = { y: 0.11, z: 1.8225, deep: 0.23, tall: 0.17, corner: 0.15, from: 0.45, to: 1.2 };  // the same sizes as in build_robot.py
   const VERTEX = `#version 300 es
     layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; layout(location=2) in vec3 aShell; layout(location=3) in float aTone;
     uniform mat4 uModel, uView, uLight, uToNeck; uniform bool uInk, uHose, uCast; uniform vec3 uPath[48], uSide[48];
@@ -153,11 +154,15 @@ async function startRobot(canvas, options = {}) {
   const FIGURE = `#version 300 es
     precision highp float; precision highp sampler2DShadow;
     in vec3 vNormal, vNeck; in vec4 vShade; flat in int vTone; out vec4 colour;
-    uniform bool uInk, uCollar; uniform vec3 uToLight, uInkColour, uRight, uUp; uniform sampler2DShadow uShadow, uPhoneShadow; uniform bool uPhoneShade, uCoin[${model.tones.length}];
+    uniform bool uInk; uniform int uCollar; uniform vec3 uToLight, uInkColour, uRight, uUp; uniform sampler2DShadow uShadow, uPhoneShadow; uniform bool uPhoneShade, uCoin[${model.tones.length}];
     uniform vec4 uTones[${model.tones.length * 4}]; uniform bool uRim[${model.tones.length}];
     vec3 screen(vec3 c) { return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
     void main() {
-      if (uCollar && (length(vNeck.xy) > 1.325 || vNeck.z < 0.0 || vNeck.z > 1.2)) discard;  // the line where neck and head meet
+      if (uCollar == 1 && (length(vNeck.xy) > 1.325 || vNeck.z < 0.0 || vNeck.z > 1.2)) discard;  // the line where neck and head meet
+      if (uCollar == 2) {              // the lines where the hip meets the two blocks that hold the wheels: a rounded box a little larger than each block
+        vec2 d = abs(vNeck.yz - vec2(${HIP.y}, ${HIP.z})) - vec2(${HIP.deep}, ${HIP.tall}) + ${HIP.corner};
+        if (abs(vNeck.x) < ${HIP.from} || abs(vNeck.x) > ${HIP.to} || length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) > ${HIP.corner}) discard;
+      }
       if (uInk) { colour = vec4(screen(uInkColour), 1.0); return; }
       vec3 n = normalize(gl_FrontFacing ? vNormal : -vNormal);
       float lit = max(0.0, dot(n, uToLight)), fine = max(fwidth(lit), 1e-4) * 0.7, seen = 0.0;
@@ -405,14 +410,19 @@ async function startRobot(canvas, options = {}) {
       const on = between(t, 0, 0.4, 3.5, 4), beat = 2 * PI * t / 1.0;
       s.lean += 2.6 * on * sin(beat); s.tilt += 9 * on * sin(beat - 0.5); s.bob += 0.09 * on * (abs(cos(beat)) - 0.6); s.face = t < 3.6 ? "smile" : null;
     } },
-    doze: { time: 4.8, run(t, s) {      // nods off, then wakes with a start
+    doze: { time: 4.8, run(t, s) {      // nods off, then wakes with a start and a small jump
       const down = between(t, 0.2, 2.6, 3.2, 3.38); s.follow = 1 - between(t, 0, 0.8, 3.2, 3.5); s.nod += 13 * down; s.tilt += 7 * down; s.still = between(t, 0, 1, 3.2, 3.4);
+      const air = clamp((t - 3.24) / 0.31, 0, 1); s.hop = 0.35 * 4 * air * (1 - air); s.bob -= 0.08 * between(t, 3.52, 3.6, 3.62, 3.82);
       s.nod -= 6 * between(t, 3.25, 3.4, 3.7, 4.2);
       s.face = t > 0.7 && t < 3.2 ? "sleep" : t >= 3.2 && t < 4.2 ? "surprised" : null;
     } },
-    chat: { time: 3.2, run(t, s) {
-      s.nod += 2.5 * sin(t * 7) * between(t, 0, 0.3, 2.8, 3.2); s.tilt += 4 * sin(t * 2.2);
-      s.face = t > 2.75 ? "smile" : ["talk", "drawn", "talk", "smile", "drawn", "talk"][Math.floor(t / 0.16) % 6];
+    antennas: { time: 4.4, run(t, s) {  // one antenna twitches, then the other, then both go wild until he shakes his head
+      const first = between(t, 0.2, 0.3, 0.7, 0.85), second = between(t, 1.15, 1.25, 1.65, 1.8), both = between(t, 2.05, 2.3, 2.95, 3.15), up = between(t, 0.3, 0.55, 2.8, 3.0);
+      s.wagRight = 20 * (first + both) * sin(t * 34); s.wagLeft = 20 * second * sin(t * 34) + 20 * both * sin(t * 38);
+      s.follow = 1 - between(t, 0.1, 0.4, 3.3, 3.9); s.eyeZ += LOOK.eyeZ * up; s.eyeX += LOOK.eyeX * (between(t, 0.3, 0.45, 1.1, 1.3) * -1 + between(t, 1.1, 1.3, 2.0, 2.2));
+      s.tilt += -4 * between(t, 0.3, 0.6, 1.0, 1.3) + 4 * between(t, 1.1, 1.4, 1.9, 2.2); s.nod -= 5 * up;
+      s.yaw += 17 * sin((t - 2.95) * 2 * PI * 2.6) * between(t, 2.95, 3.1, 3.4, 3.75);
+      s.face = t < 0.3 ? null : t < 1.9 ? "drawn" : t < 2.95 ? "surprised" : t < 3.7 ? "squeeze" : "smile";
     } },
   };
   acts.twirl = { time: 2.6, run(t, s) {  // winds up, spins once all the way round, and is pleased with himself
@@ -425,8 +435,8 @@ async function startRobot(canvas, options = {}) {
     s.face = t < 0.35 ? "smile" : t < 1.2 ? "surprised" : "laugh";
   } };
   const FACES = {  // the shape of the left eye, right eye and mouth
-    drawn: [], sleep: ["Shut", "Shut", "Smile"], smile: [null, null, "Smile"], laugh: ["Happy", "Happy", "Laugh"], wink: ["Happy", null, "Smile"], aim: ["Shut", null, "Smile"],
-    surprised: ["Wide", "Wide", "Surprised"], talk: [null, null, "Talk"],
+    drawn: [], sleep: ["Shut", "Shut", "Smile"], smile: [null, null, "Smile"], laugh: ["Happy", "Happy", "Laugh"], wink: ["Happy", null, "Smile"], aim: ["Shut", null, "Smile"], squeeze: ["Shut", "Shut", "Smile"],
+    surprised: ["Wide", "Wide", "Surprised"],
   };
   setStance(STANCES[options.stance] ? options.stance : "phone");
 
@@ -509,7 +519,7 @@ async function startRobot(canvas, options = {}) {
     if (!act && auto && clock > next) play(began ? choose() : stance.greet);
     if (clock > restUntil) { resting = resting === "drawn" ? "smile" : "drawn"; restUntil = clock + random([7, 14]); }  // his face at rest changes slowly
 
-    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, still: 0, arm: 0, face: null };
+    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, wagLeft: 0, wagRight: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, still: 0, arm: 0, face: null };
     if (act) acts[act].run(clock - began, s);
     turnRound(dt);
     if (spin.held && !s.face) s.face = "smile";
@@ -562,7 +572,7 @@ async function startRobot(canvas, options = {}) {
       lean = clamp((-b + Math.sqrt(max(0, b * b - 4 * a * c))) / (2 * a || 1), 0, 1);
     }
     at.Neck = chain(at.Torso, J.Neck, turn("z", yaw / 2), turn("y", tilt / 2 * lean), turn("x", nod / 2 * lean));
-    for (const side of ["left", "right"]) at[`Antenna ${side}`] = chain(at.Head, place(J[`Antenna ${side}`]), turn("y", swingY), turn("x", swingX), turnOnly(J[`Antenna ${side}`]));
+    for (const side of ["left", "right"]) at[`Antenna ${side}`] = chain(at.Head, place(J[`Antenna ${side}`]), turn("y", clamp(swingY + s[side === "left" ? "wagLeft" : "wagRight"], -20, 20)), turn("x", swingX), turnOnly(J[`Antenna ${side}`]));
     if (stance.phone) at.Phone = mul(at.Torso, stance.phone);
     const armLeft = leftArm(s.arm, dt), hoses = {};
     for (const [side, arm] of [["left", armLeft], ["right", stance.rest.right]]) {
@@ -584,7 +594,7 @@ async function startRobot(canvas, options = {}) {
       shapes.Shut += blink;
       return shapes;
     });
-    const mouth = {}; for (const k of ["Smile", "Laugh", "Surprised", "Talk"]) mouth[k] = weight(2, k);
+    const mouth = {}; for (const k of ["Smile", "Laugh", "Surprised"]) mouth[k] = weight(2, k);
     for (const m of meshes) if (m.shapes)
       reshape(m, m.name.startsWith("Eye") ? eyes[m.name.endsWith("left") ? 0 : 1] : m.name === "Mouth" || m.name === "Tongue" ? mouth : { Open: m.name.includes("left") ? armLeft.open || 0 : 0 });
     return { at, hoses, flash: calm || facing < 0.7 ? 0 : s.flash };
@@ -595,11 +605,12 @@ async function startRobot(canvas, options = {}) {
     for (const m of meshes) {
       if (m.joint === "Phone" ? !stance.phone || prog === shadow && !onlyPhone : onlyPhone) continue;  // its shadow has a map of its own
       if (prog.at.uPhoneShade) gl.uniform1i(prog.at.uPhoneShade, stance.phone && m.joint !== "Phone" ? 1 : 0);
-      if (m.name === "Neck and head line" && prog === shadow) continue;                 // a whole black head, cut down to a line only when drawn
+      const collar = m.name === "Neck and head line" ? 1 : m.name === "Leg and hip line" ? 2 : 0;   // a whole black head and hip, cut down to lines only when drawn
+      if (collar && prog === shadow) continue;
       const hose = pose.hoses[m.name];
       gl.uniformMatrix4fv(prog.at.uModel, false, hose ? pose.at.Torso : m.name.startsWith("Eye") ? pose.at.Eyes : pose.at[m.joint]);
       gl.uniform1i(prog.at.uHose, hose ? 1 : 0);
-      if (prog.at.uCollar) gl.uniform1i(prog.at.uCollar, m.name === "Neck and head line" ? 1 : 0);
+      if (prog.at.uCollar) { gl.uniform1i(prog.at.uCollar, collar); if (collar) gl.uniformMatrix4fv(prog.at.uToNeck, false, backwards(collar === 1 ? pose.at.Neck : pose.at.Robot)); }
       if (hose) { gl.uniform3fv(prog.at.uPath, hose.points); gl.uniform3fv(prog.at.uSide, hose.sides); }
       gl.bindVertexArray(m.array);
       gl.drawElements(gl.TRIANGLES, m.length, gl.UNSIGNED_SHORT, 0);
