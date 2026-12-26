@@ -72,12 +72,13 @@
             .section-note + .cols { margin-top: 0; }
             .phone-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
         }
-        /* Country rows with projects and posts: on narrow phones the two
-           stack, so the country's name keeps the room */
-        @media (max-width: 480px) {
-            .li-side.pair { display: grid; justify-items: end; line-height: 1.3; }
-            .li-side.pair .sep { display: none; }
-        }
+        /* Country rows: projects and posts share a line, and stack only in a row
+           without the room (large text, tiny phones). The dot hangs in the gap after
+           "projects", so when they stack it falls outside and is cut off */
+        .country-list li > a, .country-list li > .row { gap: var(--s2); }
+        .country-list .li-main { flex: none; }
+        .li-side.pair { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 0.8em; overflow: hidden; line-height: 1.3; }
+        .li-side.pair .sep { position: absolute; width: 0.8em; text-align: center; }
     </style>
 </head>
 <body class="pb">
@@ -221,9 +222,9 @@
             const postsByFlag = {};
             (projects || []).forEach(p => { const f = flagOf(p.name); postsByFlag[f] = (postsByFlag[f] || 0) + p.count; });
             const rows = projects ? [...countries].sort((a, b) => (postsByFlag[b.flag] || 0) - (postsByFlag[a.flag] || 0)) : countries;
-            return `<ul class="list">${rows.map(c => {
+            return `<ul class="list country-list">${rows.map(c => {
                 const figure = projects
-                    ? `<span>${plural(c.count, 'project', 'projects')}</span><span class="sep" aria-hidden="true"> · </span><span>${plural(postsByFlag[c.flag] || 0, 'post', 'posts')}</span>`
+                    ? `<span>${plural(c.count, 'project', 'projects')}<span class="sep" aria-hidden="true">·</span></span> <span>${plural(postsByFlag[c.flag] || 0, 'post', 'posts')}</span>`
                     : plural(c.count, 'project', 'projects');
                 const inner = `<span class="li-main">${flagHtml(c.flag)} ${escapeHtml(c.country)}</span>
                     <span class="li-side num${projects ? ' pair' : ''}">${figure}</span>`;
