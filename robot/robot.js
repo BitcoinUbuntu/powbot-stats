@@ -91,8 +91,8 @@ async function startRobot(canvas, options = {}) {
   };
   const LOOK = { yaw: 22, up: 13, down: 11, eyeX: 0.09, eyeZ: 0.07 };  // furthest his head turns (degrees) and his eyes slide
   const EYES_FOLLOW = 0.07, HEAD_FOLLOW = 0.32;                       // seconds to catch up: the eyes lead, the head comes after
-  const SPIN = { across: 240, start: 6, flick: 1100, carry: 0.35, pull: 22, brake: 7.5 };  // dragging him round: degrees for a drag as wide as he is, pixels before it counts as a drag, fastest flick (degrees a second), then how he swings back
-  const DIZZY = { spins: 2, speed: 600, within: 4 };                  // he gets dizzy after this many hard flings: how fast each has to be at its fastest (degrees a second), and the longest time between them (seconds)
+  const SPIN = { across: 240, start: 6, flick: 1800, carry: 0.45, pull: 22, brake: 7.5 };  // dragging him round: degrees for a drag as wide as he is, pixels before it counts as a drag, fastest flick (degrees a second), then how he swings back
+  const DIZZY = { flings: 2, turns: 2, within: 4 };                   // he gets dizzy after this many flings in a row that each send him round at least this many times, let go within so many seconds of each other. One fling never does it, however hard
   const TIP = [0.5, 0.42, 1.99], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
   const PAUSE = [3.5, 7.5];                                           // seconds between random acts
   const BLINK = [2.2, 5.5];                                           // seconds between blinks
@@ -498,7 +498,7 @@ async function startRobot(canvas, options = {}) {
   }
 
   // Dragging sideways turns him round; when let go he swings back to face the visitor. Up and down still scrolls the page.
-  const spin = { angle: 0, speed: 0, goal: 0, held: false, dragged: false, id: null, x: 0, start: 0, seen: 0, rate: 1, count: 0, flung: -99, top: 0, from: { at: 9, angle: 0 } };
+  const spin = { angle: 0, speed: 0, goal: 0, held: false, dragged: false, id: null, x: 0, start: 0, seen: 0, rate: 1, count: 0, flung: -99, top: 0, trail: [], from: { at: 9, angle: 0 } };
   canvas.style.touchAction = "pan-y"; canvas.style.cursor = "grab";
   canvas.addEventListener("pointerdown", e => {
     if (!e.isPrimary || e.button || paused) return;
@@ -510,30 +510,37 @@ async function startRobot(canvas, options = {}) {
     if (!spin.held) {
       if (abs(e.clientX - spin.x) < SPIN.start) return;
       if (act === "twirl") act = null;
-      spin.held = spin.dragged = true; spin.top = 0; spin.x = e.clientX; spin.start = spin.seen = spin.angle; spin.rate = SPIN.across * shown() / (stance.width * canvas.clientHeight); canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing";
+      spin.held = spin.dragged = true; spin.trail = []; spin.x = e.clientX; spin.start = spin.seen = spin.angle; spin.rate = SPIN.across * shown() / (stance.width * canvas.clientHeight); canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing";
     }
     spin.angle = spin.start + (e.clientX - spin.x) * spin.rate;
+    spin.trail.push([e.timeStamp, spin.angle]); while (e.timeStamp - spin.trail[0][0] > 200) spin.trail.shift();
   }, on);
   const letGo = e => {
     if (e.pointerId !== spin.id) return;
     spin.id = null; canvas.style.cursor = "grab";
-    if (spin.held) { spin.held = false; countSpin(); swingBack(); }
+    if (spin.held) { spin.held = false; spin.top = letGoSpeed(e.timeStamp); if (abs(spin.top) > abs(spin.speed)) spin.speed = spin.top; swingBack(spin.top); countFling(); }
   };
   for (const kind of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(kind, letGo, on);
-  function swingBack() { spin.goal = 360 * Math.round((spin.angle + spin.speed * SPIN.carry) / 360); }  // on round after a flick, otherwise the shortest way
-  function countSpin() {              // one hard fling only swings him round; a second soon after makes him dizzy
-    if (calm || spin.top < DIZZY.speed) return;
+  function letGoSpeed(now) {          // his fastest stretch in the last moments of the swipe, from where the pointer was and when; 0 if it had stopped
+    const trail = spin.trail, last = trail[trail.length - 1]; let top = 0;
+    if (!last || now - last[0] > 90) return 0;
+    for (const [t1, a1] of trail) for (const [t0, a0] of trail) if (t1 - t0 >= 30 && t1 - t0 <= 70) { const v = (a1 - a0) / (t1 - t0) * 1000; if (abs(v) > abs(top)) top = v; }
+    return clamp(top, -SPIN.flick, SPIN.flick);
+  }
+  function swingBack(speed = spin.speed) { spin.goal = 360 * Math.round((spin.angle + speed * SPIN.carry) / 360); }  // on round after a flick, otherwise the shortest way
+  function countFling() {             // a slow drag and a single turn don't count
+    if (calm || abs(spin.top) < 500 || abs(spin.goal - spin.start) < (DIZZY.turns - 0.4) * 360) return;
     spin.count = clock - spin.flung < DIZZY.within ? spin.count + 1 : 1; spin.flung = clock;
   }
   function giddy() {                  // it shows once he is nearly back
-    if (spin.count < DIZZY.spins || spin.held || abs(spin.goal - spin.angle) > 25 || abs(spin.speed) > 160) return;
+    if (spin.count < DIZZY.flings || spin.held || abs(spin.goal - spin.angle) > 25 || abs(spin.speed) > 160) return;
     spin.count = 0; play("dizzy");
   }
   function turnRound(dt) {
     if (act === "twirl") { spin.goal = 360; return; }
     if (spin.held) {
       if (dt) spin.speed = clamp(catchUp(spin.speed, (spin.angle - spin.seen) / dt, 0.05, dt), -SPIN.flick, SPIN.flick);
-      spin.top = max(spin.top, abs(spin.speed)); spin.seen = spin.angle; next = max(next, clock + 2); return;
+      spin.seen = spin.angle; next = max(next, clock + 2); return;
     }
     if (!spin.angle && !spin.speed) return;
     for (let k = 0; k < 4; k++) { spin.speed += (SPIN.pull * (spin.goal - spin.angle) - SPIN.brake * spin.speed) * dt / 4; spin.angle += spin.speed * dt / 4; }
