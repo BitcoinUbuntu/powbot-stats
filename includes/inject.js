@@ -10,7 +10,7 @@
 
     /**
      * Screen effects (the footer switch): the screen's texture, the shadow
-     * under pixel type, and the globe's motion. Off puts .fx-off on <html>,
+     * under pixel type, and the country map's build. Off puts .fx-off on <html>,
      * and the choice is remembered in this browser. Storage can be blocked
      * (private windows, strict settings), so every read and write is guarded
      * and the default is on. Applied straight away, before the includes load.
@@ -35,7 +35,7 @@
             else localStorage.setItem(FX_KEY, 'off');
         } catch (e) { /* works for this visit, just not remembered */ }
         showFx(on);
-        // The globe (globe.js) listens, to stop or restart its motion
+        // The country map (country-map.js) listens, to stand its towers up at once
         document.dispatchEvent(new CustomEvent('pb:fx', { detail: { on } }));
     }
 
@@ -69,7 +69,7 @@
         if (mode === 'dark') root.dataset.theme = 'dark';
         else delete root.dataset.theme;
         showTheme();
-        // The globe (globe.js) listens, to redraw in the new colours
+        // The country map (country-map.js) listens, to redraw in the new colours
         document.dispatchEvent(new CustomEvent('pb:theme', { detail: { mode } }));
     }
 

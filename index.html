@@ -33,6 +33,7 @@
         if (!epochFrozen()) {
             fetchLiveData('stats.json').catch(() => {});
             fetchLiveData('tracker-data.json').catch(() => {});
+            fetchLiveData('visit-videos.json').catch(() => {});
         }
     </script>
     <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -133,11 +134,16 @@
                 .board-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); }
         .board-bar h2 { margin: 0; font-size: var(--fs-h2); }
 
-        /* Countries: the globe (globe.js), the list of countries beside it */
+        /* Countries: the block map (country-map.js), the list of countries beside it */
         .countries { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); align-items: center; }
-        .globe { position: relative; border: 1px dashed var(--line-strong); }
-        .globe canvas { display: block; width: 100%; height: 340px; }
-        .globe .globe-pause { position: absolute; right: var(--s1); bottom: var(--s1); background: var(--night); }
+        .country-map { position: relative; min-width: 0; }
+        .country-map canvas { display: block; width: 100%; height: 490px; cursor: grab; touch-action: pan-y; }
+        .country-map.is-turning canvas { cursor: grabbing !important; }
+        .map-label { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5px; padding: 2px 6px 2px 4px; background: var(--night); border: 2px solid var(--link); color: var(--text); font: 400 var(--fs-sm)/1.1 var(--font-mono); pointer-events: none; }
+        .map-label b { font-weight: 400; }
+        .map-label.is-dim { opacity: 0.35; }
+        .map-label.is-hot { z-index: 1; background: var(--link); color: var(--night); }
+
         /* One line on desktop, room for two on phones: the note can't push the table */
         .board-note { margin: 0 0 var(--s1); color: var(--muted); font-size: var(--fs-sm); min-height: 1.55em; }
         .loading { padding: var(--s6) var(--s5); color: var(--muted); }
@@ -150,7 +156,7 @@
            "Loading…", then arrives whole (renderDashboard) */
         .standings[hidden] { display: none; }
         /* Latest is last in its group, but not on the page: keep its divider */
-        #content-top > .section:last-child { border-bottom: 1px dashed var(--line-strong); }
+        #content-top .section:last-child { border-bottom: 1px dashed var(--line-strong); }
         /* Both built the same way, so the two lists start level: heading,
            switch under it, one line of note, then the rows */
         .standings .board-bar, .standings .section-head { flex-direction: column; align-items: flex-start; gap: var(--s3); margin-bottom: var(--s3); }
@@ -192,13 +198,12 @@
             .standings { grid-template-columns: minmax(0, 1fr); }
             .board-note { min-height: 3.1em; }
             .board-bar h2 { font-size: 1.75rem; }
-            .globe canvas { height: 280px; }
+            .country-map canvas { height: 370px; }
             #latest-list li > a { flex-direction: column; align-items: flex-start; gap: 2px; padding: var(--s3) var(--s2); }
         }
 
         /* Hover looks only where a pointer can hover: a touch screen would keep them after a tap */
         @media (hover: hover) {
-            .globe .globe-pause:hover { background: var(--accent); }
         }
         /* Country rows with projects and posts: on narrow phones the two
            stack, so the country's name keeps the room */
@@ -307,8 +312,8 @@
     <!-- Finished epochs and the shared "Every epoch" block -->
     <script src="epochs.js"></script>
     <script src="flags.js"></script>
-    <!-- The Countries globe -->
-    <script src="globe.js"></script>
+    <!-- The Countries map -->
+    <script src="country-map.js"></script>
     <script src="visits.js"></script>
     <!-- renderVisitVideo(): the shared video screen, as on videos.html -->
     <script src="visit-video.js"></script>
@@ -957,7 +962,7 @@
         let merchantView = 'new';   // 'new' (default) or 'posts'
         let merchantStats = null;
 
-        // Countries: the globe with the list of countries beside it
+        // Countries: the block map with the list of countries beside it
         function renderCountries(stats) {
             const countries = stats.countries || [];
             const filter = 'current';   // members.html: active this epoch, whichever epoch that is
@@ -972,7 +977,7 @@
                 </a></li>`).join('');
 
             // Member countries with no approved post yet this epoch show hollow
-            // on the globe; its description names them for screen readers
+            // on the map; its description names them for screen readers
             const quiet = quietCountries(countries).map(q => q.country);
             const quietNames = quiet.length > 1 ? `${quiet.slice(0, -1).join(', ')} and ${quiet[quiet.length - 1]}` : quiet[0];
             const mapLabel = `Map of Africa with this epoch’s ${plural(countries.length, 'country', 'countries')} marked`
@@ -981,14 +986,13 @@
             return `
                 <section class="section" aria-labelledby="countries-title">
                     <h2 id="countries-title">Active countries</h2>
-                    <p class="section-note">Where this epoch’s projects are. Open one to see its projects in the directory.</p>
+                    <p class="section-note">One block for each project posting this epoch. Drag to turn it.</p>
                     ${countries.length ? `
                     <div class="countries">
-                        <div class="globe" id="globe">
+                        <div class="country-map" id="country-map">
                             <canvas role="img" aria-label="${attrSafe(mapLabel)}"></canvas>
-                            <button type="button" class="btn globe-pause">Pause</button>
                         </div>
-                        <ul class="list">${countryItems}</ul>
+                        <ul class="list" id="country-list">${countryItems}</ul>
                     </div>` : '<p>No countries yet. They appear with each project’s first approved post.</p>'}
                 </section>`;
         }
@@ -1180,7 +1184,7 @@
                 renderEpochs(stats);
             renderMerchantList();
             renderFeatured();
-            mountGlobe(stats.countries || []);
+            mountCountryMap(stats.countries || []);
             revealBody();
 
             // A link to a section (index.html#merchants-title, the back arrow on
@@ -1189,37 +1193,35 @@
             if (linked) linked.scrollIntoView();
         }
 
-        // The Countries globe (globe.js): a blip per country, labelled with its
-        // ISO code (read from the flag) and project count. Its Pause button
-        // shows only while it moves: not under reduced motion or with screen
-        // effects off (footer switch).
-        function mountGlobe(countries) {
-            const box = document.getElementById('globe');
-            if (!box || !window.PBGlobe) { if (box) box.remove(); return; }
+        // The Countries map (country-map.js): a tower per country, one block per
+        // project. Pointing at a tower or its row in the list highlights both,
+        // and clicking a tower opens the same page as its row.
+        function mountCountryMap(countries) {
+            const box = document.getElementById('country-map');
+            if (!box || !window.PBCountryMap) { if (box) box.remove(); return; }
             const iso = flag => [...String(flag || '')].map(ch => String.fromCharCode(ch.codePointAt(0) - 0x1F1E6 + 65)).join('');
-            const points = countries
-                .map(c => ({ code: iso(c.flag), n: c.count || 0 }))
-                .filter(c => window.PB_COUNTRY_LL[c.code])
-                .map(c => ({
-                    lat: window.PB_COUNTRY_LL[c.code][0], lon: window.PB_COUNTRY_LL[c.code][1],
-                    weight: c.n, label: `${c.code} ${c.n}`, left: window.PB_LABEL_LEFT.has(c.code)
-                }));
-            // Member countries with no posts yet: small hollow squares
-            quietCountries(countries).forEach(q => {
-                const at = window.PB_COUNTRY_LL[iso(q.flag)];
-                if (at) points.push({ lat: at[0], lon: at[1], quiet: true });
-            });
-            const globe = window.PBGlobe(box.querySelector('canvas'), { points });
-            const button = box.querySelector('.globe-pause');
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const sync = () => {
-                button.hidden = reduce.matches || document.documentElement.classList.contains('fx-off');
-                button.textContent = globe.paused ? 'Play' : 'Pause';
+            const place = (flag, more) => {
+                const at = window.PB_COUNTRY_LL[iso(flag)];
+                return at ? [Object.assign({ lat: at[0], lon: at[1] }, more)] : [];
             };
-            button.addEventListener('click', () => { if (globe.paused) globe.play(); else globe.pause(); sync(); });
-            document.addEventListener('pb:fx', sync);
-            reduce.addEventListener('change', sync);
-            sync();
+            const links = new Map([...document.querySelectorAll('#country-list a')].map((a, i) => [countries[i].flag, a]));
+            const map = window.PBCountryMap(box, {
+                points: countries.flatMap(c => place(c.flag, { flag: c.flag, count: c.count || 0 }))
+                    // Member countries with no posts yet: hollow squares
+                    .concat(quietCountries(countries).flatMap(q => place(q.flag, { flag: q.flag, name: `${q.country}: no posts yet`, quiet: true }))),
+                flag: flagHtml,
+                onHover: flag => links.forEach((a, f) => a.classList.toggle('is-hot', f === flag)),
+                // As a click on the row itself, so Ctrl or Cmd still opens a new tab
+                onOpen: (flag, e) => links.get(flag).dispatchEvent(new MouseEvent('click', {
+                    bubbles: true, cancelable: true, view: window, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey
+                }))
+            });
+            links.forEach((a, flag) => {
+                a.addEventListener('mouseenter', () => map.point(flag));
+                a.addEventListener('mouseleave', () => map.point(null));
+                a.addEventListener('focus', () => { if (a.matches(':focus-visible')) map.point(flag); });
+                a.addEventListener('blur', () => map.point(null));
+            });
         }
 
         function applyEpochLabels() {
@@ -1278,6 +1280,13 @@
                         projectMetadata[shortKey] = metadata;
                         projectMetadata[longKey] = metadata;
                     });
+                }
+
+                // The featured visit sits above the latest posts, so its list of
+                // videos should be in before anything is drawn, or the rest jumps
+                // down when it lands. It is given a moment, no more.
+                if (trackerData && window.loadVisitVideos) {
+                    await Promise.race([loadVisitVideos(), new Promise(done => setTimeout(done, 1500))]);
                 }
 
                 // Always present, so the render path never has to guard against a
