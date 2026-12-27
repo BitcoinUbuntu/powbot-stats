@@ -95,6 +95,7 @@ async function startRobot(canvas, options = {}) {
   const DIZZY = { flings: 2, turns: 2, within: 4 };                   // he gets dizzy after this many flings in a row that each send him round at least this many times, let go within so many seconds of each other. One fling never does it, however hard
   const TIP = [0.5, 0.42, 1.99], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
   const ROOM = { hand: 1.4, tip: 0.35, most: 0.9 };                   // what the camera keeps in the picture round the wrist (for the fingers) and the end of an antenna, and the most it may ease back: more shows as a pulse, while a fingertip cut off for a moment in a fast spin doesn't
+  const SHAKE = { turn: 27, dip: 5, rate: 3.2, slows: 0.45, time: 1.75 };  // shaking his head clear: degrees to each side, how far the chin dips, swings a second, how much it slows. For scale, a head-shaking test at the doctor is about 45 degrees twice a second
   const PAUSE = [3.5, 7.5];                                           // seconds between random acts
   const BLINK = [2.2, 5.5];                                           // seconds between blinks
   const NECK_LEAN = 8.5;                                              // degrees
@@ -131,10 +132,17 @@ async function startRobot(canvas, options = {}) {
 
   // ---------- drawing programs ----------
   const HIP = { y: 0.11, z: 1.8225, deep: 0.23, tall: 0.17, corner: 0.15, from: 0.45, to: 1.2 };  // the same sizes as in build_robot.py
+  // The highlights on the coin and the ear caps are worked out from the light, so they slide as he turns. At rest they are the shapes in the drawing.
+  const toneAt = name => model.tones.findIndex(t => t.name === name), SHINE = { slide: 0.45, roll: 0.35 };   // smaller slides further; most the bands lean (radians)
+  const EARS = [1, -1].map(out => {   // the same places as in build_robot.py: middle, axis outwards, and the way its highlight faces
+    const axis = unit([out * 0.968, -0.218, -0.128]), y = unit([0, 1, 2].map(i => (i === 2 ? 1 : 0) - axis[2] * axis[i])), x = cross(y, axis), a = rad(90 + out * 44);
+    return { at: [out * 2.596 + (out < 0 ? -0.025 : 0), -0.633, -0.499].map((v, i) => v + axis[i] * 0.03), axis, x, y, shine: x.map((v, i) => v * cos(a) + y[i] * sin(a)) };
+  });
+  const vec = v => `vec3(${v.map(n => n.toFixed(5)).join(", ")})`;
   const VERTEX = `#version 300 es
     layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; layout(location=2) in vec3 aShell; layout(location=3) in float aTone;
     uniform mat4 uModel, uView, uLight, uToNeck; uniform bool uInk, uHose, uCast; uniform vec3 uPath[48], uSide[48];
-    out vec3 vNormal, vNeck; out vec4 vShade; flat out int vTone;
+    out vec3 vNormal, vNeck, vOn; out vec4 vShade; flat out int vTone;
     void main() {
       vec3 p = aPos * ${model.scale.toFixed(1)}, n = aNormal;
       if (uInk) p += aShell * ${model.shell};
@@ -146,20 +154,40 @@ async function startRobot(canvas, options = {}) {
         p = mix(uPath[i], uPath[i + 1], t) + p.x * side + p.y * up;
         n = n.x * side + n.y * up + n.z * along;
       }
-      vec4 world = uModel * vec4(p, 1.0);
+      vOn = p; vec4 world = uModel * vec4(p, 1.0);
       vNormal = mat3(uModel) * n; vTone = int(aTone + 0.5);
       vShade = uLight * vec4(world.xyz + normalize(vNormal) * 0.035, 1.0);
       vNeck = (uToNeck * world).xyz;
       gl_Position = uView * world;
       if (uCast && vTone == ${model.tones.findIndex(t => t.name === "Drawn line")}) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);  // drawn lines cast no shadow
+      if (vTone == ${toneAt("Coin glare")} || vTone == ${toneAt("Ear glare")}) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);  // the painted highlights: drawn live instead
       if (uInk && dot(aShell, aShell) == 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);  // parts without a line
     }`;
   const FIGURE = `#version 300 es
     precision highp float; precision highp sampler2DShadow;
-    in vec3 vNormal, vNeck; in vec4 vShade; flat in int vTone; out vec4 colour;
-    uniform bool uInk; uniform int uCollar; uniform vec3 uToLight, uInkColour, uRight, uUp; uniform sampler2DShadow uShadow, uPhoneShadow; uniform bool uPhoneShade, uCoin[${model.tones.length}];
+    in vec3 vNormal, vNeck, vOn; in vec4 vShade; flat in int vTone; out vec4 colour;
+    uniform bool uInk, uShine; uniform vec4 uCoinShine; uniform vec3 uEarShine[2]; uniform int uCollar; uniform vec3 uToLight, uInkColour, uRight, uUp; uniform sampler2DShadow uShadow, uPhoneShadow; uniform bool uPhoneShade, uCoin[${model.tones.length}];
     uniform vec4 uTones[${model.tones.length * 4}]; uniform bool uRim[${model.tones.length}];
     vec3 screen(vec3 c) { return mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+    float over(float v) { return smoothstep(-0.7, 0.7, v / max(fwidth(v), 1e-4)); }   // 1 where v is above 0, with a smooth edge
+    float coinShine() {                // two slanted bands of light, with more waiting past the edge
+      vec2 c = vOn.xz + vec2(0.0, 0.25); float inside = over(1.775 - length(c));
+      c = vec2(c.x * uCoinShine.z - c.y * uCoinShine.w, c.x * uCoinShine.w + c.y * uCoinShine.z) - uCoinShine.xy;
+      float q = dot(c, vec2(-0.76, 0.65)), r = dot(c, vec2(0.65, 0.76));
+      float band = over(q - 0.155 + 0.177 * r) * over(0.593 - q) * over(r - 0.096 - 0.632 * q + 5.0 * length(uCoinShine.xy));
+      return inside * max(max(band, over(q - 1.37) * over(2.4 - q)), max(over(q - 3.0) * over(3.6 - q), over(q + 2.7) * over(-1.95 - q)));
+    }
+    float earShine() {                 // a slice of the two outer bands, on the side that faces the light
+      bool left = vOn.x > 0.0; vec3 e = vOn - (left ? ${vec(EARS[0].at)} : ${vec(EARS[1].at)}), X = left ? ${vec(EARS[0].x)} : ${vec(EARS[1].x)}, Y = left ? ${vec(EARS[0].y)} : ${vec(EARS[1].y)}, Z = left ? ${vec(EARS[0].axis)} : ${vec(EARS[1].axis)}, l = left ? uEarShine[0] : uEarShine[1];
+      vec2 c = vec2(dot(e, X), dot(e, Y)), way = vec2(dot(l, X), dot(l, Y)); float strong = length(way); way /= max(strong, 1e-4);
+      float along = dot(c, way), across = abs(c.x * way.y - c.y * way.x), half_ = 0.2679 * smoothstep(0.1, 0.6, strong);
+      return over(along * half_ - across) * step(0.0, along) * over(length(c) - 0.785) * over(dot(e, Z) - 0.06);
+    }
+    vec3 toned(int t, float lit, float fine, float seen) {
+      vec3 dark = uTones[t * 4].yzw, c = dark;
+      for (int k = 1; k < 4; k++) { vec4 tone = uTones[t * 4 + k]; c = mix(c, tone.yzw, smoothstep(tone.x - fine, tone.x + fine, lit)); }
+      return mix(dark, c, seen);
+    }
     void main() {
       if (uCollar == 1 && (length(vNeck.xy) > 1.325 || vNeck.z < 0.0 || vNeck.z > 1.2)) discard;  // the line where neck and head meet
       if (uCollar == 2) {              // the lines where the hip meets the two blocks that hold the wheels: a rounded box a little larger than each block
@@ -176,9 +204,12 @@ async function startRobot(canvas, options = {}) {
         seen += min(texture(uShadow, near), phone ? texture(uPhoneShadow, near) : 1.0);
       }
       seen = smoothstep(0.3, 0.7, seen / 9.0);
-      vec3 dark = uTones[vTone * 4].yzw, c = dark;
-      for (int k = 1; k < 4; k++) { vec4 tone = uTones[vTone * 4 + k]; c = mix(c, tone.yzw, smoothstep(tone.x - fine, tone.x + fine, lit)); }
-      c = mix(dark, c, seen);
+      vec3 c = toned(vTone, lit, fine, seen);
+      if (uShine) {
+        float coin = coinShine(), ear = earShine();   // worked out for every point, so their edges stay smooth
+        if (vTone == ${toneAt("Coin")}) c = mix(c, toned(${toneAt("Coin glare")}, lit, fine, seen), coin);
+        if (vTone == ${toneAt("Ear metal")}) c = mix(c, toned(${toneAt("Ear glare")}, lit, fine, seen), ear);
+      }
       if (uRim[vTone]) {               // a strip of bounced light along the lower right edge
         float edge = dot(vec2(dot(n, uRight), dot(n, uUp)), vec2(0.92, -0.39)), w = max(fwidth(edge), 1e-4) * 0.7;
         c = mix(c, uTones[vTone * 4 + 1].yzw, smoothstep(0.93 - w, 0.93 + w, edge));
@@ -300,6 +331,8 @@ async function startRobot(canvas, options = {}) {
     const bend = mats.Neck;               // how far the neck already leans in this pose, in degrees
     stance = { name, ...own, joints: mats, phone: m.phone && new Float32Array(m.phone), rest: { left: still(m.arms.left), right: still(m.arms.right) },
       neck: [-Math.asin(clamp(bend[9], -1, 1)) * 180 / PI, Math.asin(clamp(bend[8], -1, 1)) * 180 / PI] };
+    const head = chain(mats.Torso, mats.Head, turn("z", own.home)), axis = k => [head[k * 4], head[k * 4 + 1], head[k * 4 + 2]];   // where the light is, going by where the drawing has its highlights
+    stance.shine = { coin: axis(1).map(v => -v), roll: Math.atan2(dot(axis(0), up), dot(axis(2), up)), ears: EARS.map(e => [0, 1, 2].map(i => axis(0)[i] * e.shine[0] + axis(1)[i] * e.shine[1] + axis(2)[i] * e.shine[2])) };
     aim(1);
   }
   function aim(facing) {              // the phone makes him lopsided, so the camera sits off-centre; it moves to the middle as he turns away
@@ -383,27 +416,40 @@ async function startRobot(canvas, options = {}) {
   }
 
   // ---------- acts: each changes "s" for a while. t is seconds since it started ----------
+  function shakeOff(s, t) {           // shakes his head clear: winds up to one side, whips from side to side, dies away. The chin dips through the middle, the body and antennas drag behind
+    if (t < 0 || t > SHAKE.time) return;
+    const wind = between(t, 0, 0.18, 0.18, 0.32), on = between(t, 0.16, 0.28, 0.75, 1.55), u = max(0, t - 0.16), a = 2 * PI * (SHAKE.rate * u - SHAKE.slows * u * u);
+    s.yaw += -15 * wind + on * (4 + SHAKE.turn * sin(a)); s.nod += 7 * wind + SHAKE.dip * on * cos(2 * a); s.tilt -= 6 * on * sin(a - 0.7);
+    s.pivot -= 3 * on * sin(a - 0.5); s.lean += 1.6 * on * sin(a - 0.9); s.bob -= 0.1 * wind + 0.05 * on;
+    s.wagLeft -= 15 * on * sin(a - 1.1); s.wagRight -= 15 * on * sin(a - 1.3);
+  }
+  function giggle(s, t, from, to) {   // a laugh shakes the body, not only the face
+    const on = between(t, from, from + 0.1, to - 0.3, to); s.bob += 0.035 * on * sin(t * 30); s.nod += 1.1 * on * sin(t * 30 - 0.7);
+  }
   const acts = {
     wave: { get time() { return waveSeconds(); }, run(t, s) {   // with the phone, his left hand lets go of it and takes hold again
       const { fps, length, up: raised, down: lowering } = wave(), f = 1 + t * fps, on = between(f, 4, raised, lowering, length - 3);
-      s.arm = f; s.yaw += 5 * on; s.tilt += 2 * on; s.follow = mix(1, 0.55, on);
+      s.arm = f; s.tilt += 2 * on; s.meet = between(f, 0, 8, lowering, length - 3);
       if (f > 13 && f < lowering + 4) s.face = "laugh";
     } },
     look: { time: 4.6, run(t, s) {      // looks around for something, then smiles
-      const left = between(t, 0, 0.5, 1.3, 1.8), rightWay = between(t, 1.5, 2.1, 2.9, 3.5);
-      s.follow = 1 - between(t, 0, 0.4, 3.0, 3.6); s.yaw += -24 * left + 24 * rightWay; s.nod += -5 * left + 4 * rightWay;
-      s.eyeX += LOOK.eyeX * (rightWay - left); s.tilt += 3 * rightWay - 3 * left;
+      const left = between(t, 0.12, 0.6, 1.3, 1.85), rightWay = between(t, 1.55, 2.15, 2.9, 3.5), eyes = between(t, 1.42, 1.6, 2.8, 3.1) - between(t, 0, 0.15, 1.2, 1.45);   // the eyes go first, the head follows
+      s.follow = 1 - between(t, 0, 0.4, 3.0, 3.6); s.yaw += -24 * left + 24 * rightWay; s.nod += -5 * left + 4 * rightWay + 3 * between(t, 1.5, 1.7, 1.75, 2.0);
+      s.eyeX += LOOK.eyeX * eyes; s.tilt += 3 * rightWay - 3 * left; s.blink = between(t, 1.52, 1.6, 1.66, 1.78);
       if (t > 3.3) s.face = "smile";
     } },
-    wink: { time: 1.7, run(t, s) { const on = between(t, 0, 0.35, 1.2, 1.7); s.tilt += 9 * on; s.nod += 3 * on; if (t > 0.15 && t < 1.25) s.face = "wink"; } },
+    wink: { time: 2.2, run(t, s) {      // looks the visitor in the eye first, then winks
+      const on = between(t, 0.3, 0.6, 1.6, 2.1); s.meet = between(t, 0, 0.2, 1.7, 2.1); s.tilt += 9 * on; s.nod += 3 * on; s.face = t < 0.5 || t > 1.6 ? "smile" : "wink";
+    } },
     hop: { time: 1.9, run(t, s) {       // startled into a little jump, then laughs about it
       s.bob -= 0.14 * (between(t, 0, 0.16, 0.16, 0.3) + between(t, 0.62, 0.72, 0.74, 1.0));
-      const air = clamp((t - 0.2) / 0.46, 0, 1); s.hop = 0.75 * 4 * air * (1 - air); s.nod -= 7 * between(t, 0.15, 0.3, 0.6, 0.9);
+      const air = clamp((t - 0.2) / 0.46, 0, 1); s.hop = 0.75 * 4 * air * (1 - air); s.nod += -7 * between(t, 0.15, 0.3, 0.5, 0.66) + 7 * between(t, 0.62, 0.74, 0.76, 1.0); giggle(s, t, 0.95, 1.8);
       s.face = t < 0.85 ? "surprised" : "laugh";
     } },
     notice: { time: 3, run(t, s) {      // busy with his phone, he looks up, notices the visitor and is pleased
       const down = between(t, 0, 0.35, 0.8, 1.05), up2 = between(t, 0.9, 1.3, 2.4, 3);
-      s.follow = 1 - 0.8 * down; s.nod += 5 * down - 4 * up2; s.yaw += -5 * down + (pointer.here ? 0 : stance.toVisitor - stance.home) * up2; s.tilt += 4 * up2;
+      s.follow = 1 - 0.8 * down; s.nod += 5 * down - 4 * up2; s.yaw -= 5 * down; s.meet = up2; s.tilt += 4 * up2;
+      s.eyeZ -= 0.05 * between(t, 0, 0.15, 0.7, 0.85); s.blink = between(t, 0.84, 0.92, 0.95, 1.06); giggle(s, t, 1.3, 2.3);
       s.face = t < 0.85 ? null : t < 1.25 ? "surprised" : "laugh";
     } },
     snap: { time: 5.6, run(t, s) {      // turns the phone's camera on the visitor, aims with one eye shut, takes a photo, laughs at it
@@ -416,26 +462,29 @@ async function startRobot(canvas, options = {}) {
     } },
     scroll: { time: 4.2, run(t, s) {    // reads something on the phone, and it is funny
       const down = between(t, 0, 0.5, 3.5, 4.2); s.follow = 1 - down; s.nod += 6 * down; s.yaw -= 5 * down;
-      s.eyeZ += 0.05 * down * (((t * 1.4) % 1) * -2 + 0.6); s.nod += 1.6 * sin(t * 16) * between(t, 2.4, 2.6, 3.4, 3.7);
+      s.eyeZ += 0.05 * down * (((t * 1.4) % 1) * -2 + 0.6); giggle(s, t, 2.4, 3.8);
       s.face = t < 1.2 ? "drawn" : t < 2.4 ? "smile" : "laugh";
     } },
     dance: { time: 4, run(t, s) {
       const on = between(t, 0, 0.4, 3.5, 4), beat = 2 * PI * t / 1.0;
       s.lean += 2.6 * on * sin(beat); s.tilt += 9 * on * sin(beat - 0.5); s.bob += 0.09 * on * (abs(cos(beat)) - 0.6); s.face = t < 3.6 ? "smile" : null;
     } },
-    doze: { time: 4.8, run(t, s) {      // nods off, then wakes with a start and a small jump
-      const down = between(t, 0.2, 2.6, 3.2, 3.38); s.follow = 1 - between(t, 0, 0.8, 3.2, 3.5); s.nod += 13 * down; s.tilt += 7 * down; s.still = between(t, 0, 1, 3.2, 3.4);
-      const air = clamp((t - 3.24) / 0.31, 0, 1); s.hop = 0.35 * 4 * air * (1 - air); s.bob -= 0.08 * between(t, 3.52, 3.6, 3.62, 3.82);
-      s.nod -= 6 * between(t, 3.25, 3.4, 3.7, 4.2);
-      s.face = t > 0.7 && t < 3.2 ? "sleep" : t >= 3.2 && t < 4.2 ? "surprised" : null;
+    doze: { time: 6.2, run(t, s) {      // his head droops, he catches himself, nods off properly, then wakes with a start and a small jump
+      const down = 0.6 * between(t, 0.2, 1.35, 1.5, 1.66) + between(t, 1.95, 3.3, 4.55, 4.73), asleep = between(t, 2.6, 3.3, 4.45, 4.55), T = t - 1.35;
+      s.follow = 1 - between(t, 0, 0.8, 4.55, 4.85); s.nod += 11 * down; s.tilt += 7 * down; s.still = between(t, 0, 1, 4.55, 4.75);
+      s.bob += 0.05 * asleep * sin((t - 2.6) * 2 * PI / 2); s.nod -= 1.5 * asleep * sin((t - 2.6) * 2 * PI / 2);   // breathing in his sleep
+      const air = clamp((T - 3.24) / 0.31, 0, 1); s.hop = 0.35 * 4 * air * (1 - air); s.bob -= 0.08 * between(T, 3.52, 3.6, 3.62, 3.82);
+      s.nod -= 6 * between(T, 3.25, 3.4, 3.7, 4.2); s.blink = 0.55 * between(t, 0.2, 0.7, 2.2, 2.4) + between(t, 5.3, 5.36, 5.4, 5.5) + between(t, 5.56, 5.62, 5.66, 5.76);   // heavy eyelids, then blinking awake
+     
+      s.face = t > 0.8 && t < 1.52 || t > 2.3 && t < 4.55 ? "sleep" : t >= 4.55 && t < 5.25 ? "surprised" : "smile";
     } },
-    antennas: { time: 4.4, run(t, s) {  // one antenna twitches, then the other, then both go wild until he shakes his head
+    antennas: { time: 5.2, run(t, s) {  // one antenna twitches, then the other, then both go wild until he shakes his head
       const first = between(t, 0.2, 0.3, 0.7, 0.85), second = between(t, 1.15, 1.25, 1.65, 1.8), both = between(t, 2.05, 2.3, 2.95, 3.15), up = between(t, 0.3, 0.55, 2.8, 3.0);
       s.wagRight = 20 * (first + both) * sin(t * 34); s.wagLeft = 20 * second * sin(t * 34) + 20 * both * sin(t * 38);
-      s.follow = 1 - between(t, 0.1, 0.4, 3.3, 3.9); s.eyeZ += LOOK.eyeZ * up; s.eyeX += LOOK.eyeX * (between(t, 0.3, 0.45, 1.1, 1.3) * -1 + between(t, 1.1, 1.3, 2.0, 2.2));
+      s.follow = 1 - between(t, 0.1, 0.4, 4.3, 4.9); s.eyeZ += LOOK.eyeZ * up; s.eyeX += LOOK.eyeX * (between(t, 0.3, 0.45, 1.1, 1.3) * -1 + between(t, 1.1, 1.3, 2.0, 2.2));
       s.tilt += -4 * between(t, 0.3, 0.6, 1.0, 1.3) + 4 * between(t, 1.1, 1.4, 1.9, 2.2); s.nod -= 5 * up;
-      s.yaw += 17 * sin((t - 2.95) * 2 * PI * 2.6) * between(t, 2.95, 3.1, 3.4, 3.75);
-      s.face = t < 0.3 ? null : t < 1.9 ? "drawn" : t < 2.95 ? "surprised" : t < 3.7 ? "squeeze" : "smile";
+      shakeOff(s, t - 2.9); s.blink = between(t, 4.5, 4.56, 4.6, 4.7);
+      s.face = t < 0.3 ? null : t < 1.9 ? "drawn" : t < 2.9 ? "surprised" : t < 4.2 ? "squeeze" : "smile";
     } },
   };
   // Only ever answers to the visitor, so not among the random movements
@@ -445,13 +494,13 @@ async function startRobot(canvas, options = {}) {
     s.follow = 1 - between(t, 0, 0.15, 1.4, 2.0); s.eyeX += LOOK.eyeX * side * look; s.eyeZ += LOOK.eyeZ * look; s.yaw += 10 * side * look; s.tilt -= 5 * side * look; s.nod -= 4 * look;
     s.hop = 0.12 * between(t, 0, 0.09, 0.09, 0.2); s.bob += 0.05 * giggle * sin(t * 38); s.face = t < 0.85 ? "surprised" : "laugh";
   } };
-  acts.dizzy = { time: 5, run(t, s) {   // whirled round too fast: he sways with stars round his head, shakes it off, and laughs
-    const on = soft(t / 0.35) * (1 - soft((t - 2.2) / 1.0)), w = t * 2 * PI * 0.95, shake = between(t, 3.2, 3.35, 3.75, 4.05);
-    s.follow = 1 - between(t, 0, 0.2, 4.1, 4.7); s.still = on;
+  acts.dizzy = { time: 5.8, run(t, s) {   // whirled round too fast: he sways with stars round his head, shakes it off, and laughs
+    const on = soft(t / 0.35) * (1 - soft((t - 2.2) / 1.0)), w = t * 2 * PI * 0.95;
+    s.follow = 1 - between(t, 0, 0.2, 4.7, 5.3); s.still = on;
     s.lean += 5 * on * sin(w); s.pivot += 8 * on * sin(w - 0.9); s.tilt += 8 * on * sin(w - 0.7); s.nod += 7 * on * cos(w - 0.7); s.yaw += 9 * on * sin(w - 1.2); s.bob -= 0.07 * on * abs(sin(w));
     s.eyeX += LOOK.eyeX * on * cos(t * 11); s.eyeZ += LOOK.eyeZ * on * sin(t * 11);
-    s.wagLeft = 9 * on * sin(t * 13); s.wagRight = 9 * on * sin(t * 11 + 1); s.yaw += 17 * shake * sin((t - 3.2) * 2 * PI * 2.6);
-    s.stars = between(t, 0.1, 0.4, 3.2, 3.45); s.face = t < 3.1 ? "surprised" : t < 3.95 ? "squeeze" : "laugh";
+    s.wagLeft = 9 * on * sin(t * 13); s.wagRight = 9 * on * sin(t * 11 + 1); shakeOff(s, t - 3.1); giggle(s, t, 4.6, 5.6);
+    s.stars = between(t, 0.1, 0.4, 3.2, 3.45); s.face = t < 3.1 ? "surprised" : t < 4.45 ? "squeeze" : "laugh";
   } };
   let poked = "left";
   acts.twirl = { time: 2.6, run(t, s) {  // winds up, spins once all the way round, and is pleased with himself
@@ -460,7 +509,7 @@ async function startRobot(canvas, options = {}) {
     const was = spin.angle, wind = between(t, 0, 0.32, 0.32, 0.6), over = between(t, 1.2, 1.45, 1.45, 1.85);
     spin.angle = mix(spin.from.angle, 360, soft((t - 0.3) / 1.1)) - 16 * wind + 7 * over;
     spin.speed = clamp((spin.angle - was) * 60, -SPIN.flick, SPIN.flick);
-    s.bob -= 0.12 * wind + 0.05 * over; s.lean += 2 * between(t, 0.3, 0.7, 1.0, 1.4);
+    s.bob -= 0.12 * wind + 0.05 * over; s.lean += 2 * between(t, 0.3, 0.7, 1.0, 1.4); giggle(s, t, 1.45, 2.4);
     s.face = t < 0.35 ? "smile" : t < 1.2 ? "surprised" : "laugh";
   } };
   const FACES = {  // the shape of the left eye, right eye and mouth
@@ -579,7 +628,7 @@ async function startRobot(canvas, options = {}) {
     if (!act && auto && clock > next) play(began ? choose() : stance.greet);
     if (clock > restUntil) { resting = resting === "drawn" ? "smile" : "drawn"; restUntil = clock + random([7, 14]); }  // his face at rest changes slowly
 
-    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, wagLeft: 0, wagRight: 0, stars: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, still: 0, arm: 0, face: null };
+    const s = { yaw: 0, nod: 0, tilt: 0, bob: 0, lean: 0, hop: 0, pivot: 0, wagLeft: 0, wagRight: 0, stars: 0, blink: 0, flash: 0, eyeX: 0, eyeZ: 0, follow: 1, meet: 0, still: 0, arm: 0, face: null };
     if (act) acts[act].run(clock - began, s);
     turnRound(dt); giddy();
     if (spin.held && !s.face) s.face = "smile";
@@ -593,18 +642,19 @@ async function startRobot(canvas, options = {}) {
       left[k] = changed && k in shownLast ? shownLast[k] - s[k] : (left[k] || 0) * exp(-dt / 0.13);
       s[k] += left[k]; shownLast[k] = s[k];
     }
+    const meet = clamp(s.meet, 0, 1) * max(0, facing), heed = s.follow * (1 - meet);   // meet: looks straight at the visitor, wherever the pointer is
     const alive = calm ? 0 : 1 - s.still, w = 2 * PI * clock / 4;
 
     // Where the visitor is, seen from his face: -1 to 1 each way
     const box = canvas.getBoundingClientRect(), unitPx = box.height / shown(), face = [0, -2, 8.4].map((v, i) => v - view.centre[i]);
     const dx = pointer.here ? pointer.x - (box.left + box.width / 2 + dot(face, right) * unitPx) : 0;
     const dy = pointer.here ? pointer.y - (box.top + box.height / 2 - dot(face, up) * unitPx) : 0;
-    const lookX = Math.tanh(dx / (3.2 * unitPx + innerWidth * 0.18)) * s.follow, lookY = Math.tanh(dy / (3.2 * unitPx + innerHeight * 0.18)) * s.follow;
+    const lookX = Math.tanh(dx / (3.2 * unitPx + innerWidth * 0.18)) * heed, lookY = Math.tanh(dy / (3.2 * unitPx + innerHeight * 0.18)) * heed;
 
     now.eyeX = catchUp(now.eyeX, clamp(lookX * facing - away * s.follow, -1, 1) * LOOK.eyeX + s.eyeX, EYES_FOLLOW, dt);
     now.eyeZ = catchUp(now.eyeZ, -lookY * LOOK.eyeZ + s.eyeZ, EYES_FOLLOW, dt);
     const turnWith = calm ? 0.35 : 1;
-    now.yaw = catchUp(now.yaw, (pointer.here ? mix(stance.home, stance.toVisitor, s.follow) : stance.home) + (lookX * LOOK.yaw * facing - 40 * away * s.follow) * turnWith, HEAD_FOLLOW, dt);
+    now.yaw = catchUp(now.yaw, mix(pointer.here ? mix(stance.home, stance.toVisitor, s.follow) : stance.home, stance.toVisitor, meet) + (lookX * LOOK.yaw * facing - 40 * away * s.follow) * turnWith, HEAD_FOLLOW, dt);
     now.nod = catchUp(now.nod, lookY * (lookY > 0 ? LOOK.down : LOOK.up) * turnWith, HEAD_FOLLOW, dt);
     now.tilt = catchUp(now.tilt, lookX * 4 * turnWith, HEAD_FOLLOW * 1.6, dt);
     const yaw = clamp(now.yaw + s.yaw, ...stance.yaw), nod = clamp(now.nod + s.nod + 1.2 * alive * sin(2 * w), ...stance.nod), tilt = clamp(now.tilt + s.tilt + 2.5 * alive * sin(w - 0.5), -stance.tilt, stance.tilt);
@@ -631,7 +681,8 @@ async function startRobot(canvas, options = {}) {
       lean = clamp((-b + Math.sqrt(max(0, b * b - 4 * a * c))) / (2 * a || 1), 0, 1);
     }
     at.Neck = chain(at.Torso, J.Neck, turn("z", yaw / 2), turn("y", tilt / 2 * lean), turn("x", nod / 2 * lean));
-    for (const side of ["left", "right"]) at[`Antenna ${side}`] = chain(at.Head, place(J[`Antenna ${side}`]), turn("y", clamp(swingY + s[side === "left" ? "wagLeft" : "wagRight"], -20, 20)), turn("x", swingX), turnOnly(J[`Antenna ${side}`]));
+    const splay = calm ? 0 : 5 * soft(abs(spin.speed) / 800);   // spun fast, the antennas fly outwards
+    for (const side of ["left", "right"]) at[`Antenna ${side}`] = chain(at.Head, place(J[`Antenna ${side}`]), turn("y", clamp(swingY + s[side === "left" ? "wagLeft" : "wagRight"] + (side === "left" ? splay : -splay), -20, 20)), turn("x", swingX), turnOnly(J[`Antenna ${side}`]));
     if (stance.phone) at.Phone = mul(at.Torso, stance.phone);
     const armLeft = leftArm(s.arm, dt), hoses = {};
     for (const [side, arm] of [["left", armLeft], ["right", stance.rest.right]]) {
@@ -644,7 +695,8 @@ async function startRobot(canvas, options = {}) {
 
     // Face
     if (clock > blinkAt + 0.3) blinkAt = clock + random(BLINK);
-    const wanted = FACES[s.face || resting], shut = between(clock - blinkAt, 0, 0.08, 0.12, 0.25);
+    if (clock < blinkAt && (s.face === "wink" || s.face === "aim")) blinkAt = max(blinkAt, clock + 0.3);   // a blink in the middle of a wink would shut both eyes
+    const wanted = FACES[s.face || resting], shut = max(between(clock - blinkAt, 0, 0.08, 0.12, 0.25), clamp(s.blink, 0, 1));
     const weight = (part, shape) => (now.face[part + shape] = catchUp(now.face[part + shape] || 0, shape && wanted[part] === shape ? 1 : 0, 0.055, dt));
     const eyes = [0, 1].map(i => {
       const shapes = { Happy: weight(i, "Happy"), Wide: weight(i, "Wide"), Shut: weight(i, "Shut") };
@@ -664,6 +716,13 @@ async function startRobot(canvas, options = {}) {
   }
 
   // ---------- drawing ----------
+  function shine(u, m) {              // slide the highlights to where the light now falls on his head
+    const axis = k => [m[k * 4], m[k * 4 + 1], m[k * 4 + 2]], x = axis(0), y = axis(1), z = axis(2), s = stance.shine;
+    let roll = Math.atan2(dot(x, up), dot(z, up)) - s.roll; roll = clamp(Math.atan2(sin(roll), cos(roll)), -SHINE.roll, SHINE.roll);
+    const across = dot(x, s.coin) / SHINE.slide, high = dot(z, s.coin) / SHINE.slide;
+    gl.uniform4f(u.uCoinShine, across * cos(roll) - high * sin(roll), across * sin(roll) + high * cos(roll), cos(roll), sin(roll));
+    gl.uniform3fv(u.uEarShine, s.ears.flatMap(l => [dot(l, x), dot(l, y), dot(l, z)]));
+  }
   function drawAll(prog, pose, onlyPhone = false) {
     for (const m of meshes) {
       if (m.joint === "Phone" ? !stance.phone || prog === shadow && !onlyPhone : onlyPhone) continue;  // its shadow has a map of its own
@@ -672,7 +731,7 @@ async function startRobot(canvas, options = {}) {
       if (collar && prog === shadow) continue;
       const hose = pose.hoses[m.name];
       gl.uniformMatrix4fv(prog.at.uModel, false, hose ? pose.at.Torso : m.name.startsWith("Eye") ? pose.at.Eyes : pose.at[m.joint]);
-      gl.uniform1i(prog.at.uHose, hose ? 1 : 0);
+      gl.uniform1i(prog.at.uHose, hose ? 1 : 0); if (prog.at.uShine) gl.uniform1i(prog.at.uShine, m.name === "Head" ? 1 : 0);
       if (prog.at.uCollar) { gl.uniform1i(prog.at.uCollar, collar); if (collar) gl.uniformMatrix4fv(prog.at.uToNeck, false, backwards(collar === 1 ? pose.at.Neck : pose.at.Robot)); }
       if (hose) { gl.uniform3fv(prog.at.uPath, hose.points); gl.uniform3fv(prog.at.uSide, hose.sides); }
       gl.bindVertexArray(m.array);
@@ -702,7 +761,7 @@ async function startRobot(canvas, options = {}) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowMap); gl.uniform1i(u.uShadow, 0);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, phoneMap); gl.uniform1i(u.uPhoneShadow, 2);
     gl.uniform1iv(u.uCoin, model.tones.map(t => /^(Coin|Symbol|Tongue)/.test(t.name) ? 1 : 0));
-    gl.uniform1i(u.uInk, 0); drawAll(figure, pose);
+    shine(u, pose.at.Head); gl.uniform1i(u.uInk, 0); drawAll(figure, pose);
     gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1i(u.uInk, 1); drawAll(figure, pose); gl.disable(gl.CULL_FACE);
 
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, smoothTarget); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, pictureTarget);
