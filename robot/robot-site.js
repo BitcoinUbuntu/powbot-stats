@@ -2,7 +2,8 @@
    Put data-robot on a box holding his still picture. Visitors who ask for less data or less motion, and old browsers,
    keep the still picture and download nothing more. A click on him takes a photo (only drawn), a drag turns him.
      data-robot-after="selector"   wait for that to appear first, so on a slow line he never holds up the page's own figures
-     data-robot-pause              adds a pause button right after the box; paused, he goes back to the pose of the still picture
+     data-robot-pause              adds a pause button right after the box; paused, he goes back to the pose of the still picture.
+                                   The choice is kept in this browser, for every page he is on, until play is pressed
      data-robot-follow             on a box round him that stays in view (position: sticky) inside a lane: he moves down the lane as the page is read */
 (() => {
   const box = document.querySelector("[data-robot]"), net = navigator.connection || {}, here = new URL(".", document.currentScript.src);
@@ -10,7 +11,10 @@
   if (typeof DecompressionStream === "undefined" || !window.WebGL2RenderingContext) return;
   const page = document.documentElement, effectsOff = () => page.classList.contains("fx-off");  // the dashboard's "Screen effects" switch
   const TRAIL = 70, FOOT = 84;   // pixels: the furthest he falls behind, and the space kept under him for the "Top" button
+  const KEY = "pb-robot";        // where "paused" is kept; storage can be blocked, and then the choice lasts for this page only
   let robot = null, button = null, begun = false, paused = false;
+  const recall = () => { if ("robotPause" in box.dataset) try { paused = localStorage.getItem(KEY) === "paused"; } catch { /* as he is */ } };
+  const keep = () => { try { if (paused) localStorage.setItem(KEY, "paused"); else localStorage.removeItem(KEY); } catch { /* not remembered */ } };
 
   const script = name => new Promise((done, failed) => {
     const s = document.createElement("script"); s.src = new URL(name, here); s.onload = done; s.onerror = failed; document.head.append(s);
@@ -30,7 +34,7 @@
   function addButton() {
     button = document.createElement("button"); button.type = "button"; button.className = "robot-pause"; button.hidden = true;
     button.innerHTML = '<svg viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor"/></svg>';
-    button.addEventListener("click", () => { paused = !paused; show(); });
+    button.addEventListener("click", () => { paused = !paused; keep(); show(); });
     box.after(button);
   }
   function show() {
@@ -75,6 +79,8 @@
     if (document.readyState === "complete") ready(); else addEventListener("load", () => setTimeout(ready, 200));
   }
   new MutationObserver(show).observe(page, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("pageshow", e => { if (e.persisted) { recall(); show(); } });   // the Back button can bring a page back as it was left, before the choice changed
+  recall();
   travel();
   begin();
 })();

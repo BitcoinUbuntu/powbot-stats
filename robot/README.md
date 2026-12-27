@@ -12,4 +12,5 @@ PoWBoT's mascot, live in 3D on the homepage and the About page. Plain WebGL 2, n
 for visitors who ask for less data or less motion, who have screen effects off, or whose browser
 can't draw him. If `robot.js` or the model changes, take the still again so the two match.
 
-He moves for more than 5 seconds, so he always has a pause button.
+He moves for more than 5 seconds, so he always has a pause button. The browser remembers a pause (`pb-robot` in
+localStorage) on both pages until play is pressed; he still loads, so play starts him at once.
