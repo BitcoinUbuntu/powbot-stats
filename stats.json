@@ -1,28 +1,119 @@
 {
   "totals": {
-    "all_payments": 1194,
+    "all_payments": 1218,
     "by_type": {
       "merchant": {
-        "count": 400
+        "count": 408
       },
       "project": {
-        "count": 400
+        "count": 408
       },
       "reviewer": {
-        "count": 394
+        "count": 402
       }
     }
   },
   "today": {
     "date": "2026-12-27",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 24,
+    "by_type": {
+      "merchant": {
+        "count": 8
+      },
+      "project": {
+        "count": 8
+      },
+      "reviewer": {
+        "count": 8
+      }
+    },
+    "approved": 8,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://primal.net/e/nevent1qqsthv2h6f5lvx492dypmvrfk28v8x8s6tv28r55lmzk3sfralarl3s04z0ex",
+        "project": "BitKwa 🇳🇬",
+        "merchant": "Mega Standard",
+        "platform": "Nostr",
+        "time": "18:44"
+      },
+      {
+        "url": "https://x.com/i/status/2137252287810519495",
+        "project": "BitKwa 🇳🇬",
+        "merchant": "Mega Standard",
+        "platform": "X",
+        "time": "18:44"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsppvxkvuc4rs0zjfvm4zv6su7n5mjdtque29d3u5p3x3t7xcynkvgepxdyw",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Yanusi",
+        "platform": "Nostr",
+        "time": "17:27"
+      },
+      {
+        "url": "https://x.com/i/status/2137171696050405518",
+        "project": "BTC Shule 🇧🇮",
+        "merchant": "Kwa Yanusi",
+        "platform": "X",
+        "time": "17:27"
+      },
+      {
+        "url": "https://x.com/i/status/2137201112113365265",
+        "project": "Bitcoin Chama 🇰🇪",
+        "merchant": "Mary Shop",
+        "platform": "X",
+        "time": "16:27"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqspk28x5dpa6v3mydtd0jg7urjkswj2uzfn27fd6p32xsyct0p4gycjtjx0l",
+        "project": "Bitcoin Chama 🇰🇪",
+        "merchant": "Mary Shop",
+        "platform": "Nostr",
+        "time": "16:27"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsdn54c02rqkv5y0n3hkd7v2d7qdmc0h44u6908r8xpepjrvq7k63gzaf3tk",
+        "project": "Bitcoin Chama 🇰🇪",
+        "merchant": "Flo Salon",
+        "platform": "Nostr",
+        "time": "10:40"
+      },
+      {
+        "url": "https://x.com/i/status/2137112765785391257",
+        "project": "Bitcoin Chama 🇰🇪",
+        "merchant": "Flo Salon",
+        "platform": "X",
+        "time": "10:40"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
+      {
+        "project": "BitKwa 🇳🇬"
+      },
+      {
+        "project": "BitKwa 🇳🇬"
+      },
+      {
+        "project": "BTC Shule 🇧🇮"
+      },
+      {
+        "project": "BTC Shule 🇧🇮"
+      },
+      {
+        "project": "Bitcoin Chama 🇰🇪"
+      },
+      {
+        "project": "Bitcoin Chama 🇰🇪"
+      },
+      {
+        "project": "Bitcoin Chama 🇰🇪"
+      },
+      {
+        "project": "Bitcoin Chama 🇰🇪"
+      },
       {
         "project": "BitKwa 🇳🇬"
       },
@@ -360,16 +451,16 @@
     },
     {
       "date": "2026-12-27",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 8,
+      "merchant_count": 8,
+      "reviewer_count": 8,
+      "approved": 8,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 394,
-    "approved": 394,
+    "total_reviewed": 402,
+    "approved": 402,
     "rejected": 0
   },
   "top_projects": [
@@ -531,8 +622,18 @@
     },
     {
       "name": "BitKwa 🇳🇬",
-      "count": 28,
+      "count": 30,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsthv2h6f5lvx492dypmvrfk28v8x8s6tv28r55lmzk3sfralarl3s04z0ex",
+          "date": "2026-12-27",
+          "merchant": "Mega Standard"
+        },
+        {
+          "url": "https://x.com/i/status/2137252287810519495",
+          "date": "2026-12-27",
+          "merchant": "Mega Standard"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsrtvfd0ptldamnn2772m80zgnjdq03tmz9pan5504hut36dzygdpsxxk9s2",
           "date": "2026-12-26",
@@ -672,6 +773,293 @@
           "url": "https://x.com/i/status/2126747872117100772",
           "date": "2026-11-28",
           "merchant": "Space Cutz"
+        }
+      ]
+    },
+    {
+      "name": "Bitcoin Chama 🇰🇪",
+      "count": 28,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2137201112113365265",
+          "date": "2026-12-27",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspk28x5dpa6v3mydtd0jg7urjkswj2uzfn27fd6p32xsyct0p4gycjtjx0l",
+          "date": "2026-12-27",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsdn54c02rqkv5y0n3hkd7v2d7qdmc0h44u6908r8xpepjrvq7k63gzaf3tk",
+          "date": "2026-12-27",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://x.com/i/status/2137112765785391257",
+          "date": "2026-12-27",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsycldple5406zp9mn36tjjkfqalkn705cnvcuyetq4eak0pumfl7cn9766f",
+          "date": "2026-12-26",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://x.com/i/status/2136654468733165898",
+          "date": "2026-12-26",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://x.com/i/status/2134701883323531362",
+          "date": "2026-12-20",
+          "merchant": "Orero shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgaz2u7xdemyg40c5fs6n9nqe23p0vuft75qyr0ctz93e3dzrt2mq6uc2pt",
+          "date": "2026-12-20",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2134482150292328458",
+          "date": "2026-12-20",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2134480545929122162",
+          "date": "2026-12-20",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsv2gzqxq8svw72zamrgwdth2zt2uprpfdu3w8ajengx65gafnqj6s0hy003",
+          "date": "2026-12-20",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8wr47a8cdudrz89zgn8jx56w7x57lef6nyjt3rev5gtvs32a9w6g9j2kn9",
+          "date": "2026-12-20",
+          "merchant": "Orero shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsduv64c2mzh5p6h5y5ccuevjutfkmx2w5mwn2alge6f8pff0ymc5qyvk7du",
+          "date": "2026-12-14",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://x.com/i/status/2132192596369743930",
+          "date": "2026-12-14",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs95vyqktla39m2kyj7qre6uyvw7rl0alwd7lqwjsfgwerkysarpts7jws3f",
+          "date": "2026-12-12",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2131675368792772947",
+          "date": "2026-12-12",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2131617198741364890",
+          "date": "2026-12-12",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsyl2d8vsqvyl0cvwaq278xgl66zjcp9zaqpxxdgx38a9eamwmeyjqsey406",
+          "date": "2026-12-12",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgzurzjc5n8l7gdytxpkzx8dvhxujghdlga4axmhcrh7zueeglmdg4hf20r",
+          "date": "2026-12-07",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://x.com/i/status/2129642769904001257",
+          "date": "2026-12-07",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstmrp0kkugu6vwgmws0dzumrd0pv5sdltlthld3rw0072kzm7vu9s8uw6e3",
+          "date": "2026-12-07",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://x.com/i/status/2129628826275557489",
+          "date": "2026-12-07",
+          "merchant": "Flo Salon"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstu05e8jxrlpgl64kd3zvs4r07e448rywf86wz4wzg0xkxulwe5rg3g5pp3",
+          "date": "2026-12-06",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2129472156970930608",
+          "date": "2026-12-06",
+          "merchant": "Mary Shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0869ys34fzlzyqh85y46548ar8s3vdnycxknanuq3sc4wk5uw6ec58f7xl",
+          "date": "2026-11-29",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://x.com/i/status/2127043475723927950",
+          "date": "2026-11-29",
+          "merchant": "Dama shop"
+        },
+        {
+          "url": "https://x.com/i/status/2126938648209707306",
+          "date": "2026-11-29",
+          "merchant": "Orero shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs27vrtntcz0wmy56dlu332c5xmhu27pafwp9wlqgzawyyqgz7eskgr5pea0",
+          "date": "2026-11-29",
+          "merchant": "Orero shop"
+        }
+      ]
+    },
+    {
+      "name": "BTC Shule 🇧🇮",
+      "count": 27,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsppvxkvuc4rs0zjfvm4zv6su7n5mjdtque29d3u5p3x3t7xcynkvgepxdyw",
+          "date": "2026-12-27",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2137171696050405518",
+          "date": "2026-12-27",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0t47cyt65t0h738syz0qv4zn9xgu8e8vpv5gq67neh2r4yltm49g3hrfpa",
+          "date": "2026-12-24",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2135810699146535208",
+          "date": "2026-12-24",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsykdlzwaxtptmrd68la636kxrup7r4535uz3uyec3yu3y84hhx3vsx93qj7",
+          "date": "2026-12-22",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2135085778757673205",
+          "date": "2026-12-22",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxca6gmcrhh7gc9pc9w9c7n2n0cswap5e6x6dx7u5l0pp55l84jkqccn3se",
+          "date": "2026-12-19",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2134008782544044238",
+          "date": "2026-12-19",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2133279422610579633",
+          "date": "2026-12-17",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgdmvhjq3m09czgy395h0uwre0zdkkymn9q755cwhx2a6shawuhnqpmr6qd",
+          "date": "2026-12-17",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2132553885604888768",
+          "date": "2026-12-15",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
+          "date": "2026-12-15",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxw92rgdgpkht2get4reh48p5aw3aual7vnmgsv3vwq6n0k59cxvg8fn62f",
+          "date": "2026-12-12",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2131765238261551594",
+          "date": "2026-12-12",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
+          "date": "2026-12-10",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2130740155401351673",
+          "date": "2026-12-10",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2130001310309048670",
+          "date": "2026-12-07",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
+          "date": "2026-12-07",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://x.com/i/status/2128856603697062221",
+          "date": "2026-12-05",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2128189019091870099",
+          "date": "2026-12-03",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2127472644517994794",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
+          "date": "2026-11-30",
+          "merchant": "Kwa Yanusi"
+        },
+        {
+          "url": "https://x.com/i/status/2126370597487653262",
+          "date": "2026-11-28",
+          "merchant": "Kwa Jiyeve"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
+        },
+        {
+          "url": "https://x.com/i/status/2124967986490413496",
+          "date": "2026-11-24",
+          "merchant": "Kwa Innocent"
         }
       ]
     },
@@ -1084,137 +1472,6 @@
       ]
     },
     {
-      "name": "BTC Shule 🇧🇮",
-      "count": 25,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs0t47cyt65t0h738syz0qv4zn9xgu8e8vpv5gq67neh2r4yltm49g3hrfpa",
-          "date": "2026-12-24",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2135810699146535208",
-          "date": "2026-12-24",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsykdlzwaxtptmrd68la636kxrup7r4535uz3uyec3yu3y84hhx3vsx93qj7",
-          "date": "2026-12-22",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2135085778757673205",
-          "date": "2026-12-22",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsxca6gmcrhh7gc9pc9w9c7n2n0cswap5e6x6dx7u5l0pp55l84jkqccn3se",
-          "date": "2026-12-19",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2134008782544044238",
-          "date": "2026-12-19",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2133279422610579633",
-          "date": "2026-12-17",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgdmvhjq3m09czgy395h0uwre0zdkkymn9q755cwhx2a6shawuhnqpmr6qd",
-          "date": "2026-12-17",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2132553885604888768",
-          "date": "2026-12-15",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
-          "date": "2026-12-15",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsxw92rgdgpkht2get4reh48p5aw3aual7vnmgsv3vwq6n0k59cxvg8fn62f",
-          "date": "2026-12-12",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2131765238261551594",
-          "date": "2026-12-12",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
-          "date": "2026-12-10",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2130740155401351673",
-          "date": "2026-12-10",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2130001310309048670",
-          "date": "2026-12-07",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8es0hp86t6kcqg6jdm9w9h3u02n0hhqzrpmkwcg3r7s774mm3tccjd0t54",
-          "date": "2026-12-07",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqst9wg0lqu0ecasfrd9w7rrcelw2pl7fw7tl7mhvhpxkqxe32a9nus8vxc7l",
-          "date": "2026-12-05",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://x.com/i/status/2128856603697062221",
-          "date": "2026-12-05",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqa5ud9uw5cr3gj5yxw832tynsv7uf43nefnxxkud7t0xw76y5kdg7qxgvm",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2128189019091870099",
-          "date": "2026-12-03",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2127472644517994794",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
-          "date": "2026-11-30",
-          "merchant": "Kwa Yanusi"
-        },
-        {
-          "url": "https://x.com/i/status/2126370597487653262",
-          "date": "2026-11-28",
-          "merchant": "Kwa Jiyeve"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstyjqh84cns5fhmz4h3swp6da6utv7wf2c99nayszevzm4pa0arhgxgafn7",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
-        },
-        {
-          "url": "https://x.com/i/status/2124967986490413496",
-          "date": "2026-11-24",
-          "merchant": "Kwa Innocent"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin Victoria Falls 🇿🇲",
       "count": 24,
       "posts": [
@@ -1463,132 +1720,6 @@
           "url": "https://x.com/i/status/2126645928794751149",
           "date": "2026-11-28",
           "merchant": "Paulo Take Away"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin Chama 🇰🇪",
-      "count": 24,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsycldple5406zp9mn36tjjkfqalkn705cnvcuyetq4eak0pumfl7cn9766f",
-          "date": "2026-12-26",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://x.com/i/status/2136654468733165898",
-          "date": "2026-12-26",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://x.com/i/status/2134701883323531362",
-          "date": "2026-12-20",
-          "merchant": "Orero shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgaz2u7xdemyg40c5fs6n9nqe23p0vuft75qyr0ctz93e3dzrt2mq6uc2pt",
-          "date": "2026-12-20",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2134482150292328458",
-          "date": "2026-12-20",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2134480545929122162",
-          "date": "2026-12-20",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsv2gzqxq8svw72zamrgwdth2zt2uprpfdu3w8ajengx65gafnqj6s0hy003",
-          "date": "2026-12-20",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8wr47a8cdudrz89zgn8jx56w7x57lef6nyjt3rev5gtvs32a9w6g9j2kn9",
-          "date": "2026-12-20",
-          "merchant": "Orero shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsduv64c2mzh5p6h5y5ccuevjutfkmx2w5mwn2alge6f8pff0ymc5qyvk7du",
-          "date": "2026-12-14",
-          "merchant": "Flo Salon"
-        },
-        {
-          "url": "https://x.com/i/status/2132192596369743930",
-          "date": "2026-12-14",
-          "merchant": "Flo Salon"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs95vyqktla39m2kyj7qre6uyvw7rl0alwd7lqwjsfgwerkysarpts7jws3f",
-          "date": "2026-12-12",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2131675368792772947",
-          "date": "2026-12-12",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2131617198741364890",
-          "date": "2026-12-12",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsyl2d8vsqvyl0cvwaq278xgl66zjcp9zaqpxxdgx38a9eamwmeyjqsey406",
-          "date": "2026-12-12",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgzurzjc5n8l7gdytxpkzx8dvhxujghdlga4axmhcrh7zueeglmdg4hf20r",
-          "date": "2026-12-07",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://x.com/i/status/2129642769904001257",
-          "date": "2026-12-07",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstmrp0kkugu6vwgmws0dzumrd0pv5sdltlthld3rw0072kzm7vu9s8uw6e3",
-          "date": "2026-12-07",
-          "merchant": "Flo Salon"
-        },
-        {
-          "url": "https://x.com/i/status/2129628826275557489",
-          "date": "2026-12-07",
-          "merchant": "Flo Salon"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstu05e8jxrlpgl64kd3zvs4r07e448rywf86wz4wzg0xkxulwe5rg3g5pp3",
-          "date": "2026-12-06",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2129472156970930608",
-          "date": "2026-12-06",
-          "merchant": "Mary Shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs0869ys34fzlzyqh85y46548ar8s3vdnycxknanuq3sc4wk5uw6ec58f7xl",
-          "date": "2026-11-29",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://x.com/i/status/2127043475723927950",
-          "date": "2026-11-29",
-          "merchant": "Dama shop"
-        },
-        {
-          "url": "https://x.com/i/status/2126938648209707306",
-          "date": "2026-11-29",
-          "merchant": "Orero shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs27vrtntcz0wmy56dlu332c5xmhu27pafwp9wlqgzawyyqgz7eskgr5pea0",
-          "date": "2026-11-29",
-          "merchant": "Orero shop"
         }
       ]
     },
@@ -3103,6 +3234,98 @@
       ]
     },
     {
+      "name": "Mary Shop",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2137201112113365265",
+          "date": "2026-12-27",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspk28x5dpa6v3mydtd0jg7urjkswj2uzfn27fd6p32xsyct0p4gycjtjx0l",
+          "date": "2026-12-27",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgaz2u7xdemyg40c5fs6n9nqe23p0vuft75qyr0ctz93e3dzrt2mq6uc2pt",
+          "date": "2026-12-20",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2134482150292328458",
+          "date": "2026-12-20",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs95vyqktla39m2kyj7qre6uyvw7rl0alwd7lqwjsfgwerkysarpts7jws3f",
+          "date": "2026-12-12",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2131675368792772947",
+          "date": "2026-12-12",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstu05e8jxrlpgl64kd3zvs4r07e448rywf86wz4wzg0xkxulwe5rg3g5pp3",
+          "date": "2026-12-06",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2129472156970930608",
+          "date": "2026-12-06",
+          "project": "Bitcoin Chama 🇰🇪"
+        }
+      ]
+    },
+    {
+      "name": "Kwa Yanusi",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsppvxkvuc4rs0zjfvm4zv6su7n5mjdtque29d3u5p3x3t7xcynkvgepxdyw",
+          "date": "2026-12-27",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2137171696050405518",
+          "date": "2026-12-27",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2132553885604888768",
+          "date": "2026-12-15",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
+          "date": "2026-12-15",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
+          "date": "2026-12-10",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2130740155401351673",
+          "date": "2026-12-10",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://x.com/i/status/2127472644517994794",
+          "date": "2026-11-30",
+          "project": "BTC Shule 🇧🇮"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
+          "date": "2026-11-30",
+          "project": "BTC Shule 🇧🇮"
+        }
+      ]
+    },
+    {
       "name": "Alvin Game House",
       "count": 7,
       "posts": [
@@ -3221,42 +3444,6 @@
       ]
     },
     {
-      "name": "Kwa Yanusi",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2132553885604888768",
-          "date": "2026-12-15",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsy3wjghyaz6d53vftnn8t677xy7clvqnd0yt89l9ugec6yczclpfcyw9dms",
-          "date": "2026-12-15",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsr3s8utq79x7ugnt4h9gsklgmnzwrmjvnr5lsrcenhctpwqy980nsayq9zt",
-          "date": "2026-12-10",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://x.com/i/status/2130740155401351673",
-          "date": "2026-12-10",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://x.com/i/status/2127472644517994794",
-          "date": "2026-11-30",
-          "project": "BTC Shule 🇧🇮"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqswd50k94ufnfa5lg0t9dz0vm04dvaxvwzawzew9uwgr97tfd759xq86h2rv",
-          "date": "2026-11-30",
-          "project": "BTC Shule 🇧🇮"
-        }
-      ]
-    },
-    {
       "name": "Grandsmatt",
       "count": 6,
       "posts": [
@@ -3325,42 +3512,6 @@
           "url": "https://x.com/i/status/2125277882997944480",
           "date": "2026-11-24",
           "project": "Bitcoin Sisonke 🇿🇦"
-        }
-      ]
-    },
-    {
-      "name": "Mary Shop",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsgaz2u7xdemyg40c5fs6n9nqe23p0vuft75qyr0ctz93e3dzrt2mq6uc2pt",
-          "date": "2026-12-20",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2134482150292328458",
-          "date": "2026-12-20",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs95vyqktla39m2kyj7qre6uyvw7rl0alwd7lqwjsfgwerkysarpts7jws3f",
-          "date": "2026-12-12",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2131675368792772947",
-          "date": "2026-12-12",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstu05e8jxrlpgl64kd3zvs4r07e448rywf86wz4wzg0xkxulwe5rg3g5pp3",
-          "date": "2026-12-06",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2129472156970930608",
-          "date": "2026-12-06",
-          "project": "Bitcoin Chama 🇰🇪"
         }
       ]
     },
@@ -3653,6 +3804,78 @@
       ]
     },
     {
+      "name": "Flo Salon",
+      "count": 6,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsdn54c02rqkv5y0n3hkd7v2d7qdmc0h44u6908r8xpepjrvq7k63gzaf3tk",
+          "date": "2026-12-27",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2137112765785391257",
+          "date": "2026-12-27",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsduv64c2mzh5p6h5y5ccuevjutfkmx2w5mwn2alge6f8pff0ymc5qyvk7du",
+          "date": "2026-12-14",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2132192596369743930",
+          "date": "2026-12-14",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstmrp0kkugu6vwgmws0dzumrd0pv5sdltlthld3rw0072kzm7vu9s8uw6e3",
+          "date": "2026-12-07",
+          "project": "Bitcoin Chama 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2129628826275557489",
+          "date": "2026-12-07",
+          "project": "Bitcoin Chama 🇰🇪"
+        }
+      ]
+    },
+    {
+      "name": "Mega Standard",
+      "count": 6,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsthv2h6f5lvx492dypmvrfk28v8x8s6tv28r55lmzk3sfralarl3s04z0ex",
+          "date": "2026-12-27",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2137252287810519495",
+          "date": "2026-12-27",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx4zjj68kk85x0e8cyxuscu3e4tl5lvp6rlr5gal260j7xzrkt7ggu5laat",
+          "date": "2026-12-12",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2131827927390261650",
+          "date": "2026-12-12",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs9wavhffc4tf5s5350vxs0epcrcvcn4wk93m4ldqgr63my22cv63qr25zta",
+          "date": "2026-12-06",
+          "project": "BitKwa 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2129545430514147782",
+          "date": "2026-12-06",
+          "project": "BitKwa 🇳🇬"
+        }
+      ]
+    },
+    {
       "name": "De Rust TennisKlub",
       "count": 5,
       "posts": [
@@ -3918,32 +4141,6 @@
       ]
     },
     {
-      "name": "Mega Standard",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsx4zjj68kk85x0e8cyxuscu3e4tl5lvp6rlr5gal260j7xzrkt7ggu5laat",
-          "date": "2026-12-12",
-          "project": "BitKwa 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2131827927390261650",
-          "date": "2026-12-12",
-          "project": "BitKwa 🇳🇬"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs9wavhffc4tf5s5350vxs0epcrcvcn4wk93m4ldqgr63my22cv63qr25zta",
-          "date": "2026-12-06",
-          "project": "BitKwa 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2129545430514147782",
-          "date": "2026-12-06",
-          "project": "BitKwa 🇳🇬"
-        }
-      ]
-    },
-    {
       "name": "Mercearia Abençoada",
       "count": 4,
       "posts": [
@@ -3966,32 +4163,6 @@
           "url": "https://x.com/i/status/2127060935609094374",
           "date": "2026-11-29",
           "project": "Bitcoin Dombo 🇲🇿"
-        }
-      ]
-    },
-    {
-      "name": "Flo Salon",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsduv64c2mzh5p6h5y5ccuevjutfkmx2w5mwn2alge6f8pff0ymc5qyvk7du",
-          "date": "2026-12-14",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2132192596369743930",
-          "date": "2026-12-14",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstmrp0kkugu6vwgmws0dzumrd0pv5sdltlthld3rw0072kzm7vu9s8uw6e3",
-          "date": "2026-12-07",
-          "project": "Bitcoin Chama 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2129628826275557489",
-          "date": "2026-12-07",
-          "project": "Bitcoin Chama 🇰🇪"
         }
       ]
     },
@@ -5158,11 +5329,11 @@
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 1153
+      "count": 1175
     },
     {
       "domain": "rurbit.com",
-      "count": 25
+      "count": 27
     },
     {
       "domain": "8333.mobi",
@@ -5213,13 +5384,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 600
+      "count": 612
     },
     {
       "platform": "Nostr",
-      "count": 594
+      "count": 606
     }
   ],
-  "generated_at": "2026-12-27T07:05:01.111757+00:00",
+  "generated_at": "2026-12-27T19:05:01.360397+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
