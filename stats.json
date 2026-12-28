@@ -1,29 +1,130 @@
 {
   "totals": {
-    "all_payments": 1230,
+    "all_payments": 1257,
     "by_type": {
       "merchant": {
-        "count": 412
+        "count": 421
       },
       "project": {
-        "count": 412
+        "count": 421
       },
       "reviewer": {
-        "count": 406
+        "count": 415
       }
     }
   },
   "today": {
     "date": "2026-12-28",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 27,
+    "by_type": {
+      "merchant": {
+        "count": 9
+      },
+      "project": {
+        "count": 9
+      },
+      "reviewer": {
+        "count": 9
+      }
+    },
+    "approved": 9,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://primal.net/e/nevent1qqsr05amvzjn3m8rs58ts6jk79s4gaqcs5622h2lachgz4u2gjznqfs3wkf7n",
+        "project": "EcoBitz 🇰🇪",
+        "merchant": "Mithini Shop - Mitaboni",
+        "platform": "Nostr",
+        "time": "07:24"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsvrp4jkdmtysrpggdkjw8620nwcvwn9ewje4ha03mkcd5frvly79cpr3y9a",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "Liberty trading point",
+        "platform": "Nostr",
+        "time": "07:10"
+      },
+      {
+        "url": "https://x.com/i/status/2137309433969467875",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "Liberty trading point",
+        "platform": "X",
+        "time": "07:10"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsy6yx02maqen6j4u9l0zj7jzjlx7gcdfuzwesxfhlnhjp0jmvk0gqk56lpn",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "First Sping Enterprise",
+        "platform": "Nostr",
+        "time": "07:09"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs2y0h3h873qyvqlrvxj5j6neydu9uys329hha0skp55d5ajluu9hc834dv2",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "Phillard Shop",
+        "platform": "Nostr",
+        "time": "07:08"
+      },
+      {
+        "url": "https://x.com/i/status/2137307254713970914",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "First Sping Enterprise",
+        "platform": "X",
+        "time": "07:08"
+      },
+      {
+        "url": "https://x.com/i/status/2137305046408900746",
+        "project": "BitJR Academy 🇿🇲",
+        "merchant": "Phillard Shop",
+        "platform": "X",
+        "time": "07:07"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsdpnhsh63kmchd5fe9jau4az47mlegq8h9jmh8ky0lrs9rjswn0hs5ty8qn",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Antitor Provision Store",
+        "platform": "Nostr",
+        "time": "07:06"
+      },
+      {
+        "url": "https://x.com/i/status/2137273169417208255",
+        "project": "Bitcoin Dua 🇬🇭",
+        "merchant": "Antitor Provision Store",
+        "platform": "X",
+        "time": "07:06"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
+        "project": "EcoBitz 🇰🇪"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "BitJR Academy 🇿🇲"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
+        "project": "Bitcoin Dua 🇬🇭"
+      },
+      {
         "project": "Bitcoin Aves 🇬🇭"
       },
       {
@@ -34,30 +135,6 @@
       },
       {
         "project": "Bitcoin Sisonke 🇿🇦"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BitKwa 🇳🇬"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "BTC Shule 🇧🇮"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
-      },
-      {
-        "project": "Bitcoin Chama 🇰🇪"
       }
     ]
   },
@@ -344,16 +421,16 @@
     },
     {
       "date": "2026-12-28",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 9,
+      "merchant_count": 9,
+      "reviewer_count": 9,
+      "approved": 9,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 406,
-    "approved": 406,
+    "total_reviewed": 415,
+    "approved": 415,
     "rejected": 0
   },
   "top_projects": [
@@ -1385,6 +1462,142 @@
       ]
     },
     {
+      "name": "Bitcoin Dua 🇬🇭",
+      "count": 26,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsdpnhsh63kmchd5fe9jau4az47mlegq8h9jmh8ky0lrs9rjswn0hs5ty8qn",
+          "date": "2026-12-28",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://x.com/i/status/2137273169417208255",
+          "date": "2026-12-28",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8lg07tw7upjqcgyu07n938kwap8vq96xt0e9l8uwhsw2060v4g7gm0qldx",
+          "date": "2026-12-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2136740073127240045",
+          "date": "2026-12-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsp9nxzsmt7h8y5j42cn39hj0qnhe4cu76gt3gtacddyysmd7f0kqqulj9kl",
+          "date": "2026-12-24",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2135873370004578739",
+          "date": "2026-12-24",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsfuv6rgrlptfh04rhejy6fa6w95w5xpthm2sz3a8nuwj8e3w6hq9cd6s73u",
+          "date": "2026-12-20",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2134568121709027756",
+          "date": "2026-12-20",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
+          "date": "2026-12-19",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2134057580406477133",
+          "date": "2026-12-19",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2132225723674845495",
+          "date": "2026-12-14",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
+          "date": "2026-12-14",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsflfewaap60xs3wa9nvtqjnfvjldpgehfkaqkf5r5662s6ek26u8gpfuga5",
+          "date": "2026-12-10",
+          "merchant": "Mawulorm Special Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2130928249953726628",
+          "date": "2026-12-10",
+          "merchant": "Mawulorm Special Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz327ng095ezmwk975ml85uwg9vx78zl44cuepe4yhmcp4ja5rejsd7wxfp",
+          "date": "2026-12-06",
+          "merchant": "Mawulorm Special Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2129521867207643152",
+          "date": "2026-12-06",
+          "merchant": "Mawulorm Special Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2128006231302234181",
+          "date": "2026-12-02",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://x.com/i/status/2127856627193704753",
+          "date": "2026-12-01",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://x.com/i/status/2126935684275405106",
+          "date": "2026-11-29",
+          "merchant": "Leni Boutique"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125858229196341279",
+          "date": "2026-11-26",
+          "merchant": "Preso's Food and Drinks"
+        },
+        {
+          "url": "https://x.com/i/status/2125686834256896452",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
+          "date": "2026-11-25",
+          "merchant": "Antitor Provision Store"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Victoria Falls 🇿🇲",
       "count": 24,
       "posts": [
@@ -1637,132 +1850,6 @@
       ]
     },
     {
-      "name": "Bitcoin Dua 🇬🇭",
-      "count": 24,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqs8lg07tw7upjqcgyu07n938kwap8vq96xt0e9l8uwhsw2060v4g7gm0qldx",
-          "date": "2026-12-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2136740073127240045",
-          "date": "2026-12-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsp9nxzsmt7h8y5j42cn39hj0qnhe4cu76gt3gtacddyysmd7f0kqqulj9kl",
-          "date": "2026-12-24",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2135873370004578739",
-          "date": "2026-12-24",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsfuv6rgrlptfh04rhejy6fa6w95w5xpthm2sz3a8nuwj8e3w6hq9cd6s73u",
-          "date": "2026-12-20",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2134568121709027756",
-          "date": "2026-12-20",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsxag5uswg5gq7y0678srj3atzdd9e54ew50h4dh93n0xqeav9ufug36d9hc",
-          "date": "2026-12-19",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2134057580406477133",
-          "date": "2026-12-19",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2132225723674845495",
-          "date": "2026-12-14",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
-          "date": "2026-12-14",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsflfewaap60xs3wa9nvtqjnfvjldpgehfkaqkf5r5662s6ek26u8gpfuga5",
-          "date": "2026-12-10",
-          "merchant": "Mawulorm Special Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2130928249953726628",
-          "date": "2026-12-10",
-          "merchant": "Mawulorm Special Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz327ng095ezmwk975ml85uwg9vx78zl44cuepe4yhmcp4ja5rejsd7wxfp",
-          "date": "2026-12-06",
-          "merchant": "Mawulorm Special Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2129521867207643152",
-          "date": "2026-12-06",
-          "merchant": "Mawulorm Special Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspwk6t57vda56uzd9adyvxwnwe0p6k3rhlwnj9t08dvyfk3jkajxgtmfn8z",
-          "date": "2026-12-02",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2128006231302234181",
-          "date": "2026-12-02",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
-          "date": "2026-12-01",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://x.com/i/status/2127856627193704753",
-          "date": "2026-12-01",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsw2xqsprc7h992ecfjlt2jr79fmfz74lzweeajq304xst6z25uuugmfhnnw",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://x.com/i/status/2126935684275405106",
-          "date": "2026-11-29",
-          "merchant": "Leni Boutique"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz6qcktcpzealqp3ju9pxk4hmvl4wyg6u72td5tvjgylqrsyckt5gwfgtpj",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125858229196341279",
-          "date": "2026-11-26",
-          "merchant": "Preso's Food and Drinks"
-        },
-        {
-          "url": "https://x.com/i/status/2125686834256896452",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
-          "date": "2026-11-25",
-          "merchant": "Antitor Provision Store"
-        }
-      ]
-    },
-    {
       "name": "Bitcoin Ekiti 🇳🇬",
       "count": 19,
       "posts": [
@@ -1864,9 +1951,110 @@
       ]
     },
     {
-      "name": "EcoBitz 🇰🇪",
-      "count": 16,
+      "name": "BitJR Academy 🇿🇲",
+      "count": 18,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsvrp4jkdmtysrpggdkjw8620nwcvwn9ewje4ha03mkcd5frvly79cpr3y9a",
+          "date": "2026-12-28",
+          "merchant": "Liberty trading point"
+        },
+        {
+          "url": "https://x.com/i/status/2137309433969467875",
+          "date": "2026-12-28",
+          "merchant": "Liberty trading point"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsy6yx02maqen6j4u9l0zj7jzjlx7gcdfuzwesxfhlnhjp0jmvk0gqk56lpn",
+          "date": "2026-12-28",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2y0h3h873qyvqlrvxj5j6neydu9uys329hha0skp55d5ajluu9hc834dv2",
+          "date": "2026-12-28",
+          "merchant": "Phillard Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2137307254713970914",
+          "date": "2026-12-28",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2137305046408900746",
+          "date": "2026-12-28",
+          "merchant": "Phillard Shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsv2cmzdmycee3tk4pl8jytcjrnwd7dhvcqztrds7tn082f3lak5qch99fym",
+          "date": "2026-12-20",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsfalck05qdqe38vzkykarkspe7egj5na9kzpz8sr670fz8dr06grsp4kx09",
+          "date": "2026-12-20",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszkkn46dy6vvp6pjwnrjwnxyzyt5aqjman6lyh72rnuacatj5mcsg2x3vlf",
+          "date": "2026-12-20",
+          "merchant": "Liberty trading point"
+        },
+        {
+          "url": "https://x.com/i/status/2134757102048665949",
+          "date": "2026-12-20",
+          "merchant": "IT Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2134754940002402357",
+          "date": "2026-12-20",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2134750980625568190",
+          "date": "2026-12-20",
+          "merchant": "Liberty trading point"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsyxn5tjtc7y906whvpsa7vcp2hrahdyqnrx2w40c3q35aq3cj5d5sk2cj62",
+          "date": "2026-12-14",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszterjxjlsrgfvdut3a3d6at0wg8ag3kj902kl5anppfuvdd75ajc3722v8",
+          "date": "2026-12-14",
+          "merchant": "Cafe Au Lait"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqm3saj9un64ux79cztx8ttxjsgzvfe8zupt85dn8x2tu7uymdd6gaxgydp",
+          "date": "2026-12-14",
+          "merchant": "Liberty trading point"
+        },
+        {
+          "url": "https://x.com/i/status/2132222315555688925",
+          "date": "2026-12-14",
+          "merchant": "First Sping Enterprise"
+        },
+        {
+          "url": "https://x.com/i/status/2132219603698807187",
+          "date": "2026-12-14",
+          "merchant": "Cafe Au Lait"
+        },
+        {
+          "url": "https://x.com/i/status/2132217727129710701",
+          "date": "2026-12-14",
+          "merchant": "Liberty trading point"
+        }
+      ]
+    },
+    {
+      "name": "EcoBitz 🇰🇪",
+      "count": 17,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsr05amvzjn3m8rs58ts6jk79s4gaqcs5622h2lachgz4u2gjznqfs3wkf7n",
+          "date": "2026-12-28",
+          "merchant": "Mithini Shop - Mitaboni"
+        },
         {
           "url": "https://x.com/i/status/2135661633384992789",
           "date": "2026-12-23",
@@ -2184,72 +2372,6 @@
           "url": "https://x.com/i/status/2124830811086258247",
           "date": "2026-11-23",
           "merchant": "Emmy Store"
-        }
-      ]
-    },
-    {
-      "name": "BitJR Academy 🇿🇲",
-      "count": 12,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsv2cmzdmycee3tk4pl8jytcjrnwd7dhvcqztrds7tn082f3lak5qch99fym",
-          "date": "2026-12-20",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsfalck05qdqe38vzkykarkspe7egj5na9kzpz8sr670fz8dr06grsp4kx09",
-          "date": "2026-12-20",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqszkkn46dy6vvp6pjwnrjwnxyzyt5aqjman6lyh72rnuacatj5mcsg2x3vlf",
-          "date": "2026-12-20",
-          "merchant": "Liberty trading point"
-        },
-        {
-          "url": "https://x.com/i/status/2134757102048665949",
-          "date": "2026-12-20",
-          "merchant": "IT Enterprise"
-        },
-        {
-          "url": "https://x.com/i/status/2134754940002402357",
-          "date": "2026-12-20",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://x.com/i/status/2134750980625568190",
-          "date": "2026-12-20",
-          "merchant": "Liberty trading point"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsyxn5tjtc7y906whvpsa7vcp2hrahdyqnrx2w40c3q35aq3cj5d5sk2cj62",
-          "date": "2026-12-14",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqszterjxjlsrgfvdut3a3d6at0wg8ag3kj902kl5anppfuvdd75ajc3722v8",
-          "date": "2026-12-14",
-          "merchant": "Cafe Au Lait"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqm3saj9un64ux79cztx8ttxjsgzvfe8zupt85dn8x2tu7uymdd6gaxgydp",
-          "date": "2026-12-14",
-          "merchant": "Liberty trading point"
-        },
-        {
-          "url": "https://x.com/i/status/2132222315555688925",
-          "date": "2026-12-14",
-          "merchant": "First Sping Enterprise"
-        },
-        {
-          "url": "https://x.com/i/status/2132219603698807187",
-          "date": "2026-12-14",
-          "merchant": "Cafe Au Lait"
-        },
-        {
-          "url": "https://x.com/i/status/2132217727129710701",
-          "date": "2026-12-14",
-          "merchant": "Liberty trading point"
         }
       ]
     },
@@ -3249,6 +3371,144 @@
       ]
     },
     {
+      "name": "Antitor Provision Store",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsdpnhsh63kmchd5fe9jau4az47mlegq8h9jmh8ky0lrs9rjswn0hs5ty8qn",
+          "date": "2026-12-28",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2137273169417208255",
+          "date": "2026-12-28",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2132225723674845495",
+          "date": "2026-12-14",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
+          "date": "2026-12-14",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
+          "date": "2026-12-01",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2127856627193704753",
+          "date": "2026-12-01",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2125686834256896452",
+          "date": "2026-11-25",
+          "project": "Bitcoin Dua 🇬🇭"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
+          "date": "2026-11-25",
+          "project": "Bitcoin Dua 🇬🇭"
+        }
+      ]
+    },
+    {
+      "name": "First Sping Enterprise",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy6yx02maqen6j4u9l0zj7jzjlx7gcdfuzwesxfhlnhjp0jmvk0gqk56lpn",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2137307254713970914",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsfalck05qdqe38vzkykarkspe7egj5na9kzpz8sr670fz8dr06grsp4kx09",
+          "date": "2026-12-20",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2134754940002402357",
+          "date": "2026-12-20",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsyxn5tjtc7y906whvpsa7vcp2hrahdyqnrx2w40c3q35aq3cj5d5sk2cj62",
+          "date": "2026-12-14",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2132222315555688925",
+          "date": "2026-12-14",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2128458464154542275",
+          "date": "2026-12-03",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstsrwfclhhmhqv58e5hm5kgyw3lfngpqc7ctvugxeugh3ncxtuwpchrm9l5",
+          "date": "2026-12-03",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        }
+      ]
+    },
+    {
+      "name": "Liberty trading point",
+      "count": 8,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsvrp4jkdmtysrpggdkjw8620nwcvwn9ewje4ha03mkcd5frvly79cpr3y9a",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2137309433969467875",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszkkn46dy6vvp6pjwnrjwnxyzyt5aqjman6lyh72rnuacatj5mcsg2x3vlf",
+          "date": "2026-12-20",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2134750980625568190",
+          "date": "2026-12-20",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxcqp7yz0ran5lhd3dlgtq2xeasc6a4p6h5wxahwz9xt0xxdwnkus3dq3hp",
+          "date": "2026-12-20",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2134606002410397845",
+          "date": "2026-12-20",
+          "project": "Bitcoin Victoria Falls 🇿🇲"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqm3saj9un64ux79cztx8ttxjsgzvfe8zupt85dn8x2tu7uymdd6gaxgydp",
+          "date": "2026-12-14",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2132217727129710701",
+          "date": "2026-12-14",
+          "project": "BitJR Academy 🇿🇲"
+        }
+      ]
+    },
+    {
       "name": "Alvin Game House",
       "count": 7,
       "posts": [
@@ -3327,42 +3587,6 @@
           "url": "https://x.com/i/status/2126785802927562986",
           "date": "2026-11-29",
           "project": "Bitcoin Ekiti 🇳🇬"
-        }
-      ]
-    },
-    {
-      "name": "Antitor Provision Store",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2132225723674845495",
-          "date": "2026-12-14",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsx06v5crz6zuwg4n53c2asc2wjrc202n7z8kdd83uljtlxxkrvs8q55vu9v",
-          "date": "2026-12-14",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspwujjsuzhy79nc35tejz50sgt24egeryq373mmnwv3fw0hkq2yzq8zyfqg",
-          "date": "2026-12-01",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2127856627193704753",
-          "date": "2026-12-01",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://x.com/i/status/2125686834256896452",
-          "date": "2026-11-25",
-          "project": "Bitcoin Dua 🇬🇭"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsd9zwqeyakdhnff9de36ypf9kzavasa807zdynfpmlavff83a4vjc7qdc8y",
-          "date": "2026-11-25",
-          "project": "Bitcoin Dua 🇬🇭"
         }
       ]
     },
@@ -3471,78 +3695,6 @@
           "url": "https://x.com/i/status/2126747872117100772",
           "date": "2026-11-28",
           "project": "BitKwa 🇳🇬"
-        }
-      ]
-    },
-    {
-      "name": "Liberty trading point",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqszkkn46dy6vvp6pjwnrjwnxyzyt5aqjman6lyh72rnuacatj5mcsg2x3vlf",
-          "date": "2026-12-20",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2134750980625568190",
-          "date": "2026-12-20",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsxcqp7yz0ran5lhd3dlgtq2xeasc6a4p6h5wxahwz9xt0xxdwnkus3dq3hp",
-          "date": "2026-12-20",
-          "project": "Bitcoin Victoria Falls 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2134606002410397845",
-          "date": "2026-12-20",
-          "project": "Bitcoin Victoria Falls 🇿🇲"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsqm3saj9un64ux79cztx8ttxjsgzvfe8zupt85dn8x2tu7uymdd6gaxgydp",
-          "date": "2026-12-14",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2132217727129710701",
-          "date": "2026-12-14",
-          "project": "BitJR Academy 🇿🇲"
-        }
-      ]
-    },
-    {
-      "name": "First Sping Enterprise",
-      "count": 6,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqsfalck05qdqe38vzkykarkspe7egj5na9kzpz8sr670fz8dr06grsp4kx09",
-          "date": "2026-12-20",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2134754940002402357",
-          "date": "2026-12-20",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsyxn5tjtc7y906whvpsa7vcp2hrahdyqnrx2w40c3q35aq3cj5d5sk2cj62",
-          "date": "2026-12-14",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2132222315555688925",
-          "date": "2026-12-14",
-          "project": "BitJR Academy 🇿🇲"
-        },
-        {
-          "url": "https://x.com/i/status/2128458464154542275",
-          "date": "2026-12-03",
-          "project": "Bitcoin Victoria Falls 🇿🇲"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstsrwfclhhmhqv58e5hm5kgyw3lfngpqc7ctvugxeugh3ncxtuwpchrm9l5",
-          "date": "2026-12-03",
-          "project": "Bitcoin Victoria Falls 🇿🇲"
         }
       ]
     },
@@ -4553,6 +4705,27 @@
       ]
     },
     {
+      "name": "Mithini Shop - Mitaboni",
+      "count": 3,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsr05amvzjn3m8rs58ts6jk79s4gaqcs5622h2lachgz4u2gjznqfs3wkf7n",
+          "date": "2026-12-28",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2126626956024107230",
+          "date": "2026-11-29",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsv3v52zpm4senjxtksaqge92rm04xzc4t87hlhw72ejfuz2ud6vggpupn5r",
+          "date": "2026-11-28",
+          "project": "EcoBitz 🇰🇪"
+        }
+      ]
+    },
+    {
       "name": "Jabulani Shop 3",
       "count": 2,
       "posts": [
@@ -4613,22 +4786,6 @@
           "url": "https://x.com/i/status/2125592143020609667",
           "date": "2026-11-25",
           "project": "Bitcoin Victoria Falls 🇿🇲"
-        }
-      ]
-    },
-    {
-      "name": "Mithini Shop - Mitaboni",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2126626956024107230",
-          "date": "2026-11-29",
-          "project": "EcoBitz 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsv3v52zpm4senjxtksaqge92rm04xzc4t87hlhw72ejfuz2ud6vggpupn5r",
-          "date": "2026-11-28",
-          "project": "EcoBitz 🇰🇪"
         }
       ]
     },
@@ -5177,6 +5334,22 @@
       ]
     },
     {
+      "name": "Phillard Shop",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2y0h3h873qyvqlrvxj5j6neydu9uys329hha0skp55d5ajluu9hc834dv2",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        },
+        {
+          "url": "https://x.com/i/status/2137305046408900746",
+          "date": "2026-12-28",
+          "project": "BitJR Academy 🇿🇲"
+        }
+      ]
+    },
+    {
       "name": "Abebo Vegez",
       "count": 1,
       "posts": [
@@ -5262,7 +5435,7 @@
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 1187
+      "count": 1214
     },
     {
       "domain": "rurbit.com",
@@ -5317,13 +5490,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 618
+      "count": 630
     },
     {
       "platform": "Nostr",
-      "count": 612
+      "count": 627
     }
   ],
-  "generated_at": "2026-12-28T07:05:01.669810+00:00",
+  "generated_at": "2026-12-28T19:05:01.957191+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
