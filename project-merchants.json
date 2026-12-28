@@ -1,5 +1,5 @@
 {
-"last_updated": "2026-12-27T19:05:01.712898+00:00",
+"last_updated": "2026-12-28T07:05:01.983684+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -58,9 +58,9 @@
   {"name": "Burger Chicken and Co", "posts": 6, "epochs": {"4t": 6}},
   {"name": "Trenches by Burger Chicken", "posts": 1, "epochs": {"4": 1}}
 ]},
-{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 179, "merchants": [
+{"name": "Bitcoin Aves", "country": "Ghana", "merchants_paid": 9, "posts_approved": 181, "merchants": [
   {"name": "Peace Pot", "posts": 56, "epochs": {"4t": 5, "4": 3, "5": 20, "6": 18, "7": 10}},
-  {"name": "Topic's Pub", "posts": 44, "epochs": {"4t": 1, "4": 7, "5": 14, "6": 14, "7": 8}},
+  {"name": "Topic's Pub", "posts": 46, "epochs": {"4t": 1, "4": 7, "5": 14, "6": 14, "7": 10}},
   {"name": "Padis Eatery", "posts": 32, "epochs": {"4t": 1, "5": 16, "6": 9, "7": 6}},
   {"name": "Dora's Joint", "posts": 18, "epochs": {"4": 2, "5": 4, "6": 10, "7": 2}},
   {"name": "Speare Electricals", "posts": 11, "epochs": {"4t": 1, "6": 10}},
@@ -231,11 +231,11 @@
   {"name": "Emmy Store", "posts": 111, "epochs": {"4": 71, "5": 4, "6": 26, "7": 10}},
   {"name": "Sabahood Academy", "posts": 14, "epochs": {"6": 10, "7": 4}}
 ]},
-{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 150, "merchants": [
+{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 152, "merchants": [
   {"name": "T-Junction fast food", "posts": 46, "epochs": {"4": 6, "5": 14, "6": 18, "7": 8}},
   {"name": "Mkambi", "posts": 40, "epochs": {"4t": 2, "4": 4, "5": 6, "6": 22, "7": 6}},
   {"name": "P.S Takeaways", "posts": 39, "epochs": {"4t": 1, "4": 16, "5": 2, "6": 14, "7": 6}},
-  {"name": "Albaytalabiid", "posts": 12, "epochs": {"4": 2, "5": 2, "6": 4, "7": 4}},
+  {"name": "Albaytalabiid", "posts": 14, "epochs": {"4": 2, "5": 2, "6": 4, "7": 6}},
   {"name": "Nyambose Prints", "posts": 12, "epochs": {"5": 2, "6": 8, "7": 2}},
   {"name": "Ntombana", "posts": 1, "epochs": {"4t": 1}}
 ]},
