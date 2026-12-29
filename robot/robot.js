@@ -86,14 +86,14 @@ async function startRobot(canvas, options = {}) {
   // position (checked for clipping in Blender: turn, nod, tilt), what the camera frames, and his random movements.
   const SNAP = { pivot: 29, yaw: -20, tilt: 8, nod: -9, lens: [-0.81, -0.26, 1.25] };  // the turn towards the visitor, how he peeps round the phone, and where the flash is
   const STANCES = {
-    phone: { toVisitor: 16, home: 0, yaw: [-24, 34], nod: [-12, 12], tilt: 8, height: 13.0, width: 11.7, across: 0.95, centre: 5.75, greet: "notice", acts: ["notice", "wave", "look", "wink", "hop", "dance", "doze", "scroll", "snap", "twirl", "antennas"], click: "snap" },
-    standing: { toVisitor: 27, home: 16, yaw: [-30, 42], nod: [-20, 17], tilt: 14, height: 13.6, width: 11.6, across: 0.2, centre: 6.0, greet: "wave", acts: ["wave", "look", "wink", "hop", "dance", "doze", "twirl", "antennas"], click: "wave" },
+    phone: { toVisitor: 16, home: 0, yaw: [-24, 34], nod: [-12, 12], tilt: 8, height: 13.65, width: 12.28, across: 0.95, centre: 5.645, greet: "notice", acts: ["notice", "wave", "look", "wink", "hop", "dance", "doze", "scroll", "snap", "twirl", "antennas"], click: "snap" },
+    standing: { toVisitor: 27, home: 16, yaw: [-30, 42], nod: [-20, 17], tilt: 14, height: 14.03, width: 11.8, across: 0.2, centre: 5.785, greet: "wave", acts: ["wave", "look", "wink", "hop", "dance", "doze", "twirl", "antennas"], click: "wave" },
   };
   const LOOK = { yaw: 22, up: 13, down: 11, eyeX: 0.09, eyeZ: 0.07 };  // furthest his head turns (degrees) and his eyes slide
   const EYES_FOLLOW = 0.07, HEAD_FOLLOW = 0.32;                       // seconds to catch up: the eyes lead, the head comes after
   const SPIN = { across: 240, start: 6, flick: 1800, carry: 0.45, pull: 22, brake: 7.5 };  // dragging him round: degrees for a drag as wide as he is, pixels before it counts as a drag, fastest flick (degrees a second), then how he swings back
   const DIZZY = { flings: 2, turns: 2, within: 4 };                   // he gets dizzy after this many flings in a row that each send him round at least this many times, let go within so many seconds of each other. One fling never does it, however hard
-  const TIP = [0.5, 0.42, 1.99], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
+  const TIP = [0.6, 0.5, 2.39], REACH = { mouse: 16, touch: 24 };    // the end of an antenna, measured from its foot, and how near a click has to be (pixels)
   const ROOM = { hand: 1.4, tip: 0.35, most: 0.9 };                   // what the camera keeps in the picture round the wrist (for the fingers) and the end of an antenna, and the most it may ease back: more shows as a pulse, while a fingertip cut off for a moment in a fast spin doesn't
   const SHAKE = { turn: 27, dip: 5, rate: 3.2, slows: 0.45, time: 1.75 };  // shaking his head clear: degrees to each side, how far the chin dips, swings a second, how much it slows. For scale, a head-shaking test at the doctor is about 45 degrees twice a second
   const PAUSE = [3.5, 7.5];                                           // seconds between random acts
