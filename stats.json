@@ -1,60 +1,138 @@
 {
   "totals": {
-    "all_payments": 1302,
+    "all_payments": 1332,
     "by_type": {
       "merchant": {
-        "count": 436
+        "count": 446
       },
       "project": {
-        "count": 436
+        "count": 446
       },
       "reviewer": {
-        "count": 430
+        "count": 440
       }
     }
   },
   "today": {
     "date": "2026-12-30",
-    "payments": 0,
-    "by_type": {},
-    "approved": 0,
+    "payments": 30,
+    "by_type": {
+      "merchant": {
+        "count": 10
+      },
+      "project": {
+        "count": 10
+      },
+      "reviewer": {
+        "count": 10
+      }
+    },
+    "approved": 10,
     "rejected": 0,
-    "videos": []
+    "videos": [
+      {
+        "url": "https://x.com/i/status/2138273271330001038",
+        "project": "Soweto BTC 🇿🇦",
+        "merchant": "Zwakala Cafe",
+        "platform": "X",
+        "time": "18:10"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs2p42smp7p38nk2pkg42qcd0rv63t9aldk2la7pvwdvzgvtc3t39ggwn0x6",
+        "project": "Bitcoin NextGen 🇳🇬",
+        "merchant": "Emmy Store",
+        "platform": "Nostr",
+        "time": "16:07"
+      },
+      {
+        "url": "https://x.com/i/status/2138301065590190202",
+        "project": "Bitcoin NextGen 🇳🇬",
+        "merchant": "Emmy Store",
+        "platform": "X",
+        "time": "16:07"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsy28yht759x673ae2fp3jgdv05x3ktnt7mq4v7u2rx07du9gqazqq0cjftk",
+        "project": "EcoBitz 🇰🇪",
+        "merchant": "CJ Cyber",
+        "platform": "Nostr",
+        "time": "14:02"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqs0ah7jkn2k76nxuvh33a5gd7y0vt5jwjkupfqrfqccu7njx8yquscef8ym0",
+        "project": "Bitcoin Ekiti 🇳🇬",
+        "merchant": "Ayoola Minimart",
+        "platform": "Nostr",
+        "time": "10:32"
+      },
+      {
+        "url": "https://x.com/i/status/2138211560078110904",
+        "project": "Bitcoin Ekiti 🇳🇬",
+        "merchant": "Ayoola Minimart",
+        "platform": "X",
+        "time": "10:15"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsgjvm9a76vfah7agd5z94ftjrsqw99z04hcphp5wzfvxgwdtfryrcs2km49",
+        "project": "Bitcoin Aves 🇬🇭",
+        "merchant": "De Palace Haircuts",
+        "platform": "Nostr",
+        "time": "08:10"
+      },
+      {
+        "url": "https://x.com/i/status/2138183337814663538",
+        "project": "Bitcoin Aves 🇬🇭",
+        "merchant": "De Palace Haircuts",
+        "platform": "X",
+        "time": "08:10"
+      },
+      {
+        "url": "https://x.com/i/status/2138163286889660705",
+        "project": "Bitbiashara 🇰🇪",
+        "merchant": "Chips point",
+        "platform": "X",
+        "time": "08:09"
+      },
+      {
+        "url": "https://primal.net/e/nevent1qqsggzhanjr7gkr9sz20yqgtqvaumwze9mwt09pzl2rs456trcymn2shw7ury",
+        "project": "Bitbiashara 🇰🇪",
+        "merchant": "Chips point",
+        "platform": "Nostr",
+        "time": "08:09"
+      }
+    ]
   },
   "last_24h": {
     "videos": [
       {
-        "project": "Bitcoin Ikorodu 🇳🇬"
+        "project": "Soweto BTC 🇿🇦"
       },
       {
-        "project": "Bitcoin Chama 🇰🇪"
+        "project": "Bitcoin NextGen 🇳🇬"
       },
       {
-        "project": "Bitcoin Chama 🇰🇪"
+        "project": "Bitcoin NextGen 🇳🇬"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "EcoBitz 🇰🇪"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "Bitcoin Ekiti 🇳🇬"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "Bitcoin Ekiti 🇳🇬"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "Bitcoin Aves 🇬🇭"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "Bitcoin Aves 🇬🇭"
       },
       {
-        "project": "Bitcoin Githurai 🇰🇪"
+        "project": "Bitbiashara 🇰🇪"
       },
       {
-        "project": "Bitcoin Famba 🇲🇿"
-      },
-      {
-        "project": "Bitcoin Famba 🇲🇿"
+        "project": "Bitbiashara 🇰🇪"
       }
     ]
   },
@@ -357,16 +435,16 @@
     },
     {
       "date": "2026-12-30",
-      "project_count": 0,
-      "merchant_count": 0,
-      "reviewer_count": 0,
-      "approved": 0,
+      "project_count": 10,
+      "merchant_count": 10,
+      "reviewer_count": 10,
+      "approved": 10,
       "rejected": 0
     }
   ],
   "reviewer": {
-    "total_reviewed": 430,
-    "approved": 430,
+    "total_reviewed": 440,
+    "approved": 440,
     "rejected": 0
   },
   "top_projects": [
@@ -869,6 +947,162 @@
       ]
     },
     {
+      "name": "Bitcoin Aves 🇬🇭",
+      "count": 30,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsgjvm9a76vfah7agd5z94ftjrsqw99z04hcphp5wzfvxgwdtfryrcs2km49",
+          "date": "2026-12-30",
+          "merchant": "De Palace Haircuts"
+        },
+        {
+          "url": "https://x.com/i/status/2138183337814663538",
+          "date": "2026-12-30",
+          "merchant": "De Palace Haircuts"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsduqh5u4px3f65e0cagfpacktk07gluevqulpuzgk60dfydj4ygyqudlf6l",
+          "date": "2026-12-27",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2137269028854911387",
+          "date": "2026-12-27",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstfmjfa4u0c3uf0jcnvchslhee7gkn8k9pz6qlkfmy4cmlpjhd7lgwyuxfy",
+          "date": "2026-12-26",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://x.com/i/status/2136730473598693743",
+          "date": "2026-12-26",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstujqwndvamtcwe4ahluk38x6sv8utvqlp4a23sneejjt0qjar34cd8kky0",
+          "date": "2026-12-24",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://x.com/i/status/2136165046887846009",
+          "date": "2026-12-24",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsg7q3hfq23qy6xp07kkqc25jpukdecj8h8mxa06tcm8arwtpv09sgrenz83",
+          "date": "2026-12-21",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2134789104504050095",
+          "date": "2026-12-21",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2133506283810550122",
+          "date": "2026-12-17",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsghpffh9ue5hutmfwlwpfpy9wsfwgjmjgx07tdj92pvpvwuum7lrs8g855n",
+          "date": "2026-12-17",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspqfufyccwa0m9r8zlgaj799u2hxvsu06je9m29fmdhuu5sqc675smxl8cp",
+          "date": "2026-12-15",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://x.com/i/status/2132827820749390111",
+          "date": "2026-12-15",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2dfup22hs52q3vy5meqsj9jmrejkd4hy0ygytnnyeyjrql7mf6fsj3k2gm",
+          "date": "2026-12-13",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2132136179336347950",
+          "date": "2026-12-13",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsxcw6eda4frqgt2tu0704eha2zw2zwymgsqr8fy0hfvxrt0t8d2rq68ck0r",
+          "date": "2026-12-12",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://x.com/i/status/2131837889701097734",
+          "date": "2026-12-12",
+          "merchant": "Padis Eatery"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsr2wp8kfuk5jsz4zkx6d7hpxhd4wytpjr5hum4e299dcpn25evxzq077adh",
+          "date": "2026-12-11",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://x.com/i/status/2131280116474888537",
+          "date": "2026-12-11",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsqvafuhawkp8mdl80egpz2wjf3y6ezqjm7pnyyl4fmuqjydslmr7s0xmkwq",
+          "date": "2026-12-07",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2129692398208913762",
+          "date": "2026-12-07",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsd5xawjdjt65cweuqyx6g3rwt097y2h60rjpjrf9z07he0prraeeg2sa3h6",
+          "date": "2026-12-04",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://x.com/i/status/2128910398153769030",
+          "date": "2026-12-04",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsdvjwddtwe3jp4377grar0qhuapjhdpymndfwycwk22ur5fmuhtjcltx4kn",
+          "date": "2026-11-30",
+          "merchant": "Dora's Joint"
+        },
+        {
+          "url": "https://x.com/i/status/2127490046362361955",
+          "date": "2026-11-30",
+          "merchant": "Dora's Joint"
+        },
+        {
+          "url": "https://x.com/i/status/2126447272770597014",
+          "date": "2026-11-29",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
+          "date": "2026-11-28",
+          "merchant": "Peace Pot"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8f30h2hx6m3sweeju60kp0wavucs93ur0wl9k6nglu3ngkg6lcgq4x4nzk",
+          "date": "2026-11-25",
+          "merchant": "Topic's Pub"
+        },
+        {
+          "url": "https://x.com/i/status/2125667390411198687",
+          "date": "2026-11-25",
+          "merchant": "Topic's Pub"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Sisonke 🇿🇦",
       "count": 28,
       "posts": [
@@ -1015,148 +1249,148 @@
       ]
     },
     {
-      "name": "Bitcoin Aves 🇬🇭",
+      "name": "Bitbiashara 🇰🇪",
       "count": 28,
       "posts": [
         {
-          "url": "https://primal.net/e/nevent1qqsduqh5u4px3f65e0cagfpacktk07gluevqulpuzgk60dfydj4ygyqudlf6l",
-          "date": "2026-12-27",
-          "merchant": "Topic's Pub"
+          "url": "https://x.com/i/status/2138163286889660705",
+          "date": "2026-12-30",
+          "merchant": "Chips point"
         },
         {
-          "url": "https://x.com/i/status/2137269028854911387",
-          "date": "2026-12-27",
-          "merchant": "Topic's Pub"
+          "url": "https://primal.net/e/nevent1qqsggzhanjr7gkr9sz20yqgtqvaumwze9mwt09pzl2rs456trcymn2shw7ury",
+          "date": "2026-12-30",
+          "merchant": "Chips point"
         },
         {
-          "url": "https://primal.net/e/nevent1qqstfmjfa4u0c3uf0jcnvchslhee7gkn8k9pz6qlkfmy4cmlpjhd7lgwyuxfy",
-          "date": "2026-12-26",
-          "merchant": "Padis Eatery"
+          "url": "https://x.com/i/status/2135328927258157361",
+          "date": "2026-12-22",
+          "merchant": "Kings & Queens Barber & Beauty Spa"
         },
         {
-          "url": "https://x.com/i/status/2136730473598693743",
-          "date": "2026-12-26",
-          "merchant": "Padis Eatery"
+          "url": "https://primal.net/e/nevent1qqstkq5j5fcwxfaeaxc0jq5nr08usn0sx8g5aj7ls0mq9zwc4430q7qqny033",
+          "date": "2026-12-22",
+          "merchant": "Kings & Queens Barber & Beauty Spa"
         },
         {
-          "url": "https://primal.net/e/nevent1qqstujqwndvamtcwe4ahluk38x6sv8utvqlp4a23sneejjt0qjar34cd8kky0",
-          "date": "2026-12-24",
-          "merchant": "Peace Pot"
+          "url": "https://x.com/i/status/2134309231339725176",
+          "date": "2026-12-19",
+          "merchant": "Bricks food eatery"
         },
         {
-          "url": "https://x.com/i/status/2136165046887846009",
-          "date": "2026-12-24",
-          "merchant": "Peace Pot"
+          "url": "https://primal.net/e/nevent1qqs0300cknjp9swstz4ycvkn9npmqjlx53tepkkljnc934zq5gxdjrqthfu95",
+          "date": "2026-12-19",
+          "merchant": "Bricks food eatery"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsg7q3hfq23qy6xp07kkqc25jpukdecj8h8mxa06tcm8arwtpv09sgrenz83",
-          "date": "2026-12-21",
-          "merchant": "Topic's Pub"
-        },
-        {
-          "url": "https://x.com/i/status/2134789104504050095",
-          "date": "2026-12-21",
-          "merchant": "Topic's Pub"
-        },
-        {
-          "url": "https://x.com/i/status/2133506283810550122",
+          "url": "https://x.com/i/status/2133538918750359727",
           "date": "2026-12-17",
-          "merchant": "Padis Eatery"
+          "merchant": "Lydiah Richland Shop"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsghpffh9ue5hutmfwlwpfpy9wsfwgjmjgx07tdj92pvpvwuum7lrs8g855n",
+          "url": "https://primal.net/e/nevent1qqs8lxl7jwjr7puafm7jnzc8h7hklgyyfeld09m68vhy6rxrt237kfgq9wa3y",
           "date": "2026-12-17",
-          "merchant": "Padis Eatery"
+          "merchant": "Lydiah Richland Shop"
         },
         {
-          "url": "https://primal.net/e/nevent1qqspqfufyccwa0m9r8zlgaj799u2hxvsu06je9m29fmdhuu5sqc675smxl8cp",
+          "url": "https://primal.net/e/nevent1qqsytuudkcn8tx3ykja8rfc2zwa85rg0cexzmazjfatemuqfduukylcp5cxrg",
           "date": "2026-12-15",
-          "merchant": "Peace Pot"
+          "merchant": "Grandsmatt"
         },
         {
-          "url": "https://x.com/i/status/2132827820749390111",
+          "url": "https://x.com/i/status/2132760036925403420",
           "date": "2026-12-15",
-          "merchant": "Peace Pot"
+          "merchant": "Grandsmatt"
         },
         {
-          "url": "https://primal.net/e/nevent1qqs2dfup22hs52q3vy5meqsj9jmrejkd4hy0ygytnnyeyjrql7mf6fsj3k2gm",
+          "url": "https://primal.net/e/nevent1qqst3nukutrzlrxtve3rc4vxmpcg4v7rl0tgzrz507yfn3k9d9lquqqcfwt4p",
           "date": "2026-12-13",
-          "merchant": "Topic's Pub"
+          "merchant": "Manu Groceries"
         },
         {
-          "url": "https://x.com/i/status/2132136179336347950",
+          "url": "https://x.com/i/status/2131983402953773385",
           "date": "2026-12-13",
-          "merchant": "Topic's Pub"
+          "merchant": "Manu Groceries"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsxcw6eda4frqgt2tu0704eha2zw2zwymgsqr8fy0hfvxrt0t8d2rq68ck0r",
-          "date": "2026-12-12",
-          "merchant": "Padis Eatery"
-        },
-        {
-          "url": "https://x.com/i/status/2131837889701097734",
-          "date": "2026-12-12",
-          "merchant": "Padis Eatery"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsr2wp8kfuk5jsz4zkx6d7hpxhd4wytpjr5hum4e299dcpn25evxzq077adh",
+          "url": "https://primal.net/e/nevent1qqsrm04n24en43jdzlydzzx2rwqwcc6aqxe56zryr4z0z24yz57nd3smfjg5t",
           "date": "2026-12-11",
-          "merchant": "Peace Pot"
+          "merchant": "Aqua Selim"
         },
         {
-          "url": "https://x.com/i/status/2131280116474888537",
+          "url": "https://x.com/i/status/2131362461433418159",
           "date": "2026-12-11",
-          "merchant": "Peace Pot"
+          "merchant": "Aqua Selim"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsqvafuhawkp8mdl80egpz2wjf3y6ezqjm7pnyyl4fmuqjydslmr7s0xmkwq",
-          "date": "2026-12-07",
-          "merchant": "Topic's Pub"
+          "url": "https://x.com/i/status/2130557886023553312",
+          "date": "2026-12-09",
+          "merchant": "Haven food court"
         },
         {
-          "url": "https://x.com/i/status/2129692398208913762",
-          "date": "2026-12-07",
-          "merchant": "Topic's Pub"
+          "url": "https://primal.net/e/nevent1qqsfeh9d8ft845jd2l8tr2d68a6j05faafuq5w6euhputle8utez0rqntwwk9",
+          "date": "2026-12-09",
+          "merchant": "Haven food court"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsd5xawjdjt65cweuqyx6g3rwt097y2h60rjpjrf9z07he0prraeeg2sa3h6",
+          "url": "https://x.com/i/status/2128916537889423552",
           "date": "2026-12-04",
-          "merchant": "Peace Pot"
+          "merchant": "Chips point"
         },
         {
-          "url": "https://x.com/i/status/2128910398153769030",
+          "url": "https://primal.net/e/nevent1qqstcwswgc5srhnejh5syy8svlr3nke5qs3nv9pw0tx4jp5yvn7zwqcnv9w5n",
           "date": "2026-12-04",
-          "merchant": "Peace Pot"
+          "merchant": "Chips point"
         },
         {
-          "url": "https://primal.net/e/nevent1qqsdvjwddtwe3jp4377grar0qhuapjhdpymndfwycwk22ur5fmuhtjcltx4kn",
+          "url": "https://primal.net/e/nevent1qqsq3mts8ahc0e2ru9gw3nvza54jde4cghruz555rc9sl0hy0vsv7ncvpqn6x",
+          "date": "2026-12-02",
+          "merchant": "Lydiah Richland Shop"
+        },
+        {
+          "url": "https://x.com/i/status/2128060752921579798",
+          "date": "2026-12-02",
+          "merchant": "Lydiah Richland Shop"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsz975lk3nedp9ce68qutxvupjea9x4v7fx4kkve2sy9e48p5gknpsd85u83",
           "date": "2026-11-30",
-          "merchant": "Dora's Joint"
+          "merchant": "Grandsmatt"
         },
         {
-          "url": "https://x.com/i/status/2127490046362361955",
+          "url": "https://x.com/i/status/2127438009108717872",
           "date": "2026-11-30",
-          "merchant": "Dora's Joint"
+          "merchant": "Grandsmatt"
         },
         {
-          "url": "https://x.com/i/status/2126447272770597014",
-          "date": "2026-11-29",
-          "merchant": "Peace Pot"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs2nvmr48j095z062sa3rk8x55ec2w0d4xvxvye3pzt2mtkwn6p93cm6fp00",
+          "url": "https://primal.net/e/nevent1qqsznuvmg5fu3t8h07lpw6cafw9gtzxutfhnv5gqdmy76gfcj338ngg6keqp7",
           "date": "2026-11-28",
-          "merchant": "Peace Pot"
+          "merchant": "Haven food court"
         },
         {
-          "url": "https://primal.net/e/nevent1qqs8f30h2hx6m3sweeju60kp0wavucs93ur0wl9k6nglu3ngkg6lcgq4x4nzk",
-          "date": "2026-11-25",
-          "merchant": "Topic's Pub"
+          "url": "https://x.com/i/status/2126658345268285587",
+          "date": "2026-11-28",
+          "merchant": "Haven food court"
         },
         {
-          "url": "https://x.com/i/status/2125667390411198687",
+          "url": "https://primal.net/e/nevent1qqsw0tqxrddvhg4w5usw7pyr3n4y9rhw9d9s7dt8ux3d4gptqwj3cqsrm2aqh",
           "date": "2026-11-25",
-          "merchant": "Topic's Pub"
+          "merchant": "Tena cyberpalace"
+        },
+        {
+          "url": "https://x.com/i/status/2125470113142837600",
+          "date": "2026-11-25",
+          "merchant": "Tena cyberpalace"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspyjugqj0v55ca09dchmguelx3egq6kg8wptjljdq69rxg8tuv57g67f9ls",
+          "date": "2026-11-23",
+          "merchant": "Grandsmatt"
+        },
+        {
+          "url": "https://x.com/i/status/2124860846048149664",
+          "date": "2026-11-23",
+          "merchant": "Grandsmatt"
         }
       ]
     },
@@ -1298,142 +1532,6 @@
           "url": "https://x.com/i/status/2124967986490413496",
           "date": "2026-11-24",
           "merchant": "Kwa Innocent"
-        }
-      ]
-    },
-    {
-      "name": "Bitbiashara 🇰🇪",
-      "count": 26,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2135328927258157361",
-          "date": "2026-12-22",
-          "merchant": "Kings & Queens Barber & Beauty Spa"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstkq5j5fcwxfaeaxc0jq5nr08usn0sx8g5aj7ls0mq9zwc4430q7qqny033",
-          "date": "2026-12-22",
-          "merchant": "Kings & Queens Barber & Beauty Spa"
-        },
-        {
-          "url": "https://x.com/i/status/2134309231339725176",
-          "date": "2026-12-19",
-          "merchant": "Bricks food eatery"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs0300cknjp9swstz4ycvkn9npmqjlx53tepkkljnc934zq5gxdjrqthfu95",
-          "date": "2026-12-19",
-          "merchant": "Bricks food eatery"
-        },
-        {
-          "url": "https://x.com/i/status/2133538918750359727",
-          "date": "2026-12-17",
-          "merchant": "Lydiah Richland Shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8lxl7jwjr7puafm7jnzc8h7hklgyyfeld09m68vhy6rxrt237kfgq9wa3y",
-          "date": "2026-12-17",
-          "merchant": "Lydiah Richland Shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsytuudkcn8tx3ykja8rfc2zwa85rg0cexzmazjfatemuqfduukylcp5cxrg",
-          "date": "2026-12-15",
-          "merchant": "Grandsmatt"
-        },
-        {
-          "url": "https://x.com/i/status/2132760036925403420",
-          "date": "2026-12-15",
-          "merchant": "Grandsmatt"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqst3nukutrzlrxtve3rc4vxmpcg4v7rl0tgzrz507yfn3k9d9lquqqcfwt4p",
-          "date": "2026-12-13",
-          "merchant": "Manu Groceries"
-        },
-        {
-          "url": "https://x.com/i/status/2131983402953773385",
-          "date": "2026-12-13",
-          "merchant": "Manu Groceries"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsrm04n24en43jdzlydzzx2rwqwcc6aqxe56zryr4z0z24yz57nd3smfjg5t",
-          "date": "2026-12-11",
-          "merchant": "Aqua Selim"
-        },
-        {
-          "url": "https://x.com/i/status/2131362461433418159",
-          "date": "2026-12-11",
-          "merchant": "Aqua Selim"
-        },
-        {
-          "url": "https://x.com/i/status/2130557886023553312",
-          "date": "2026-12-09",
-          "merchant": "Haven food court"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsfeh9d8ft845jd2l8tr2d68a6j05faafuq5w6euhputle8utez0rqntwwk9",
-          "date": "2026-12-09",
-          "merchant": "Haven food court"
-        },
-        {
-          "url": "https://x.com/i/status/2128916537889423552",
-          "date": "2026-12-04",
-          "merchant": "Chips point"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstcwswgc5srhnejh5syy8svlr3nke5qs3nv9pw0tx4jp5yvn7zwqcnv9w5n",
-          "date": "2026-12-04",
-          "merchant": "Chips point"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsq3mts8ahc0e2ru9gw3nvza54jde4cghruz555rc9sl0hy0vsv7ncvpqn6x",
-          "date": "2026-12-02",
-          "merchant": "Lydiah Richland Shop"
-        },
-        {
-          "url": "https://x.com/i/status/2128060752921579798",
-          "date": "2026-12-02",
-          "merchant": "Lydiah Richland Shop"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsz975lk3nedp9ce68qutxvupjea9x4v7fx4kkve2sy9e48p5gknpsd85u83",
-          "date": "2026-11-30",
-          "merchant": "Grandsmatt"
-        },
-        {
-          "url": "https://x.com/i/status/2127438009108717872",
-          "date": "2026-11-30",
-          "merchant": "Grandsmatt"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsznuvmg5fu3t8h07lpw6cafw9gtzxutfhnv5gqdmy76gfcj338ngg6keqp7",
-          "date": "2026-11-28",
-          "merchant": "Haven food court"
-        },
-        {
-          "url": "https://x.com/i/status/2126658345268285587",
-          "date": "2026-11-28",
-          "merchant": "Haven food court"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsw0tqxrddvhg4w5usw7pyr3n4y9rhw9d9s7dt8ux3d4gptqwj3cqsrm2aqh",
-          "date": "2026-11-25",
-          "merchant": "Tena cyberpalace"
-        },
-        {
-          "url": "https://x.com/i/status/2125470113142837600",
-          "date": "2026-11-25",
-          "merchant": "Tena cyberpalace"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspyjugqj0v55ca09dchmguelx3egq6kg8wptjljdq69rxg8tuv57g67f9ls",
-          "date": "2026-11-23",
-          "merchant": "Grandsmatt"
-        },
-        {
-          "url": "https://x.com/i/status/2124860846048149664",
-          "date": "2026-11-23",
-          "merchant": "Grandsmatt"
         }
       ]
     },
@@ -1943,8 +2041,18 @@
     },
     {
       "name": "Bitcoin Ekiti 🇳🇬",
-      "count": 19,
+      "count": 21,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs0ah7jkn2k76nxuvh33a5gd7y0vt5jwjkupfqrfqccu7njx8yquscef8ym0",
+          "date": "2026-12-30",
+          "merchant": "Ayoola Minimart"
+        },
+        {
+          "url": "https://x.com/i/status/2138211560078110904",
+          "date": "2026-12-30",
+          "merchant": "Ayoola Minimart"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsvuz0jkrqzmw7hv78per6gxavcylm35nhf42cmuppgcrm28fmzalgyshhkw",
           "date": "2026-12-26",
@@ -2140,8 +2248,13 @@
     },
     {
       "name": "EcoBitz 🇰🇪",
-      "count": 17,
+      "count": 18,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy28yht759x673ae2fp3jgdv05x3ktnt7mq4v7u2rx07du9gqazqq0cjftk",
+          "date": "2026-12-30",
+          "merchant": "CJ Cyber"
+        },
         {
           "url": "https://primal.net/e/nevent1qqsr05amvzjn3m8rs58ts6jk79s4gaqcs5622h2lachgz4u2gjznqfs3wkf7n",
           "date": "2026-12-28",
@@ -2230,6 +2343,92 @@
       ]
     },
     {
+      "name": "Bitcoin NextGen 🇳🇬",
+      "count": 16,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2p42smp7p38nk2pkg42qcd0rv63t9aldk2la7pvwdvzgvtc3t39ggwn0x6",
+          "date": "2026-12-30",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2138301065590190202",
+          "date": "2026-12-30",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszqj8khmnaprah3tcfe9xq3s2kevzydeee0lhx5e3nt9t0l48waecp37nrq",
+          "date": "2026-12-23",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2135688057143652809",
+          "date": "2026-12-23",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstumay3rst5xw5gk08xttz38cp39maql8fp0ektzak007dg6024yqv4sp5d",
+          "date": "2026-12-15",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2132456799261634958",
+          "date": "2026-12-15",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsgny8d7nn6yjvlemdue9rugqd46ef4uqwvyc853aj6c5s92y4ux4q6lruqk",
+          "date": "2026-12-08",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2130281875818401950",
+          "date": "2026-12-08",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2128124509387444428",
+          "date": "2026-12-02",
+          "merchant": "Sabahood Academy"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs2haanye6nwee8wjlrarc9j42key9stf8nmdsdp8dcjq70nfuv6fs2ruwzm",
+          "date": "2026-12-02",
+          "merchant": "Sabahood Academy"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0ksfgntrnzsrhvh5lr9jewdw3nc3xtkk9dp4ud9cq7md85nkgxas090lz9",
+          "date": "2026-11-30",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2127423549388329395",
+          "date": "2026-11-30",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs8agljrguk3v3edzx97w26a8vpwqsq8hzrnmsrsa55kd77zuugkmqpjrysd",
+          "date": "2026-11-30",
+          "merchant": "Sabahood Academy"
+        },
+        {
+          "url": "https://x.com/i/status/2127042267013669142",
+          "date": "2026-11-29",
+          "merchant": "Sabahood Academy"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs0eeh2uqdpah759rpx7k857nl63dl63tm5ap3w5v62fvmvse9afzqxjkf0r",
+          "date": "2026-11-23",
+          "merchant": "Emmy Store"
+        },
+        {
+          "url": "https://x.com/i/status/2124830811086258247",
+          "date": "2026-11-23",
+          "merchant": "Emmy Store"
+        }
+      ]
+    },
+    {
       "name": "Bitcoin Ikorodu 🇳🇬",
       "count": 15,
       "posts": [
@@ -2307,82 +2506,6 @@
           "url": "https://x.com/i/status/2114059508255490490",
           "date": "2026-11-24",
           "merchant": "Omega Cut"
-        }
-      ]
-    },
-    {
-      "name": "Bitcoin NextGen 🇳🇬",
-      "count": 14,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqszqj8khmnaprah3tcfe9xq3s2kevzydeee0lhx5e3nt9t0l48waecp37nrq",
-          "date": "2026-12-23",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2135688057143652809",
-          "date": "2026-12-23",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstumay3rst5xw5gk08xttz38cp39maql8fp0ektzak007dg6024yqv4sp5d",
-          "date": "2026-12-15",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2132456799261634958",
-          "date": "2026-12-15",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsgny8d7nn6yjvlemdue9rugqd46ef4uqwvyc853aj6c5s92y4ux4q6lruqk",
-          "date": "2026-12-08",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2130281875818401950",
-          "date": "2026-12-08",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2128124509387444428",
-          "date": "2026-12-02",
-          "merchant": "Sabahood Academy"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs2haanye6nwee8wjlrarc9j42key9stf8nmdsdp8dcjq70nfuv6fs2ruwzm",
-          "date": "2026-12-02",
-          "merchant": "Sabahood Academy"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs0ksfgntrnzsrhvh5lr9jewdw3nc3xtkk9dp4ud9cq7md85nkgxas090lz9",
-          "date": "2026-11-30",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2127423549388329395",
-          "date": "2026-11-30",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs8agljrguk3v3edzx97w26a8vpwqsq8hzrnmsrsa55kd77zuugkmqpjrysd",
-          "date": "2026-11-30",
-          "merchant": "Sabahood Academy"
-        },
-        {
-          "url": "https://x.com/i/status/2127042267013669142",
-          "date": "2026-11-29",
-          "merchant": "Sabahood Academy"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs0eeh2uqdpah759rpx7k857nl63dl63tm5ap3w5v62fvmvse9afzqxjkf0r",
-          "date": "2026-11-23",
-          "merchant": "Emmy Store"
-        },
-        {
-          "url": "https://x.com/i/status/2124830811086258247",
-          "date": "2026-11-23",
-          "merchant": "Emmy Store"
         }
       ]
     },
@@ -2561,6 +2684,42 @@
       ]
     },
     {
+      "name": "Soweto BTC 🇿🇦",
+      "count": 6,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2138273271330001038",
+          "date": "2026-12-30",
+          "merchant": "Zwakala Cafe"
+        },
+        {
+          "url": "https://x.com/i/status/2136075526292795860",
+          "date": "2026-12-24",
+          "merchant": "Zwakala Cafe"
+        },
+        {
+          "url": "https://x.com/i/status/2133582273094013279",
+          "date": "2026-12-17",
+          "merchant": "Zwakala Cafe"
+        },
+        {
+          "url": "https://x.com/i/status/2132833683379806212",
+          "date": "2026-12-15",
+          "merchant": "Kelokitso Community Farm"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspv8huxhyazzu3hpp54zl6mgslm0d7a95qleqwauwsswrjaxguayqkctz0q",
+          "date": "2026-12-15",
+          "merchant": "Kelokitso Community Farm"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszxuhuxt6fj7xc07u8h5fv368u8t0auj23luhsulfg5she4523n5qt39j02",
+          "date": "2026-12-10",
+          "merchant": "Zwakala Cafe"
+        }
+      ]
+    },
+    {
       "name": "Afribit Kibera 🇰🇪",
       "count": 5,
       "posts": [
@@ -2588,37 +2747,6 @@
           "url": "https://primal.net/e/nevent1qqs0pe0l8pxr4f07ccnyna5rulzn647320dp0hvyx8qfrnesrmta9qg7c8r9t",
           "date": "2026-11-30",
           "merchant": "Abebo Vegez"
-        }
-      ]
-    },
-    {
-      "name": "Soweto BTC 🇿🇦",
-      "count": 5,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2136075526292795860",
-          "date": "2026-12-24",
-          "merchant": "Zwakala Cafe"
-        },
-        {
-          "url": "https://x.com/i/status/2133582273094013279",
-          "date": "2026-12-17",
-          "merchant": "Zwakala Cafe"
-        },
-        {
-          "url": "https://x.com/i/status/2132833683379806212",
-          "date": "2026-12-15",
-          "merchant": "Kelokitso Community Farm"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqspv8huxhyazzu3hpp54zl6mgslm0d7a95qleqwauwsswrjaxguayqkctz0q",
-          "date": "2026-12-15",
-          "merchant": "Kelokitso Community Farm"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqszxuhuxt6fj7xc07u8h5fv368u8t0auj23luhsulfg5she4523n5qt39j02",
-          "date": "2026-12-10",
-          "merchant": "Zwakala Cafe"
         }
       ]
     },
@@ -2776,8 +2904,18 @@
     },
     {
       "name": "Emmy Store",
-      "count": 10,
+      "count": 12,
       "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs2p42smp7p38nk2pkg42qcd0rv63t9aldk2la7pvwdvzgvtc3t39ggwn0x6",
+          "date": "2026-12-30",
+          "project": "Bitcoin NextGen 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2138301065590190202",
+          "date": "2026-12-30",
+          "project": "Bitcoin NextGen 🇳🇬"
+        },
         {
           "url": "https://primal.net/e/nevent1qqszqj8khmnaprah3tcfe9xq3s2kevzydeee0lhx5e3nt9t0l48waecp37nrq",
           "date": "2026-12-23",
@@ -4059,6 +4197,42 @@
       ]
     },
     {
+      "name": "Ayoola Minimart",
+      "count": 6,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqs0ah7jkn2k76nxuvh33a5gd7y0vt5jwjkupfqrfqccu7njx8yquscef8ym0",
+          "date": "2026-12-30",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2138211560078110904",
+          "date": "2026-12-30",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqspfcu4dsnns3zdmz8ax8lahjzrstfsr2frfcg3kre3cy8czax24vcuwggym",
+          "date": "2026-12-18",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2133730891398873139",
+          "date": "2026-12-18",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
+          "date": "2026-11-23",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        },
+        {
+          "url": "https://x.com/i/status/2124806355446079758",
+          "date": "2026-11-23",
+          "project": "Bitcoin Ekiti 🇳🇬"
+        }
+      ]
+    },
+    {
       "name": "De Rust TennisKlub",
       "count": 5,
       "posts": [
@@ -4148,6 +4322,37 @@
           "url": "https://x.com/i/status/2114059508255490490",
           "date": "2026-11-24",
           "project": "Bitcoin Ikorodu 🇳🇬"
+        }
+      ]
+    },
+    {
+      "name": "CJ Cyber",
+      "count": 5,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsy28yht759x673ae2fp3jgdv05x3ktnt7mq4v7u2rx07du9gqazqq0cjftk",
+          "date": "2026-12-30",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2133621787640639983",
+          "date": "2026-12-18",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqs9gsxkvua88qdu84um2a7hjun62danjhraspdcxv546zy8jj97jushksdf5",
+          "date": "2026-12-15",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2124901265066840511",
+          "date": "2026-11-24",
+          "project": "EcoBitz 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsp9xudlem66r9m835u74skj0hcmgfm4qp8edalfyhzh8hhq07snxqyz5pak",
+          "date": "2026-11-24",
+          "project": "EcoBitz 🇰🇪"
         }
       ]
     },
@@ -4464,58 +4669,6 @@
       ]
     },
     {
-      "name": "Ayoola Minimart",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://primal.net/e/nevent1qqspfcu4dsnns3zdmz8ax8lahjzrstfsr2frfcg3kre3cy8czax24vcuwggym",
-          "date": "2026-12-18",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2133730891398873139",
-          "date": "2026-12-18",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsvlawlx5cp4pra2lem5hknf8mez2jr908vuw9ejdgk53frvv7qcsshrc9u4",
-          "date": "2026-11-23",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        },
-        {
-          "url": "https://x.com/i/status/2124806355446079758",
-          "date": "2026-11-23",
-          "project": "Bitcoin Ekiti 🇳🇬"
-        }
-      ]
-    },
-    {
-      "name": "CJ Cyber",
-      "count": 4,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2133621787640639983",
-          "date": "2026-12-18",
-          "project": "EcoBitz 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqs9gsxkvua88qdu84um2a7hjun62danjhraspdcxv546zy8jj97jushksdf5",
-          "date": "2026-12-15",
-          "project": "EcoBitz 🇰🇪"
-        },
-        {
-          "url": "https://x.com/i/status/2124901265066840511",
-          "date": "2026-11-24",
-          "project": "EcoBitz 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqsp9xudlem66r9m835u74skj0hcmgfm4qp8edalfyhzh8hhq07snxqyz5pak",
-          "date": "2026-11-24",
-          "project": "EcoBitz 🇰🇪"
-        }
-      ]
-    },
-    {
       "name": "Uaieca Car Wash",
       "count": 4,
       "posts": [
@@ -4724,6 +4877,58 @@
       ]
     },
     {
+      "name": "Chips point",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2138163286889660705",
+          "date": "2026-12-30",
+          "project": "Bitbiashara 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqsggzhanjr7gkr9sz20yqgtqvaumwze9mwt09pzl2rs456trcymn2shw7ury",
+          "date": "2026-12-30",
+          "project": "Bitbiashara 🇰🇪"
+        },
+        {
+          "url": "https://x.com/i/status/2128916537889423552",
+          "date": "2026-12-04",
+          "project": "Bitbiashara 🇰🇪"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqstcwswgc5srhnejh5syy8svlr3nke5qs3nv9pw0tx4jp5yvn7zwqcnv9w5n",
+          "date": "2026-12-04",
+          "project": "Bitbiashara 🇰🇪"
+        }
+      ]
+    },
+    {
+      "name": "Zwakala Cafe",
+      "count": 4,
+      "posts": [
+        {
+          "url": "https://x.com/i/status/2138273271330001038",
+          "date": "2026-12-30",
+          "project": "Soweto BTC 🇿🇦"
+        },
+        {
+          "url": "https://x.com/i/status/2136075526292795860",
+          "date": "2026-12-24",
+          "project": "Soweto BTC 🇿🇦"
+        },
+        {
+          "url": "https://x.com/i/status/2133582273094013279",
+          "date": "2026-12-17",
+          "project": "Soweto BTC 🇿🇦"
+        },
+        {
+          "url": "https://primal.net/e/nevent1qqszxuhuxt6fj7xc07u8h5fv368u8t0auj23luhsulfg5she4523n5qt39j02",
+          "date": "2026-12-10",
+          "project": "Soweto BTC 🇿🇦"
+        }
+      ]
+    },
+    {
       "name": "Brothers kukufc",
       "count": 3,
       "posts": [
@@ -4762,27 +4967,6 @@
           "url": "https://primal.net/e/nevent1qqsw2wlnrfylpf7tth33ca8h2tfnyhtxhejcwch6tmk62kj4xzgnghq00q7cw",
           "date": "2026-12-12",
           "project": "EcoBitz 🇰🇪"
-        }
-      ]
-    },
-    {
-      "name": "Zwakala Cafe",
-      "count": 3,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2136075526292795860",
-          "date": "2026-12-24",
-          "project": "Soweto BTC 🇿🇦"
-        },
-        {
-          "url": "https://x.com/i/status/2133582273094013279",
-          "date": "2026-12-17",
-          "project": "Soweto BTC 🇿🇦"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqszxuhuxt6fj7xc07u8h5fv368u8t0auj23luhsulfg5she4523n5qt39j02",
-          "date": "2026-12-10",
-          "project": "Soweto BTC 🇿🇦"
         }
       ]
     },
@@ -5028,22 +5212,6 @@
           "url": "https://primal.net/e/nevent1qqswfyukw8gzcmq4k7vqxnedx4qw7qumvx5q3hvnwjcr2as3scrj4xcmct4pg",
           "date": "2026-11-30",
           "project": "EcoBitz 🇰🇪"
-        }
-      ]
-    },
-    {
-      "name": "Chips point",
-      "count": 2,
-      "posts": [
-        {
-          "url": "https://x.com/i/status/2128916537889423552",
-          "date": "2026-12-04",
-          "project": "Bitbiashara 🇰🇪"
-        },
-        {
-          "url": "https://primal.net/e/nevent1qqstcwswgc5srhnejh5syy8svlr3nke5qs3nv9pw0tx4jp5yvn7zwqcnv9w5n",
-          "date": "2026-12-04",
-          "project": "Bitbiashara 🇰🇪"
         }
       ]
     },
@@ -5448,6 +5616,22 @@
       ]
     },
     {
+      "name": "De Palace Haircuts",
+      "count": 2,
+      "posts": [
+        {
+          "url": "https://primal.net/e/nevent1qqsgjvm9a76vfah7agd5z94ftjrsqw99z04hcphp5wzfvxgwdtfryrcs2km49",
+          "date": "2026-12-30",
+          "project": "Bitcoin Aves 🇬🇭"
+        },
+        {
+          "url": "https://x.com/i/status/2138183337814663538",
+          "date": "2026-12-30",
+          "project": "Bitcoin Aves 🇬🇭"
+        }
+      ]
+    },
+    {
       "name": "Abebo Vegez",
       "count": 1,
       "posts": [
@@ -5528,12 +5712,12 @@
   "launch": {
     "date": "Nov 23",
     "days_active": 38,
-    "daily_average_payments": 34
+    "daily_average_payments": 35
   },
   "lightning_providers": [
     {
       "domain": "blink.sv",
-      "count": 1259
+      "count": 1287
     },
     {
       "domain": "rurbit.com",
@@ -5541,7 +5725,7 @@
     },
     {
       "domain": "8333.mobi",
-      "count": 14
+      "count": 16
     },
     {
       "domain": "walletofsatoshi.com",
@@ -5588,13 +5772,13 @@
   "platforms": [
     {
       "platform": "X",
-      "count": 654
+      "count": 669
     },
     {
       "platform": "Nostr",
-      "count": 648
+      "count": 663
     }
   ],
-  "generated_at": "2026-12-30T07:05:02.026861+00:00",
+  "generated_at": "2026-12-30T19:05:01.919446+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
