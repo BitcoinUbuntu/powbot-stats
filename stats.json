@@ -14,93 +14,12 @@
     }
   },
   "today": {
-    "date": "2026-12-30",
-    "payments": 30,
-    "by_type": {
-      "merchant": {
-        "count": 10
-      },
-      "project": {
-        "count": 10
-      },
-      "reviewer": {
-        "count": 10
-      }
-    },
-    "approved": 10,
+    "date": "2026-12-31",
+    "payments": 0,
+    "by_type": {},
+    "approved": 0,
     "rejected": 0,
-    "videos": [
-      {
-        "url": "https://x.com/i/status/2138273271330001038",
-        "project": "Soweto BTC 🇿🇦",
-        "merchant": "Zwakala Cafe",
-        "platform": "X",
-        "time": "18:10"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqs2p42smp7p38nk2pkg42qcd0rv63t9aldk2la7pvwdvzgvtc3t39ggwn0x6",
-        "project": "Bitcoin NextGen 🇳🇬",
-        "merchant": "Emmy Store",
-        "platform": "Nostr",
-        "time": "16:07"
-      },
-      {
-        "url": "https://x.com/i/status/2138301065590190202",
-        "project": "Bitcoin NextGen 🇳🇬",
-        "merchant": "Emmy Store",
-        "platform": "X",
-        "time": "16:07"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsy28yht759x673ae2fp3jgdv05x3ktnt7mq4v7u2rx07du9gqazqq0cjftk",
-        "project": "EcoBitz 🇰🇪",
-        "merchant": "CJ Cyber",
-        "platform": "Nostr",
-        "time": "14:02"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqs0ah7jkn2k76nxuvh33a5gd7y0vt5jwjkupfqrfqccu7njx8yquscef8ym0",
-        "project": "Bitcoin Ekiti 🇳🇬",
-        "merchant": "Ayoola Minimart",
-        "platform": "Nostr",
-        "time": "10:32"
-      },
-      {
-        "url": "https://x.com/i/status/2138211560078110904",
-        "project": "Bitcoin Ekiti 🇳🇬",
-        "merchant": "Ayoola Minimart",
-        "platform": "X",
-        "time": "10:15"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsgjvm9a76vfah7agd5z94ftjrsqw99z04hcphp5wzfvxgwdtfryrcs2km49",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "De Palace Haircuts",
-        "platform": "Nostr",
-        "time": "08:10"
-      },
-      {
-        "url": "https://x.com/i/status/2138183337814663538",
-        "project": "Bitcoin Aves 🇬🇭",
-        "merchant": "De Palace Haircuts",
-        "platform": "X",
-        "time": "08:10"
-      },
-      {
-        "url": "https://x.com/i/status/2138163286889660705",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Chips point",
-        "platform": "X",
-        "time": "08:09"
-      },
-      {
-        "url": "https://primal.net/e/nevent1qqsggzhanjr7gkr9sz20yqgtqvaumwze9mwt09pzl2rs456trcymn2shw7ury",
-        "project": "Bitbiashara 🇰🇪",
-        "merchant": "Chips point",
-        "platform": "Nostr",
-        "time": "08:09"
-      }
-    ]
+    "videos": []
   },
   "last_24h": {
     "videos": [
@@ -439,6 +358,14 @@
       "merchant_count": 10,
       "reviewer_count": 10,
       "approved": 10,
+      "rejected": 0
+    },
+    {
+      "date": "2026-12-31",
+      "project_count": 0,
+      "merchant_count": 0,
+      "reviewer_count": 0,
+      "approved": 0,
       "rejected": 0
     }
   ],
@@ -5711,8 +5638,8 @@
   ],
   "launch": {
     "date": "Nov 23",
-    "days_active": 38,
-    "daily_average_payments": 35
+    "days_active": 39,
+    "daily_average_payments": 34
   },
   "lightning_providers": [
     {
@@ -5779,6 +5706,6 @@
       "count": 663
     }
   ],
-  "generated_at": "2026-12-30T19:05:01.919446+00:00",
+  "generated_at": "2026-12-31T07:05:01.818845+00:00",
   "tagline": "Stay humble, stack stats 📊"
 }
