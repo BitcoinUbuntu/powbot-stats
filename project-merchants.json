@@ -1,5 +1,5 @@
 {
-"last_updated": "2027-01-02T07:05:01.523906+00:00",
+"last_updated": "2027-01-02T19:05:02.432308+00:00",
 "description": "The merchants each project has paid in bitcoin, most approved posts first. epochs gives the project's approved posts at that merchant in each epoch; 4t is the Epoch 4 testing period. Epochs 1 to 3 recorded no merchant names, so they are not here. Counts are posts, not payments or amounts: the same visit posted on X and on Nostr counts twice. Made from the tracker files by scripts/build_project_merchants.py.",
 "epochs_covered": ["4t", "4", "5", "6", "7"],
 "current_epoch": "7",
@@ -93,10 +93,10 @@
   {"name": "Westlink Cyber", "posts": 2, "epochs": {"5": 2}},
   {"name": "Bodhi collective Ltd", "posts": 1, "epochs": {"5": 1}}
 ]},
-{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 382, "merchants": [
+{"name": "Bitcoin Dombo", "country": "Mozambique", "merchants_paid": 14, "posts_approved": 383, "merchants": [
   {"name": "Isac Mini-Shop", "posts": 55, "epochs": {"5": 46, "6": 9}},
   {"name": "Tenorio Baber Shop", "posts": 54, "epochs": {"5": 46, "6": 8}},
-  {"name": "Dona Marta Stand Shop", "posts": 46, "epochs": {"4": 6, "5": 25, "6": 10, "7": 5}},
+  {"name": "Dona Marta Stand Shop", "posts": 47, "epochs": {"4": 6, "5": 25, "6": 10, "7": 6}},
   {"name": "Nelton Services Shop", "posts": 41, "epochs": {"4": 11, "5": 20, "6": 8, "7": 2}},
   {"name": "Stay Safe Restaurante & Lounge", "posts": 41, "epochs": {"4t": 2, "4": 15, "5": 24}},
   {"name": "Mercearia Abençoada", "posts": 32, "epochs": {"5": 16, "6": 10, "7": 6}},
@@ -231,11 +231,11 @@
   {"name": "Emmy Store", "posts": 113, "epochs": {"4": 71, "5": 4, "6": 26, "7": 12}},
   {"name": "Sabahood Academy", "posts": 14, "epochs": {"6": 10, "7": 4}}
 ]},
-{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 154, "merchants": [
+{"name": "Bitcoin Sisonke", "country": "South Africa", "merchants_paid": 6, "posts_approved": 156, "merchants": [
   {"name": "T-Junction fast food", "posts": 46, "epochs": {"4": 6, "5": 14, "6": 18, "7": 8}},
   {"name": "P.S Takeaways", "posts": 41, "epochs": {"4t": 1, "4": 16, "5": 2, "6": 14, "7": 8}},
   {"name": "Mkambi", "posts": 40, "epochs": {"4t": 2, "4": 4, "5": 6, "6": 22, "7": 6}},
-  {"name": "Albaytalabiid", "posts": 14, "epochs": {"4": 2, "5": 2, "6": 4, "7": 6}},
+  {"name": "Albaytalabiid", "posts": 16, "epochs": {"4": 2, "5": 2, "6": 4, "7": 8}},
   {"name": "Nyambose Prints", "posts": 12, "epochs": {"5": 2, "6": 8, "7": 2}},
   {"name": "Ntombana", "posts": 1, "epochs": {"4t": 1}}
 ]},
@@ -251,12 +251,12 @@
   {"name": "Covela Phone & Accessories", "posts": 2, "epochs": {"7": 2}},
   {"name": "Jorge Bitcoin Tofo Clothes Market", "posts": 2, "epochs": {"5": 2}}
 ]},
-{"name": "Bitcoin Victoria Falls", "country": "Zambia", "merchants_paid": 50, "posts_approved": 169, "merchants": [
+{"name": "Bitcoin Victoria Falls", "country": "Zambia", "merchants_paid": 51, "posts_approved": 175, "merchants": [
   {"name": "Sombo Groceries", "posts": 14, "epochs": {"4t": 1, "4": 1, "5": 3, "6": 7, "7": 2}},
   {"name": "Mundayam Restaurant", "posts": 13, "epochs": {"4t": 4, "4": 3, "5": 3, "6": 1, "7": 2}},
+  {"name": "Doris Mweetwa's Grocery", "posts": 11, "epochs": {"4t": 2, "4": 1, "5": 2, "7": 6}},
   {"name": "IT Enterprise", "posts": 10, "epochs": {"4t": 1, "5": 2, "6": 3, "7": 4}},
   {"name": "Alice Luzendos Greens", "posts": 9, "epochs": {"4": 1, "5": 1, "6": 5, "7": 2}},
-  {"name": "Doris Mweetwa's Grocery", "posts": 9, "epochs": {"4t": 2, "4": 1, "5": 2, "7": 4}},
   {"name": "Catherine Mbao Greens", "posts": 6, "epochs": {"4t": 1, "4": 2, "5": 2, "6": 1}},
   {"name": "Daily Need Groceries", "posts": 6, "epochs": {"6": 4, "7": 2}},
   {"name": "First Sping Enterprise", "posts": 6, "epochs": {"6": 4, "7": 2}},
@@ -266,6 +266,7 @@
   {"name": "Mwaka Mo Cosmetics", "posts": 5, "epochs": {"4": 2, "5": 2, "6": 1}},
   {"name": "Obrien Shop", "posts": 5, "epochs": {"5": 2, "6": 3}},
   {"name": "Camp Kiosk", "posts": 4, "epochs": {"4t": 1, "6": 3}},
+  {"name": "Evinat Greens", "posts": 4, "epochs": {"4": 1, "5": 1, "7": 2}},
   {"name": "Fai's Kiosk", "posts": 4, "epochs": {"6": 4}},
   {"name": "Andrews Grocery", "posts": 3, "epochs": {"5": 1, "6": 2}},
   {"name": "Astridah's grocery", "posts": 3, "epochs": {"4t": 1, "4": 2}},
@@ -279,9 +280,9 @@
   {"name": "Chile's Restaurant", "posts": 2, "epochs": {"4": 2}},
   {"name": "Cyber Tech General Dealer", "posts": 2, "epochs": {"6": 2}},
   {"name": "D Hardware Store", "posts": 2, "epochs": {"6": 2}},
-  {"name": "Evinat Greens", "posts": 2, "epochs": {"4": 1, "5": 1}},
   {"name": "Haven Car Spa", "posts": 2, "epochs": {"4": 1, "5": 1}},
   {"name": "Munali Cafe", "posts": 2, "epochs": {"5": 2}},
+  {"name": "Sweet & Salty Cafe", "posts": 2, "epochs": {"7": 2}},
   {"name": "Tafeyo Innovations", "posts": 2, "epochs": {"4": 1, "5": 1}},
   {"name": "Wasu Barber", "posts": 2, "epochs": {"4": 2}},
   {"name": "B'Hive Cafe", "posts": 1, "epochs": {"4t": 1}},
@@ -303,11 +304,11 @@
   {"name": "Throne Restraunt", "posts": 1, "epochs": {"4": 1}},
   {"name": "Will J Nduna Arts", "posts": 1, "epochs": {"5": 1}}
 ]},
-{"name": "BitJR Academy", "country": "Zambia", "merchants_paid": 16, "posts_approved": 133, "merchants": [
-  {"name": "Liberty trading point", "posts": 23, "epochs": {"4": 4, "5": 3, "6": 10, "7": 6}},
+{"name": "BitJR Academy", "country": "Zambia", "merchants_paid": 16, "posts_approved": 139, "merchants": [
+  {"name": "Liberty trading point", "posts": 25, "epochs": {"4": 4, "5": 3, "6": 10, "7": 8}},
   {"name": "Mundayam Restaurant", "posts": 21, "epochs": {"4t": 2, "4": 5, "5": 2, "6": 12}},
-  {"name": "First Sping Enterprise", "posts": 16, "epochs": {"6": 10, "7": 6}},
-  {"name": "Phillard Shop", "posts": 15, "epochs": {"4t": 1, "4": 6, "5": 3, "6": 3, "7": 2}},
+  {"name": "First Sping Enterprise", "posts": 18, "epochs": {"6": 10, "7": 8}},
+  {"name": "Phillard Shop", "posts": 17, "epochs": {"4t": 1, "4": 6, "5": 3, "6": 3, "7": 4}},
   {"name": "Cafe Au Lait", "posts": 9, "epochs": {"4": 5, "6": 2, "7": 2}},
   {"name": "Obrien Shop", "posts": 9, "epochs": {"4t": 1, "4": 5, "5": 1, "6": 2}},
   {"name": "Day Tech Business Solutions", "posts": 8, "epochs": {"4": 5, "5": 1, "6": 2}},
